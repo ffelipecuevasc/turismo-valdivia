@@ -54,7 +54,7 @@ Que la postal de contacto envíe el mensaje a la bandeja del desarrollador a tra
 Valores exactos (completados por el agente). Ningún valor secreto se comparte en el chat ni se escribe en el repositorio.
 
 1. Aplicar en `AGENTS.md` la propuesta P-003 (archivo completo entregado aparte) antes o junto con el commit de esta iteración.
-2. En **Workers & Pages › turismo-valdivia › Settings › Variables and Secrets › Add**, crear tres variables de tipo **Secret** (no «Text», para que un despliegue no las borre):
+2. En **Workers & Pages › turismo-valdivia › Settings**, en la sección **Variables and secrets** del Worker (la primera del índice de la derecha, **no** la que está dentro de **Builds**, que solo existe durante la compilación), presionar **Add** y crear tres variables de tipo **Secret** (no «Text», para que un despliegue no las borre):
    - `CORREO_REMITENTE`: una dirección del dominio que el sitio usará como remitente (sugerencia: `postal@turismovaldivia.cl`; no necesita regla de reenvío).
    - `CORREO_DESTINO`: la dirección de destino verificada en Email Routing.
    - `TURNSTILE_SECRETO`: la **Secret key** del widget «Formulario de contacto - turismo-valdivia».
@@ -102,7 +102,7 @@ Valores exactos (completados por el agente). Ningún valor secreto se comparte e
 ### Qué necesita del desarrollador
 
 1. **Dato:** el correo de prueba recibido, con «De», «Para» y «Responder a» · **Para qué criterio:** CA-04 · **Cómo obtenerlo:** tarea del desarrollador 3.
-   - **Respuesta:**
+   - **Respuesta (2026-12-20, 23:13 UTC):** el envío desde `turismovaldivia.cl` (commit `796732f`) mostró «No pudimos comprobar que no eres un robot» aunque el widget marcaba «¡Operación exitosa!». Causa: los tres secretos se crearon en **Settings › Builds › Variables and secrets**, que solo existen durante la compilación; el Worker no los recibe y la verificación falla cerrada. Se pidió moverlos a las variables del Worker y se agregó un registro de la causa (sin datos personales) en `src/lib/turnstile.ts`.
 2. **Dato:** las respuestas de los dos `curl` y la confirmación de que el primero no generó correo · **Para qué criterio:** CA-06 y CA-11 · **Cómo obtenerlo:** tareas del desarrollador 4 y 5.
-   - **Respuesta:**
+   - **Respuesta (2026-12-20, 23:13 UTC):** `{"ok":true}` con el campo trampa y `{"ok":false,"error":"verificacion"}` sin token. Falta confirmar que el primero no generó correo.
 

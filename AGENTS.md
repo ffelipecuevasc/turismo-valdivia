@@ -82,7 +82,7 @@ Usa siempre PNPM. Nunca otro gestor de paquetes, ni `npx`, `pnpm dlx` o `pnpm ex
 **Prohibido (lo hace solo el desarrollador):**
 
 - `git commit`, `git push`, `git merge`, `git pull`, `git rebase`, `git reset`, `git tag` y cualquier operación que reescriba o publique historial, también desde PowerShell.
-- Desplegar o modificar la configuración del hosting, del DNS o de servicios externos (Cloudflare: Workers, DNS, Email Routing, Turnstile y Web Analytics; Google Search Console). Tampoco se ejecuta `wrangler`. Lo que se configura en un panel va como lista de pasos para el desarrollador dentro de la iteración.
+- Desplegar o modificar la configuración del hosting, del DNS o de servicios externos (Cloudflare: Workers, DNS, Email Routing y Web Analytics; Google Search Console). Tampoco se ejecuta `wrangler`. Lo que se configura en un panel va como lista de pasos para el desarrollador dentro de la iteración.
 - Editar, eliminar, mover o renombrar los documentos protegidos (sección 2), editar `.git/`, o crear `CLAUDE.md` o `CLAUDE.local.md`.
 - Leer, buscar o editar archivos con secretos: `.env` y sus variantes, `.dev.vars`, `.wrangler/`, llaves privadas y archivos de credenciales. Acota tus búsquedas y copias a carpetas o tipos de archivo (`src/`, `--include='*.ts'`, `git grep`): un hook bloquea las que recorren toda la raíz. `.env.example` sí se puede leer.
 - Crear archivos `.md` que no estén en la lista de documentos permitidos (sección 3).
@@ -113,7 +113,7 @@ En Claude Code, `.claude/settings.json` y sus hooks aplican estos límites; `.cl
 1. HTML semántico: `header`, `nav`, `main`, `section` con `aria-labelledby`, `article`, `figure`, `footer`. Un solo `h1` por página.
 2. El contenido va en el HTML compilado, nunca armado con JavaScript en el navegador: lo que un buscador debe leer existe sin JavaScript.
 3. Cero JavaScript por defecto. Un comportamiento interactivo es un `<script>` de Astro pequeño o una isla con la directiva de carga más tardía que funcione (`client:visible` o `client:idle` antes que `client:load`). React solo en islas aprobadas por RDA y con su costo medido.
-4. Sin recursos de terceros en tiempo de ejecución: fuentes, íconos e imágenes se sirven desde el propio dominio. Hay dos excepciones: el script de Cloudflare Web Analytics, que se carga con `defer` al final del `body` (RDA-008), y el de Cloudflare Turnstile del formulario de contacto, que se carga solo cuando la persona empieza a usar el formulario (RDA-011).
+4. Sin recursos de terceros en tiempo de ejecución: fuentes, íconos e imágenes se sirven desde el propio dominio. La única excepción es el script de Cloudflare Web Analytics, que se carga con `defer` al final del `body`.
 5. Imágenes siempre con `astro:assets` (`<Image>` o `<Picture>`), en AVIF y WebP, con `width`, `height`, `sizes` y texto alternativo. Solo la imagen principal de cada página lleva `loading="eager"` y `fetchpriority="high"`; las demás, carga diferida. Los originales en alta resolución no se versionan (ver la RDA de imágenes).
 6. Los colores, fuentes, espaciados y radios salen de los tokens de `@theme`, que reflejan `DESIGN.md`. Nunca valores sueltos en las clases.
 7. Textos de interfaz en los diccionarios de `src/i18n/` y contenido en colecciones de `src/content/`, con una entrada por idioma. Ningún componente lleva texto visible fijo.
