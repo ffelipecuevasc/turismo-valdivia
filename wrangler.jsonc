@@ -14,6 +14,12 @@
   // (X-Robots-Tag en public/_headers y src/middleware.ts).
   "workers_dev": true,
   "preview_urls": true,
+  // Correo del formulario (02-04, RDA-007). Sin direcciones: remitente y destino son secretos
+  // del Worker (CORREO_REMITENTE y CORREO_DESTINO; ver .env.example). En el plan gratuito, el
+  // enlace solo puede enviar a direcciones verificadas en Email Routing.
+  "send_email": [
+    { "name": "CORREO" }
+  ],
   "observability": {
     "enabled": true
   }

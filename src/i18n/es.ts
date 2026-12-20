@@ -124,9 +124,33 @@ export const es = {
         union: ' y ',
         fin: '.',
       },
-      // Aviso honesto mientras no exista el envío real (02-04).
-      // PENDIENTE_DESARROLLADOR: aprobar este texto (iteración 01-06).
-      avisoSinEnvio: 'Gracias, {nombre}. Tu postal está lista, pero el envío desde el sitio todavía no está habilitado.',
+      errorMensaje: 'acorta tu mensaje (máximo {limite} caracteres)',
+      // Campo trampa (spec-formulario-contacto, requisito 5): las personas no lo ven.
+      trampa: 'Sitio web (déjalo vacío)',
+      verificacion: 'Verificación contra robots',
+      enviando: 'Enviando…',
+      exito: '¡Gracias, {nombre}! Tu postal va en camino. Te responderemos a {correo}.',
+      esperandoVerificacion: 'Estamos comprobando que no eres un robot. Espera un momento y vuelve a enviar.',
+      errorVerificacion: 'No pudimos comprobar que no eres un robot. Inténtalo de nuevo.',
+      errorEnvio: 'No pudimos enviar tu postal. Escríbenos directo a ',
+      errorEnvioFin: '.',
+    },
+    correo: 'contacto@turismovaldivia.cl',
+    // Páginas del envío sin JavaScript (02-04, CA-07). No se indexan.
+    enviado: {
+      tituloPagina: 'Postal enviada · Turismo Valdivia',
+      titulo: 'Tu postal va en camino',
+      texto: 'Gracias por escribirnos. Te responderemos al correo que dejaste en la postal.',
+      volver: 'Volver al inicio',
+    },
+    error: {
+      tituloPagina: 'No pudimos enviar tu postal · Turismo Valdivia',
+      titulo: 'No pudimos enviar tu postal',
+      texto:
+        'Puede que faltara un dato, que no se completara la verificación contra robots (necesita JavaScript) o que el envío fallara.',
+      alternativa: 'Escríbenos directo a ',
+      alternativaFin: ' o vuelve a intentarlo desde el formulario.',
+      volver: 'Volver al formulario',
     },
     destinatario: {
       linea1: 'Para: Turismo Valdivia',

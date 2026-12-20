@@ -179,6 +179,8 @@
   --spacing-titulo-plato: 0.35em;
   --spacing-linea-error: 1.4em;
   --spacing-linea-aviso: 1.5em;
+  /* Alto del widget de Turnstile en modo «Managed» (300 × 65 px): reserva su lugar antes de cargarlo (RDA-011). */
+  --spacing-turnstile: 65px;
 
   --container-sitio: 1240px;
   --container-ancho: 1440px;

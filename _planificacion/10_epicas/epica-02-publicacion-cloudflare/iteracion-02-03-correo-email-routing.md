@@ -1,7 +1,7 @@
 # Iteración 02-03 · Correo `contacto@` con Email Routing
 
 - **Épica:** 02 · Publicación en Cloudflare
-- **Estado:** Pendiente
+- **Estado:** En curso
 - **Rama sugerida:** iteracion/02-03-correo-email-routing (solo lleva la bitácora y el registro: la configuración vive en Cloudflare)
 - **Depende de:** 02-02
 - **Especificación:** —
@@ -25,7 +25,7 @@ Que los correos enviados a `contacto@turismovaldivia.cl` lleguen a la bandeja de
 
 ## Decisiones del desarrollador
 
-- 2026-12-14: `contacto@turismovaldivia.cl` es una dirección personalizada con regla propia, no un catch-all. PENDIENTE_DESARROLLADOR: confirmar si además quiere un catch-all.
+- 2026-12-14: `contacto@turismovaldivia.cl` es una dirección personalizada con regla propia, no un catch-all. PENDIENTE_DESARROLLADOR: confirmar si además quiere un catch-all. Recomendación del agente (2026-12-20): no, porque un catch-all reenvía también el spam dirigido a direcciones inventadas del dominio.
 
 ## Tareas
 
@@ -36,11 +36,24 @@ Que los correos enviados a `contacto@turismovaldivia.cl` lleguen a la bandeja de
 
 ## Tareas del desarrollador
 
-1. En la zona `turismovaldivia.cl`, activar Email Routing y dejar que agregue sus registros MX y el TXT de SPF.
-2. Agregar la dirección de destino (su bandeja personal) y verificarla desde el correo de confirmación.
-3. Crear la dirección personalizada `contacto@turismovaldivia.cl` con acción «Enviar a» esa dirección de destino.
-4. Agregar el registro DMARC que propone el agente.
-5. Enviar un correo de prueba desde una cuenta externa a `contacto@turismovaldivia.cl` y entregar: captura o texto de la regla, la lista de registros MX y TXT de la zona (sin datos privados) y la confirmación de que el correo llegó.
+Valores exactos según la documentación vigente de Cloudflare (Email Service, diciembre de 2026); si un nombre del panel no coincide, anota el real en la evidencia.
+
+1. En **Compute › Email Service › Email Routing**, presionar **Onboard Domain**, elegir `turismovaldivia.cl`, revisar los registros que agregará (MX, TXT de SPF y TXT de DKIM en la raíz) y presionar **Done**.
+2. En **Email Routing › Destination Addresses**, agregar la dirección de destino (la bandeja personal del desarrollador) y abrir el correo de Cloudflare para presionar **Verify email address**.
+3. En **Email Routing › turismovaldivia.cl › Routing Rules › Create routing rule**: **Email pattern** `contacto` @ `turismovaldivia.cl`, **Action** «Send to an email», **Destination** la dirección verificada, y **Save**. No crear un catch-all (ver la decisión abajo).
+4. Agregar el registro DMARC propuesto (sección «DMARC propuesto»).
+5. Enviar un correo de prueba desde una cuenta externa (de otro dominio que la de destino) a `contacto@turismovaldivia.cl` y entregar: captura de la regla, captura de **DNS › Records** (MX y TXT; la dirección personal puede ir tachada) y la confirmación de que el correo llegó (captura de la bandeja con «Para: contacto@turismovaldivia.cl»).
+
+## DMARC propuesto
+
+Registro `TXT`, nombre `_dmarc`, contenido:
+
+`v=DMARC1; p=none; adkim=r; aspf=r`
+
+- **Modo de monitoreo (`p=none`):** no bloquea nada mientras se comprueba que el reenvío de Email Routing y los envíos del formulario (02-04) pasan SPF o DKIM alineados con el dominio.
+- **Informes:** si el desarrollador quiere recibirlos sin publicar una dirección propia, puede activar **DMARC Management** de Cloudflare para la zona, que agrega su propia dirección de informes (`rua`) al registro. Es opcional.
+- **Cuándo endurecerlo:** después de unas cuatro semanas con 02-04 en producción y sin fallos de alineación en los informes (o, sin informes, con los correos del formulario llegando con `dmarc=pass` en sus cabeceras), pasar a `p=quarantine`, y un mes después a `p=reject`.
+- Si más adelante se activa el envío de Email Service para el dominio, Cloudflare no reemplaza un DMARC existente: este registro se mantiene.
 
 ## Criterios de aceptación
 
@@ -66,3 +79,24 @@ Que los correos enviados a `contacto@turismovaldivia.cl` lleguen a la bandeja de
 ### Del desarrollador
 
 - Dirección de destino verificada y evidencia de la prueba.
+
+## Evidencia del desarrollador
+
+- **Fecha y hora de las pruebas:** 2026-12-20 22:37 UTC (capturas del desarrollador).
+- **Commit desplegado:** `a5e53a4` (esta iteración no cambia código).
+
+### Qué intentó el agente
+
+| Dato | Qué intentó | Por qué no pudo |
+| :--- | :---------- | :-------------- |
+| Registros de correo y regla de reenvío | Preparó los pasos y el DMARC con la documentación vigente de Email Service | La configuración vive en el panel de Cloudflare y el agente no lo consulta (reglas de la épica) |
+
+### Qué necesita del desarrollador
+
+1. **Dato:** registros MX, SPF, DKIM y DMARC de la zona · **Para qué criterio:** tres MX, SPF con Cloudflare y `_dmarc` · **Cómo obtenerlo:** captura de **DNS › Records**.
+   - **Respuesta (2026-12-20):** `route1`, `route2` y `route3.mx.cloudflare.net` (prioridades 5, 67 y 77), `v=spf1 include:_spf.mx.cloudflare.net ~all`, DKIM en `cf2024-1._domainkey` y `_dmarc` con `v=DMARC1; p=none; adkim=r; aspf=r` (capturas y PDF de **Settings**). Dirección de destino verificada (captura, dirección tachada). Estado de Email Routing «Syncing» al momento de la captura.
+2. **Dato:** la regla de `contacto@` · **Para qué criterio:** la bitácora documenta la regla de reenvío · **Cómo obtenerlo:** captura de **Routing rules** con la regla creada.
+   - **Respuesta (2026-12-20):** solo existe el catch-all («Drop», desactivado); falta crear la regla de `contacto@` con el botón **Create routing rule** de esa misma pestaña.
+3. **Dato:** prueba de recepción · **Para qué criterio:** un correo externo llega a la bandeja de destino · **Cómo obtenerlo:** captura del correo recibido.
+   - **Respuesta:**
+

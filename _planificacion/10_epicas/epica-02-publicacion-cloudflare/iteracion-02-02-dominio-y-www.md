@@ -92,9 +92,9 @@ Valores exactos (completados por el agente en la tarea 4). El dominio personaliz
 ### Qué necesita del desarrollador
 
 1. **Dato:** los registros DNS que importó Cloudflare al agregar la zona (o «ninguno») · **Para qué criterio:** no perder registros previos · **Cómo obtenerlo:** captura de **DNS › Records** justo después del paso 1.
-   - **Respuesta (2026-12-20):** «0 DNS records in this zone» al agregar la zona (captura). NIC Chile quedó con `rihana.ns.cloudflare.com` y `huxley.ns.cloudflare.com` (captura); según el desarrollador, la zona está **Active** y `turismovaldivia.cl` ya está conectado al Worker desde el panel. **Always Use HTTPS** activo (captura). Falta la regla de `www`.
+   - **Respuesta (2026-12-20):** «0 DNS records in this zone» al agregar la zona (captura). NIC Chile quedó con `rihana.ns.cloudflare.com` y `huxley.ns.cloudflare.com` (captura); según el desarrollador, la zona está **Active** y `turismovaldivia.cl` ya está conectado al Worker desde el panel. **Always Use HTTPS** activo (captura). La regla de `www` quedó creada después (captura en la bitácora de producción).
 2. **Dato:** salida de `curl -sI https://turismovaldivia.cl/` y `curl -sI http://turismovaldivia.cl/` · **Para qué criterio:** 200 sin `noindex` y redirección a HTTPS · **Cómo obtenerlo:** ejecutar los dos comandos tras el paso 6.
-   - **Respuesta:**
+   - **Respuesta (2026-12-20, 22:21 UTC):** `HTTP/1.1 200 OK` sin `x-robots-tag`, y `301` con `Location: https://turismovaldivia.cl/`. Consolidado en [bitacora-02-02-produccion](bitacoras/bitacora-02-02-produccion.md).
 3. **Dato:** salida de `curl -sI "https://www.turismovaldivia.cl/turismo/?x=1"` y `curl -sIL http://www.turismovaldivia.cl/` · **Para qué criterio:** 301 con `Location` correcta y llegada a `https://turismovaldivia.cl/` en una o dos redirecciones · **Cómo obtenerlo:** ejecutar los dos comandos tras el paso 6.
-   - **Respuesta:**
+   - **Respuesta (2026-12-20, 22:21 UTC):** `301` con `Location: https://turismovaldivia.cl/turismo/?x=1`, y `http://www.turismovaldivia.cl/` llega en un 301 a `https://turismovaldivia.cl/`, que responde 200.
 

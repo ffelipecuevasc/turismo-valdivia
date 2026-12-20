@@ -1,12 +1,12 @@
 # Iteración 02-04 · Envío real del formulario de contacto
 
 - **Épica:** 02 · Publicación en Cloudflare
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/02-04-envio-formulario
 - **Depende de:** 02-03
 - **Especificación:** spec-formulario-contacto.md (CA-04 a CA-10)
 - **Reglas de negocio:** —
-- **RDA relacionadas:** RDA-007
+- **RDA relacionadas:** RDA-007, RDA-011
 - **Hallazgos que cierra:** AUD-01-008
 
 ## Objetivo
@@ -44,11 +44,23 @@ Que la postal de contacto envíe el mensaje a la bandeja del desarrollador a tra
 7. Probar en la vista previa local los caminos de validación, trampa y método no permitido; documentar en la bitácora qué se pudo probar localmente y qué queda para la vista previa de la rama.
 8. Escribir la bitácora, actualizar el registro y pasar la especificación a `Vigente` si se cumplen todos sus criterios.
 
+## Decisiones del desarrollador
+
+- 2026-12-20: aprueba los límites de 100, 254 y 2000 caracteres y no quiere catch-all en `contacto@`.
+- 2026-12-20: pide Cloudflare Turnstile además del campo trampa y acepta que se cargue al usar el formulario, que sin JavaScript el envío termine en la página de error y que la clave pública viva en el código (RDA-011, P-003).
+
 ## Tareas del desarrollador
 
-1. En el Worker `turismo-valdivia`, crear como secretos las direcciones remitente (del dominio) y destino (la verificada en 02-03), con los nombres que deja el agente en `.env.example`.
-2. Publicar la rama y, en su vista previa, enviar una postal válida con datos de prueba; entregar el correo recibido (cabeceras «De», «Para» y «Responder a», con su dirección personal tachada).
-3. Enviar una postal con el campo trampa lleno (el agente indica cómo) y confirmar que no llegó nada.
+Valores exactos (completados por el agente). Ningún valor secreto se comparte en el chat ni se escribe en el repositorio.
+
+1. Aplicar en `AGENTS.md` la propuesta P-003 (archivo completo entregado aparte) antes o junto con el commit de esta iteración.
+2. En **Workers & Pages › turismo-valdivia › Settings › Variables and Secrets › Add**, crear tres variables de tipo **Secret** (no «Text», para que un despliegue no las borre):
+   - `CORREO_REMITENTE`: una dirección del dominio que el sitio usará como remitente (sugerencia: `postal@turismovaldivia.cl`; no necesita regla de reenvío).
+   - `CORREO_DESTINO`: la dirección de destino verificada en Email Routing.
+   - `TURNSTILE_SECRETO`: la **Secret key** del widget «Formulario de contacto - turismo-valdivia».
+3. Hacer commit y push de esta iteración a `main` y, en `https://turismovaldivia.cl/#contacto`, enviar una postal válida con datos de prueba. Entregar el correo recibido con sus cabeceras «De», «Para» y «Responder a» (la dirección personal puede ir tachada).
+4. Comprobar el campo trampa: ejecutar `curl -s -H "Accept: application/json" --data "nombre=Prueba&correo=prueba@ejemplo.cl&sitio_web=spam" https://turismovaldivia.cl/api/contacto`, que debe responder `{"ok":true}`, y confirmar que no llegó ningún correo.
+5. Comprobar la verificación: el mismo `curl` sin `sitio_web` (`--data "nombre=Prueba&correo=prueba@ejemplo.cl"`) debe responder `{"ok":false,"error":"verificacion"}`.
 
 ## Criterios de aceptación
 
@@ -74,3 +86,23 @@ Que la postal de contacto envíe el mensaje a la bandeja del desarrollador a tra
 ### Del desarrollador
 
 - Direcciones remitente y destino como secretos; decisión sobre spam y límites de largo al aprobar la especificación.
+
+## Evidencia del desarrollador
+
+- **Fecha y hora de las pruebas:** 2026-12-20 22:55 UTC, vista previa local (`pnpm preview --port 4331`, Worker en `workerd`).
+- **Commit desplegado:** — (lo crea el desarrollador)
+
+### Qué intentó el agente
+
+| Dato | Qué intentó | Por qué no pudo |
+| :--- | :---------- | :-------------- |
+| Correo recibido (CA-04) | Probó la ruta en la vista previa local: validación, trampa, verificación, 405, 415 y las redirecciones sin JavaScript | El envío real necesita los secretos del Worker y una dirección verificada, que solo existen en la cuenta de Cloudflare |
+| Verificación de Turnstile con la clave real | Probó `siteverify` con respuestas simuladas y el widget con un `turnstile` simulado en jsdom | El widget real solo funciona en los hosts autorizados y con la clave secreta |
+
+### Qué necesita del desarrollador
+
+1. **Dato:** el correo de prueba recibido, con «De», «Para» y «Responder a» · **Para qué criterio:** CA-04 · **Cómo obtenerlo:** tarea del desarrollador 3.
+   - **Respuesta:**
+2. **Dato:** las respuestas de los dos `curl` y la confirmación de que el primero no generó correo · **Para qué criterio:** CA-06 y CA-11 · **Cómo obtenerlo:** tareas del desarrollador 4 y 5.
+   - **Respuesta:**
+

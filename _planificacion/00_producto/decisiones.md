@@ -14,6 +14,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-008 | Cloudflare Web Analytics con snippet manual | Aceptada |
 | RDA-009 | Verificación visual con Playwright MCP restringido a la vista previa local | Aceptada |
 | RDA-010 | Modo oscuro oficial: rojo profundo de `DESIGN.md` | Aceptada |
+| RDA-011 | Cloudflare Turnstile en el formulario de contacto | Aceptada |
 
 ---
 
@@ -138,3 +139,16 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** el modo oscuro oficial es el de `DESIGN.md`. La migración a Astro implementa sus tokens, no los del `index.html`.
 **Alternativas consideradas:** conservar el gris neutro, descartado por el desarrollador.
 **Consecuencias:** la comparación visual con la línea base en modo oscuro se hace contra `DESIGN.md`, no contra el `index.html` del repositorio.
+
+---
+
+## RDA-011 · Cloudflare Turnstile en el formulario de contacto
+
+- **Fecha:** 2026-12-20
+- **Estado:** Aceptada
+
+**Contexto:** `spec-formulario-contacto.md` dejaba la protección contra spam en un campo trampa y dejaba fuera los desafíos de terceros. Al planificar 02-04, el desarrollador pidió la verificación de Cloudflare Turnstile, que ya usa en otro sitio suyo, para que los robots no puedan enviar la postal.
+**Decisión:** el formulario usa Turnstile en modo «Managed» además del campo trampa. El script de `challenges.cloudflare.com` se carga recién cuando la persona empieza a usar el formulario (primer foco o toque), así la página de inicio no lo descarga al abrirse. La clave pública del widget vive en el código; la secreta, como secreto del Worker. El servidor valida el token con `siteverify` antes de enviar y rechaza el envío si falta o no es válido. Sin JavaScript, Turnstile no puede funcionar: el envío termina en la página de error, que ofrece escribir directo a `contacto@turismovaldivia.cl`. Aceptado por el desarrollador el 2026-12-20.
+**Alternativas consideradas:** solo el campo trampa (la propuesta inicial de la especificación), descartado por el desarrollador; cargar Turnstile con la página, descartado porque suma un script de terceros al primer pantallazo y resta en PageSpeed.
+**Consecuencias:** `AGENTS.md` (regla técnica 4) necesita una segunda excepción de terceros (propuesta P-003). La especificación cambia CA-07 (sin JavaScript, un envío termina en la página de error) y CA-10 (ningún script externo hasta que la persona usa el formulario). El widget autoriza `turismovaldivia.cl` y `felipe-cuevas.workers.dev`; en `localhost` el formulario usa la clave de prueba de Cloudflare.
+

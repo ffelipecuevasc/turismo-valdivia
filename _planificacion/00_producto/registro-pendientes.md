@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-20
-- **Iteración activa:** 02-02, En revisión a la espera de la regla de `www` y los `curl`; 02-01 tiene su evidencia de producción.
+- **Iteración activa:** 02-04, En revisión a la espera de los secretos y la prueba de correo; 02-03 espera la regla de `contacto@` y su prueba.
 - **Próximo hito:** sitio publicado en `turismovaldivia.cl` con la página de inicio en Astro (cierre de la Épica 02).
 - **Entrega comprometida:** sin fecha comprometida.
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`); `main` es producción.
@@ -27,9 +27,9 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-06 | Cultura, Gastronomía y postal de contacto | 01 | En revisión | 01-04 | [bitacora-01-06](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-06.md) |
 | 01-07 | Paridad con `DESIGN.md` y retiro de la línea base | 01 | En revisión | 01-05, 01-06 | [bitacora-01-07](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-07.md) |
 | 02-01 | Despliegue en Cloudflare Workers con vistas previas | 02 | En revisión | 01-07 | [bitacora-02-01](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01.md), [produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01-produccion.md) |
-| 02-02 | Dominio oficial y redirección de `www` | 02 | En revisión | 02-01 | [bitacora-02-02](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-02.md) |
-| 02-03 | Correo `contacto@` con Email Routing | 02 | Pendiente | 02-02 | — |
-| 02-04 | Envío real del formulario de contacto | 02 | Pendiente | 02-03 | — |
+| 02-02 | Dominio oficial y redirección de `www` | 02 | En revisión | 02-01 | [bitacora-02-02](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-02.md), [produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-02-produccion.md) |
+| 02-03 | Correo `contacto@` con Email Routing | 02 | En curso | 02-02 | — |
+| 02-04 | Envío real del formulario de contacto | 02 | En revisión | 02-03 | [bitacora-02-04](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-04.md) |
 | 02-05 | Web Analytics, sitemap y Google Search Console | 02 | Pendiente | 02-02 | — |
 
 ## 2. Épicas cerradas
@@ -58,7 +58,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | 9 | Despliegue en Cloudflare Workers con vistas previas por rama | Técnico | — | 02-01 | En revisión |
 | 10 | Dominio `turismovaldivia.cl` y redirección 301 desde `www` | Técnico | — | 02-02 | En revisión |
 | 11 | Reenvío de `contacto@turismovaldivia.cl` | Técnico | — | 02-03 | Pendiente |
-| 12 | Envío real del formulario de contacto (AUD-01-008) | Funcionalidad | spec-formulario-contacto | 02-04 | Pendiente |
+| 12 | Envío real del formulario de contacto (AUD-01-008) | Funcionalidad | spec-formulario-contacto | 02-04 | En revisión |
 | 13 | Cloudflare Web Analytics, sitemap, `robots.txt` y Search Console | Técnico | — | 02-05 | Pendiente |
 | 14 | Sitio bilingüe: inglés de Estados Unidos en todas las páginas publicadas | Funcionalidad | — | Épica 03 | Pendiente |
 | 15 | SEO completo: Open Graph, datos estructurados, `hreflang` en el sitemap (AUD-01-006) | Mejora | — | Épica 04 | Pendiente |
@@ -92,16 +92,12 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | Rutas traducidas en inglés y quién redacta o revisa los textos en inglés | RDA-005 | Desarrollador |
 | Dónde se respaldan los originales de las fotografías y tamaño de las maestras (las maestras quedaron en WebP de 2560 px; respaldar `Valdivia.jpg` y las seis fotos antes del commit de 01-03) | RDA-006 | Desarrollador |
 | Reescribir o no el historial de Git para quitar `Valdivia.jpg` | RDA-006 | Desarrollador |
-| Direcciones remitente y de destino del formulario | RDA-007 | Desarrollador |
-| Protección contra spam del formulario sin scripts de terceros | RDA-007 | Desarrollador |
 | Token del snippet de Web Analytics | RDA-008 | Desarrollador |
 | Recordar o no la elección de modo claro u oscuro entre páginas | AUD-01-012 | Desarrollador |
 | Aprobar la meta descripción de la página de inicio (texto en `src/i18n/es.ts`) | 01-02 | Desarrollador |
-| Aprobar el aviso de la postal mientras no exista el envío real (texto en `src/i18n/es.ts`) | 01-06, spec-formulario-contacto | Desarrollador |
 | Aprobar los textos alternativos de las fotos de los cinco sellos de Turismo | 01-05, spec-sellos-de-lugares | Desarrollador |
 | ¿Otra foto para la estampilla de Cultura? Hoy usa el recorte de la bandera de la foto principal | 01-03, 01-06 | Desarrollador |
 | ¿El sello de Cultura muestra «UACh» con la «h» minúscula? Hoy se ve «UACH» por la transformación a mayúsculas | 01-07, `DESIGN.md` | Desarrollador |
-| Revisar las propuestas P-001 (nombres de los tokens) y P-002 (fotos en los sellos) sobre `DESIGN.md` | `propuestas-documentos-protegidos.md` | Desarrollador |
 | Revisión visual con Playwright MCP de la Épica 01 (lista en la bitácora 01-07) | Épica 01 | Desarrollador |
 | Licencia del código y condiciones de uso de fotos y marca | — | Desarrollador |
 | Metas numéricas de visitas y mensajes | — | Desarrollador |
@@ -111,8 +107,7 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | Diseño de la galería de fotos | `DESIGN.md`, Épica 05 | Desarrollador |
 | Guía de estilo de los textos (largo, cifras, mención de negocios) | `DESIGN.md` | Desarrollador |
 | ¿Al elegir un sello en móvil, la página se desplaza hasta la ficha? | spec-sellos-de-lugares | Desarrollador |
-| ¿`contacto@` solo como dirección personalizada o también un catch-all? | RDA-007, 02-03 | Desarrollador |
-| Límites de largo de los campos del formulario (100, 254 y 2000 caracteres propuestos) | spec-formulario-contacto | Desarrollador |
+| Aplicar en `AGENTS.md` la propuesta P-003 (excepción de Turnstile), aceptada el 2026-12-20 | RDA-011 | Desarrollador |
 
 ## 6. Propuestas fuera de alcance
 
@@ -147,3 +142,6 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-20 | 02-02 en revisión: `turismovaldivia.cl` declarado como dominio del Worker en `wrangler.jsonc` y pasos de NIC Chile y Cloudflare; ver [bitacora-02-02](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-02.md). |
 | 2026-12-20 | 02-01: evidencia de producción completa (`workers.dev` y vista previa con 200 y `noindex`); ver [bitacora-02-01-produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01-produccion.md). |
 | 2026-12-20 | Corrección de la Épica 01: `max-w-encabezado` y `w-timbre` tomaban `--spacing-*`; ahora usan `--container-*`; ver [bitacora-01-06-correccion](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-06-correccion.md). |
+| 2026-12-20 | 02-02: evidencia de producción completa (`turismovaldivia.cl` 200 sin `noindex`, HTTP y `www` en un 301); ver [bitacora-02-02-produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-02-produccion.md). |
+| 2026-12-20 | Decisiones del desarrollador: sin catch-all en `contacto@`, límites de 100, 254 y 2000 caracteres y Turnstile en el formulario (RDA-011, P-003); `spec-formulario-contacto.md` pasa a Aprobada. |
+| 2026-12-20 | 02-04 en revisión: `/api/contacto` con validación compartida, campo trampa, Turnstile y envío por `send_email`; páginas sin JavaScript; ver [bitacora-02-04](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-04.md). |

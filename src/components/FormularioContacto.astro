@@ -1,12 +1,16 @@
 ---
 /**
- * Formulario de la postal (spec-formulario-contacto.md, CA-01 a CA-03).
- * Valida en el navegador y no borra lo escrito. El envío real llega en la iteración 02-04 (RDA-007):
- * mientras tanto, un envío válido muestra un aviso honesto y no sale del navegador.
+ * Formulario de la postal (spec-formulario-contacto.md).
+ * - Valida en el navegador con las mismas reglas que el servidor (src/lib/contacto.ts) y no borra lo escrito.
+ * - Con JavaScript, envía con `fetch` y muestra el resultado en la postal; sin JavaScript, el navegador
+ *   termina en /contacto/enviado/ o /contacto/error/ (CA-07).
+ * - Cloudflare Turnstile se carga recién cuando la persona empieza a usar el formulario (RDA-011).
  */
 import { textos } from '../i18n';
+import { CAMPOS, LIMITES } from '../lib/contacto';
 
-const t = textos().contacto.formulario;
+const t = textos().contacto;
+const f = t.formulario;
 const claseCampo =
   'w-full rounded-none border-0 border-b-[1.5px] border-ink2 bg-fog p-3 font-sans text-campo text-ink focus:border-red focus:bg-paper focus:outline-none aria-[invalid=true]:border-red';
 ---
@@ -17,36 +21,65 @@ const claseCampo =
   method="post"
   action="/api/contacto"
   novalidate
-  data-error-inicio={t.error.inicio}
-  data-error-nombre={t.error.nombre}
-  data-error-correo={t.error.correo}
-  data-error-union={t.error.union}
-  data-error-fin={t.error.fin}
-  data-aviso={t.avisoSinEnvio}
+  data-error-inicio={f.error.inicio}
+  data-error-nombre={f.error.nombre}
+  data-error-correo={f.error.correo}
+  data-error-mensaje={f.errorMensaje}
+  data-error-union={f.error.union}
+  data-error-fin={f.error.fin}
+  data-enviando={f.enviando}
+  data-exito={f.exito}
+  data-esperando-verificacion={f.esperandoVerificacion}
+  data-error-verificacion={f.errorVerificacion}
+  data-error-envio={f.errorEnvio}
+  data-error-envio-fin={f.errorEnvioFin}
+  data-correo-contacto={t.correo}
 >
   <label class="mb-4.5 block">
-    <span class="mb-1.5 block text-etiqueta font-semibold">{t.nombre}</span>
-    <input class={claseCampo} id="postal-nombre" name="nombre" autocomplete="name" required aria-describedby="postal-error" />
+    <span class="mb-1.5 block text-etiqueta font-semibold">{f.nombre}</span>
+    <input
+      class={claseCampo}
+      id="postal-nombre"
+      name={CAMPOS.nombre}
+      autocomplete="name"
+      maxlength={LIMITES.nombre}
+      required
+      aria-describedby="postal-error"
+    />
   </label>
   <label class="mb-4.5 block">
-    <span class="mb-1.5 block text-etiqueta font-semibold">{t.correo}</span>
+    <span class="mb-1.5 block text-etiqueta font-semibold">{f.correo}</span>
     <input
       class={claseCampo}
       id="postal-correo"
-      name="correo"
+      name={CAMPOS.correo}
       type="email"
       autocomplete="email"
+      maxlength={LIMITES.correo}
       required
       aria-describedby="postal-error"
     />
   </label>
   <p id="postal-error" class="-mt-2.5 mb-2.5 min-h-linea-error text-pie text-redt" role="alert"></p>
   <label class="mb-4.5 block">
-    <span class="mb-1.5 block text-etiqueta font-semibold">{t.mensaje}</span>
-    <textarea class:list={[claseCampo, 'renglones min-h-mensaje resize-y']} id="postal-mensaje" name="mensaje" placeholder={t.mensajeEjemplo}
-    ></textarea>
+    <span class="mb-1.5 block text-etiqueta font-semibold">{f.mensaje}</span>
+    <textarea
+      class:list={[claseCampo, 'renglones min-h-mensaje resize-y']}
+      id="postal-mensaje"
+      name={CAMPOS.mensaje}
+      maxlength={LIMITES.mensaje}
+      placeholder={f.mensajeEjemplo}
+      aria-describedby="postal-error"></textarea>
   </label>
-  <button class="boton boton-principal" type="submit">{t.enviar}</button>
+  <!-- Campo trampa: oculto para las personas y para los lectores de pantalla; un bot lo llena (requisito 5). -->
+  <div class="sr-only" aria-hidden="true">
+    <label>
+      {f.trampa}
+      <input name={CAMPOS.trampa} type="text" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+  <div id="postal-verificacion" class="mb-4.5 min-h-turnstile" role="group" aria-label={f.verificacion}></div>
+  <button id="postal-enviar" class="boton boton-principal disabled:opacity-60" type="submit">{f.enviar}</button>
   <p id="postal-aviso" class="mt-3.5 min-h-linea-aviso font-semibold text-redt" aria-live="polite"></p>
 </form>
 
@@ -61,40 +94,134 @@ const claseCampo =
 
 <script>
   import { completar } from '../i18n';
+  import { CAMPOS, LIMITES, normalizar, validar, type CampoConError } from '../lib/contacto';
+  import { CLAVE_SITIO, CLAVE_SITIO_PRUEBA, URL_SCRIPT, esHostLocal } from '../lib/turnstile';
+  import type { ResultadoContacto } from '../lib/contacto-servidor';
+
+  interface Turnstile {
+    render(contenedor: HTMLElement, opciones: Record<string, unknown>): string;
+    reset(id?: string): void;
+    getResponse(id?: string): string | undefined;
+  }
+  type VentanaConTurnstile = Window & { turnstile?: Turnstile };
 
   const formulario = document.getElementById('formulario-postal');
   const nombre = document.getElementById('postal-nombre');
   const correo = document.getElementById('postal-correo');
+  const mensaje = document.getElementById('postal-mensaje');
   const error = document.getElementById('postal-error');
   const aviso = document.getElementById('postal-aviso');
+  const enviar = document.getElementById('postal-enviar');
+  const verificacion = document.getElementById('postal-verificacion');
 
   if (
     formulario instanceof HTMLFormElement &&
     nombre instanceof HTMLInputElement &&
     correo instanceof HTMLInputElement &&
+    mensaje instanceof HTMLTextAreaElement &&
+    enviar instanceof HTMLButtonElement &&
     error &&
-    aviso
+    aviso &&
+    verificacion
   ) {
     const textos = formulario.dataset;
-    formulario.addEventListener('submit', (evento) => {
-      // Sin envío real hasta 02-04: el formulario nunca sale del navegador.
-      evento.preventDefault();
-      const nombreValido = nombre.value.trim() !== '';
-      const correoValido = correo.value !== '' && correo.validity.valid;
-      nombre.setAttribute('aria-invalid', String(!nombreValido));
-      correo.setAttribute('aria-invalid', String(!correoValido));
+    const textoBoton = enviar.textContent ?? '';
+    const ventana = window as VentanaConTurnstile;
+    let idWidget: string | undefined;
+    let carga: Promise<void> | undefined;
 
-      const problemas = [
-        ...(nombreValido ? [] : [textos.errorNombre]),
-        ...(correoValido ? [] : [textos.errorCorreo]),
-      ];
-      if (problemas.length > 0) {
-        error.textContent = `${textos.errorInicio}${problemas.join(textos.errorUnion)}${textos.errorFin}`;
-        aviso.textContent = '';
+    /** Carga el script de Turnstile una sola vez y dibuja el widget (RDA-011). */
+    const cargarTurnstile = (): Promise<void> => {
+      carga ??= new Promise<void>((resolver, rechazar) => {
+        const script = document.createElement('script');
+        script.src = URL_SCRIPT;
+        script.async = true;
+        script.addEventListener('load', () => resolver());
+        script.addEventListener('error', () => rechazar(new Error('turnstile')));
+        document.head.append(script);
+      })
+        .then(() => {
+          idWidget = ventana.turnstile?.render(verificacion, {
+            sitekey: esHostLocal(location.hostname) ? CLAVE_SITIO_PRUEBA : CLAVE_SITIO,
+            theme: 'light',
+            language: 'es',
+            'response-field-name': CAMPOS.turnstile,
+          });
+        })
+        .catch(() => {
+          // Si el script no carga, se vuelve a intentar en el próximo envío.
+          carga = undefined;
+        });
+      return carga;
+    };
+    formulario.addEventListener('focusin', () => void cargarTurnstile(), { once: true });
+    formulario.addEventListener('pointerdown', () => void cargarTurnstile(), { once: true });
+
+    const marcar = (campos: CampoConError[]) => {
+      nombre.setAttribute('aria-invalid', String(campos.includes('nombre')));
+      correo.setAttribute('aria-invalid', String(campos.includes('correo')));
+      mensaje.setAttribute('aria-invalid', String(campos.includes('mensaje')));
+      const problemas = campos.map((campo) =>
+        campo === 'nombre'
+          ? textos.errorNombre
+          : campo === 'correo'
+            ? textos.errorCorreo
+            : completar(textos.errorMensaje ?? '', { limite: LIMITES.mensaje }),
+      );
+      error.textContent =
+        problemas.length > 0 ? `${textos.errorInicio}${problemas.join(textos.errorUnion)}${textos.errorFin}` : '';
+    };
+
+    const avisarFalloEnvio = () => {
+      const enlace = document.createElement('a');
+      enlace.href = `mailto:${textos.correoContacto}`;
+      enlace.className = 'underline';
+      enlace.textContent = textos.correoContacto ?? '';
+      aviso.replaceChildren(textos.errorEnvio ?? '', enlace, textos.errorEnvioFin ?? '');
+    };
+
+    formulario.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      const datos = normalizar({ nombre: nombre.value, correo: correo.value, mensaje: mensaje.value });
+      const campos = validar(datos);
+      marcar(campos);
+      aviso.textContent = '';
+      if (campos.length > 0) return;
+
+      const token = idWidget === undefined ? undefined : ventana.turnstile?.getResponse(idWidget);
+      if (!token) {
+        aviso.textContent = textos.esperandoVerificacion ?? '';
+        void cargarTurnstile();
         return;
       }
-      error.textContent = '';
-      aviso.textContent = completar(textos.aviso ?? '', { nombre: nombre.value.trim() });
+
+      enviar.disabled = true;
+      enviar.textContent = textos.enviando ?? textoBoton;
+      try {
+        const respuesta = await fetch(formulario.action, {
+          method: 'POST',
+          body: new FormData(formulario),
+          headers: { Accept: 'application/json' },
+        });
+        const resultado = (await respuesta.json()) as ResultadoContacto;
+        if (resultado.ok) {
+          aviso.textContent = completar(textos.exito ?? '', { nombre: datos.nombre, correo: datos.correo });
+          formulario.reset();
+        } else if (resultado.error === 'validacion') {
+          marcar(resultado.campos);
+        } else if (resultado.error === 'verificacion') {
+          aviso.textContent = textos.errorVerificacion ?? '';
+        } else {
+          avisarFalloEnvio();
+        }
+      } catch {
+        avisarFalloEnvio();
+      } finally {
+        enviar.disabled = false;
+        enviar.textContent = textoBoton;
+        // Cada token sirve una sola vez: se pide uno nuevo para el próximo envío.
+        if (idWidget !== undefined) ventana.turnstile?.reset(idWidget);
+      }
     });
   }
 </script>

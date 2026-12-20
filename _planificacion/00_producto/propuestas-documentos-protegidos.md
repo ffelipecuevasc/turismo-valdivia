@@ -12,8 +12,9 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 
 | ID | Documento y sección | Origen | Fecha | Estado |
 | :- | :------------------ | :----- | :---- | :----- |
-| P-001 | `DESIGN.md` · 9. Implementación de los tokens | Iteración 01-02 | 2026-12-20 | Pendiente |
-| P-002 | `DESIGN.md` · 5. Componentes, 6. Iconografía y 7. Imágenes | Iteraciones 01-03 y 01-05 | 2026-12-20 | Pendiente |
+| P-001 | `DESIGN.md` · 9. Implementación de los tokens | Iteración 01-02 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
+| P-002 | `DESIGN.md` · 5. Componentes, 6. Iconografía y 7. Imágenes | Iteraciones 01-03 y 01-05 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
+| P-003 | `AGENTS.md` · 7. Límites de actuación y 9. Reglas técnicas (regla 4) | Iteración 02-04 | 2026-12-20 | Aceptada por el desarrollador; pendiente de aplicar |
 
 ## P-001 · Nombres de los tokens en Tailwind CSS v4
 
@@ -65,6 +66,32 @@ Los tokens viven en `@theme` dentro de `src/styles/global.css` (Tailwind CSS v4)
 
 ```text
 1. Todas las fotografías son del desarrollador. La foto principal de la página de inicio es el atardecer sobre el río Valdivia desde el muelle de la costanera, con la bandera de Valdivia; la estampilla de Cultura es un recorte de la bandera de esa misma foto. Cada lugar de Turismo tiene su propia fotografía, y la estampilla de la postal muestra Valdivia desde lo alto.
+```
+
+## P-003 · Excepción para Cloudflare Turnstile en el formulario
+
+- **Documento:** `AGENTS.md`
+- **Sección:** 7. Límites de actuación (primer punto de «Prohibido») y 9. Reglas técnicas (regla 4)
+- **Por qué:** el 2026-12-20 el desarrollador pidió proteger el formulario de contacto con Cloudflare Turnstile y aceptó la excepción (RDA-011). Turnstile solo funciona cargando su script desde `challenges.cloudflare.com`, y la regla 4 hoy permite un único script de terceros. Si no se aplica, el código de 02-04 contradice `AGENTS.md` y un agente lo marcaría como infracción en una revisión. El archivo completo con los dos cambios aplicados se entregó aparte (`p-003/AGENTS.md` en la carpeta del proyecto).
+
+**Texto actual** (copiado literalmente del documento):
+
+```text
+- Desplegar o modificar la configuración del hosting, del DNS o de servicios externos (Cloudflare: Workers, DNS, Email Routing y Web Analytics; Google Search Console). Tampoco se ejecuta `wrangler`. Lo que se configura en un panel va como lista de pasos para el desarrollador dentro de la iteración.
+```
+
+```text
+4. Sin recursos de terceros en tiempo de ejecución: fuentes, íconos e imágenes se sirven desde el propio dominio. La única excepción es el script de Cloudflare Web Analytics, que se carga con `defer` al final del `body`.
+```
+
+**Texto propuesto:**
+
+```text
+- Desplegar o modificar la configuración del hosting, del DNS o de servicios externos (Cloudflare: Workers, DNS, Email Routing, Turnstile y Web Analytics; Google Search Console). Tampoco se ejecuta `wrangler`. Lo que se configura en un panel va como lista de pasos para el desarrollador dentro de la iteración.
+```
+
+```text
+4. Sin recursos de terceros en tiempo de ejecución: fuentes, íconos e imágenes se sirven desde el propio dominio. Hay dos excepciones: el script de Cloudflare Web Analytics, que se carga con `defer` al final del `body` (RDA-008), y el de Cloudflare Turnstile del formulario de contacto, que se carga solo cuando la persona empieza a usar el formulario (RDA-011).
 ```
 
 ## Propuestas de reglas de negocio

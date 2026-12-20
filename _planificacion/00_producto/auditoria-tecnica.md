@@ -25,7 +25,7 @@
 | AUD-01-005 | Alta | SEO | Lugares y platos insertados con JavaScript | Contenido en el HTML compilado | Resuelto en 01-05 y 01-06 (en revisión): los 5 lugares, sus fichas y los 5 platos están en `dist/index.html` |
 | AUD-01-006 | Media | SEO | Sin meta descripción, canonical, Open Graph, ícono, robots, sitemap ni datos estructurados | Layout con metadatos y épica de SEO | Parcial: meta descripción, canonical e ícono en 01-02 (en revisión); Open Graph, robots, sitemap y datos estructurados abiertos (02-05 y Épica 04) |
 | AUD-01-007 | Media | Accesibilidad | Sin `<main>` ni enlace para saltar al contenido | Agregarlos en el layout | Resuelto en 01-02 (en revisión): un `<main id="contenido">` y el enlace de salto como primer enfocable |
-| AUD-01-008 | Media | Funcionalidad | El formulario no envía | `spec-formulario-contacto.md` | Abierto (02-04) |
+| AUD-01-008 | Media | Funcionalidad | El formulario no envía | `spec-formulario-contacto.md` | Resuelto en 02-04 (en revisión): `/api/contacto` responde en el Worker y envía con `send_email`; falta la evidencia del correo recibido |
 | AUD-01-009 | Baja | Contenido | Textos de maqueta visibles | Quitarlos y registrar los datos faltantes | Resuelto en 01-05 y 01-06 (en revisión): búsqueda en `dist/` sin textos de maqueta ni `PENDIENTE` |
 | AUD-01-010 | Baja | Mantenibilidad | CSS en 10 bloques dentro del `body` y bandera duplicada en línea | Componentes y un solo SVG | Resuelto en 01-04 (en revisión): CSS en `global.css` y en los componentes; trazado de la bandera 0 veces en HTML y CSS, 1 en su SVG |
 | AUD-01-011 | Media | Rendimiento | Imágenes sin `width` ni `height` | `astro:assets` con dimensiones | Resuelto en 01-03 (en revisión): las 8 imágenes compiladas tienen `width` y `height` |
