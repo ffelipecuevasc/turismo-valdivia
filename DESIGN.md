@@ -159,7 +159,7 @@ Fallbacks: `"Arial Narrow", sans-serif` para Display y `system-ui, sans-serif` p
 | :--------- | :----- |
 | Navegación | Barra fija de 72px. A la izquierda, la silueta de la bandera de Valdivia (máscara SVG de 26×21px) y el wordmark «VALDIVIA». A la derecha, los enlaces de las secciones, el botón circular de 44px para cambiar el modo (ícono luna o sol) y el botón principal «Planifica tu viaje». Sobre el hero es transparente con texto blanco; al pasar el 75 % del alto de la ventana cambia a fondo `--paper` con un filete inferior `--line`. Enlace activo o en hover: subrayado inferior de 2px en `currentColor`, y la sección visible se marca con `aria-current`. Bajo 980px los enlaces pasan a un menú desplegable que abre un botón circular de 44px. |
 | Selector de idioma | PENDIENTE_DESARROLLADOR: ubicación, forma y etiquetas (por ejemplo «ES / EN») en la navegación y en el menú móvil. |
-| Sello de lugar | Botón con perforación y marco interior de 1.5px `#dc0000`, proporción 4:5. Contiene una ilustración lineal roja (o fotografía en el sello destacado), el nombre del lugar abajo y un valor facial en la esquina superior derecha («RÍO», «MERCADO», «HISTORIA», «CERVEZA», «NATURALEZA»). El destacado lleva fotografía, valor facial en caja roja con texto blanco y ocupa dos filas. Hover: sube 4px y gira −0.6°. Seleccionado (`aria-pressed="true"`): sube 4px y muestra la marca de timbrado. |
+| Sello de lugar | Botón con perforación y marco interior de 1.5px `#dc0000`, proporción 4:5. Contiene la fotografía del lugar (o una ilustración lineal roja si todavía no la tiene), el nombre del lugar abajo y un valor facial en la esquina superior derecha («RÍO», «MERCADO», «HISTORIA», «CERVEZA», «NATURALEZA»). El destacado lleva valor facial en caja roja con texto blanco y ocupa dos filas. Hover: sube 4px y gira −0.6°. Seleccionado (`aria-pressed="true"`): sube 4px y muestra la marca de timbrado. |
 | Ficha de lugar | Papel blanco con filete superior de 4px `#dc0000`, fija al desplazarse en escritorio (`top: 100px`). Contiene categoría en rojo 600, título H3, descripción y una línea de consejo separada por un filete, con «Consejo:» en rojo. El contenido entra con una animación de 0.6s. |
 | Filas de Cultura | Lista con filete superior de 2px `--ink` y divisores de 1px `--line`; cada fila tiene un sello circular en una columna de 92px y, al lado, título y texto. |
 | Estampilla fotográfica | Perforación de 7px, marco rojo de 1.5px, foto 4:5 y pie con el nombre y un detalle en rojo. Rotada −2.5°, ancho máximo 360px. |
@@ -188,13 +188,13 @@ SVG en línea, de trazo, con `stroke="currentColor"`, sin librería externa.
 | Cambiar a modo claro | Sol |
 | Abrir menú | Tres líneas |
 | Marca | Silueta de la bandera de Valdivia |
-| Lugares sin fotografía | Ilustraciones lineales rojas (pez, cañón sobre muro, jarra de cerveza, cisne de cuello negro), trazo 2.2 y detalles de 1.3 a 1.6, provisorias hasta tener fotografías propias de cada lugar |
+| Lugares sin fotografía | Ilustraciones lineales rojas (pez, cañón sobre muro, jarra de cerveza, cisne de cuello negro), trazo 2.2 y detalles de 1.3 a 1.6, solo mientras un lugar no tenga fotografía propia |
 
 Los SVG decorativos llevan `aria-hidden="true"`; los botones de ícono, un `aria-label` en el idioma de la página.
 
 ## 7. Imágenes
 
-1. Todas las fotografías son del desarrollador. La foto principal de la página de inicio es el atardecer sobre el río Valdivia desde el muelle de la costanera, con la bandera de Valdivia; los recortes del muelle, de la bandera y del árbol a contraluz salen de la misma foto.
+1. Todas las fotografías son del desarrollador. La foto principal de la página de inicio es el atardecer sobre el río Valdivia desde el muelle de la costanera, con la bandera de Valdivia; la estampilla de Cultura es un recorte de la bandera de esa misma foto. Cada lugar de Turismo tiene su propia fotografía, y la estampilla de la postal muestra Valdivia desde lo alto.
 2. Encuadres: hero a ancho y alto completos de la ventana (`100svh`, mínimo 620px) con encuadre `50% 42%`; sellos en 4:5 (4:3 el destacado en móvil); estampillas en 4:5.
 3. Toda foto tiene texto alternativo descriptivo en los dos idiomas; las imágenes decorativas, `alt=""`.
 4. Formatos y tamaños: los define `AGENTS.md` en sus reglas técnicas.
@@ -207,7 +207,7 @@ Los SVG decorativos llevan `aria-hidden="true"`; los botones de ícono, un `aria
 
 ## 9. Implementación de los tokens
 
-Los tokens viven en `@theme` dentro de `src/styles/global.css` (Tailwind CSS v4) con los mismos nombres de este documento, y se usan como utilidades o variables. Los objetos de papel redefinen sus tokens en su propio selector. Ningún componente escribe un color, una fuente o una medida que no venga de un token o de este documento.
+Los tokens viven en `@theme` dentro de `src/styles/global.css` (Tailwind CSS v4). Tailwind exige un prefijo por tipo de token, así que cada uno conserva el nombre de este documento detrás de ese prefijo: `--paper` es `--color-paper` (utilidad `bg-paper`), `--ease` es `--ease-postal` y las familias son `--font-disp` y `--font-sans`. Se usan como utilidades o variables. Los objetos de papel redefinen sus tokens en su propio selector (utilidad `papel`). Ningún componente escribe un color, una fuente o una medida que no venga de un token o de este documento.
 
 ## 10. Voz y textos
 
