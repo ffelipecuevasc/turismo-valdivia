@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navegacion from '../components/Navegacion.astro';
+import Hero from '../components/Hero.astro';
+import Intro from '../components/Intro.astro';
+import SeccionTurismo from '../components/turismo/SeccionTurismo.astro';
+import SeccionCultura from '../components/SeccionCultura.astro';
+import SeccionGastronomia from '../components/SeccionGastronomia.astro';
+import PostalContacto from '../components/PostalContacto.astro';
+import PiePagina from '../components/PiePagina.astro';
+---
+
+<BaseLayout>
+  <Navegacion slot="antes" />
+  <Hero />
+  <Intro />
+  <SeccionTurismo />
+  <SeccionCultura />
+  <SeccionGastronomia />
+  <PostalContacto />
+  <PiePagina slot="despues" />
+</BaseLayout>

@@ -14,7 +14,7 @@ Quien visita la página ve una hoja de sellos y, al lado (debajo en móvil), la 
 
 ## Requisitos funcionales
 
-1. Los lugares salen de la colección `lugares`, en el orden que define su campo `orden`; uno de ellos puede ser el destacado (sello grande con fotografía).
+1. Los lugares salen de la colección `lugares`, en el orden que define su campo `orden`; uno de ellos puede ser el destacado (sello grande, que ocupa dos filas en escritorio).
 2. Cada sello es un `button` con `aria-pressed` y `aria-controls` que apunta a su ficha.
 3. Al cargar, el primer lugar está seleccionado.
 4. Solo un sello está seleccionado a la vez.
@@ -36,17 +36,17 @@ Quien visita la página ve una hoja de sellos y, al lado (debajo en móvil), la 
 - **CA-04:** La ficha visible está dentro de una región con `aria-live="polite"` y el foco se queda en el sello activado.
 - **CA-05:** El matasellos del sello seleccionado muestra la fecha del día en el formato `D MMM AAAA` con el mes en mayúsculas y en español.
 - **CA-06:** Con `prefers-reduced-motion: reduce` no hay transiciones ni animaciones en los sellos ni en la ficha.
-- **CA-07:** En 360 px la hoja tiene dos columnas, el sello destacado ocupa el ancho completo y la ficha queda debajo; en escritorio, tres columnas y ficha fija al costado (`DESIGN.md`, sección 10).
+- **CA-07:** En 360 px la hoja tiene dos columnas, el sello destacado ocupa el ancho completo y la ficha queda debajo; en escritorio, tres columnas y ficha fija al costado (`DESIGN.md`, sección 4).
 
 ## Restricciones técnicas
 
 - Un `<script>` de Astro sin dependencias; nada de React.
-- Las ilustraciones SVG son decorativas (`aria-hidden="true"`); la foto del sello destacado lleva texto alternativo.
+- Cada sello lleva la fotografía de su lugar, con texto alternativo desde la colección. Un lugar sin fotografía usa una ilustración SVG decorativa (`aria-hidden="true"`).
 - Los textos de los lugares no se escriben en los componentes: vienen de la colección.
 
 ## Fuera de alcance
 
-- Fotografías propias de cada lugar (Épica 05) y la versión en inglés (Épica 03).
+- La galería de fotos de cada lugar (Épica 05) y la versión en inglés (Épica 03).
 - Enlazar cada sello a la página de su ámbito (se define al crear las páginas de Turismo).
 
 ## Preguntas abiertas

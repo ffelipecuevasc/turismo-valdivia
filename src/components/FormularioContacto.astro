@@ -1,0 +1,100 @@
+---
+/**
+ * Formulario de la postal (spec-formulario-contacto.md, CA-01 a CA-03).
+ * Valida en el navegador y no borra lo escrito. El envío real llega en la iteración 02-04 (RDA-007):
+ * mientras tanto, un envío válido muestra un aviso honesto y no sale del navegador.
+ */
+import { textos } from '../i18n';
+
+const t = textos().contacto.formulario;
+const claseCampo =
+  'w-full rounded-none border-0 border-b-[1.5px] border-ink2 bg-fog p-3 font-sans text-campo text-ink focus:border-red focus:bg-paper focus:outline-none aria-[invalid=true]:border-red';
+---
+
+<form
+  id="formulario-postal"
+  class="border-b border-dashed border-line p-postal cultura:border-r cultura:border-b-0"
+  method="post"
+  action="/api/contacto"
+  novalidate
+  data-error-inicio={t.error.inicio}
+  data-error-nombre={t.error.nombre}
+  data-error-correo={t.error.correo}
+  data-error-union={t.error.union}
+  data-error-fin={t.error.fin}
+  data-aviso={t.avisoSinEnvio}
+>
+  <label class="mb-4.5 block">
+    <span class="mb-1.5 block text-etiqueta font-semibold">{t.nombre}</span>
+    <input class={claseCampo} id="postal-nombre" name="nombre" autocomplete="name" required aria-describedby="postal-error" />
+  </label>
+  <label class="mb-4.5 block">
+    <span class="mb-1.5 block text-etiqueta font-semibold">{t.correo}</span>
+    <input
+      class={claseCampo}
+      id="postal-correo"
+      name="correo"
+      type="email"
+      autocomplete="email"
+      required
+      aria-describedby="postal-error"
+    />
+  </label>
+  <p id="postal-error" class="-mt-2.5 mb-2.5 min-h-linea-error text-pie text-redt" role="alert"></p>
+  <label class="mb-4.5 block">
+    <span class="mb-1.5 block text-etiqueta font-semibold">{t.mensaje}</span>
+    <textarea class:list={[claseCampo, 'renglones min-h-mensaje resize-y']} id="postal-mensaje" name="mensaje" placeholder={t.mensajeEjemplo}
+    ></textarea>
+  </label>
+  <button class="boton boton-principal" type="submit">{t.enviar}</button>
+  <p id="postal-aviso" class="mt-3.5 min-h-linea-aviso font-semibold text-redt" aria-live="polite"></p>
+</form>
+
+<style>
+  /* Renglones de postal cada 32px en el área de mensaje (DESIGN.md, sección 5). */
+  .renglones {
+    background-image: repeating-linear-gradient(transparent 0 31px, var(--color-line) 31px 32px);
+    line-height: 32px;
+    padding-top: 4px;
+  }
+</style>
+
+<script>
+  import { completar } from '../i18n';
+
+  const formulario = document.getElementById('formulario-postal');
+  const nombre = document.getElementById('postal-nombre');
+  const correo = document.getElementById('postal-correo');
+  const error = document.getElementById('postal-error');
+  const aviso = document.getElementById('postal-aviso');
+
+  if (
+    formulario instanceof HTMLFormElement &&
+    nombre instanceof HTMLInputElement &&
+    correo instanceof HTMLInputElement &&
+    error &&
+    aviso
+  ) {
+    const textos = formulario.dataset;
+    formulario.addEventListener('submit', (evento) => {
+      // Sin envío real hasta 02-04: el formulario nunca sale del navegador.
+      evento.preventDefault();
+      const nombreValido = nombre.value.trim() !== '';
+      const correoValido = correo.value !== '' && correo.validity.valid;
+      nombre.setAttribute('aria-invalid', String(!nombreValido));
+      correo.setAttribute('aria-invalid', String(!correoValido));
+
+      const problemas = [
+        ...(nombreValido ? [] : [textos.errorNombre]),
+        ...(correoValido ? [] : [textos.errorCorreo]),
+      ];
+      if (problemas.length > 0) {
+        error.textContent = `${textos.errorInicio}${problemas.join(textos.errorUnion)}${textos.errorFin}`;
+        aviso.textContent = '';
+        return;
+      }
+      error.textContent = '';
+      aviso.textContent = completar(textos.aviso ?? '', { nombre: nombre.value.trim() });
+    });
+  }
+</script>

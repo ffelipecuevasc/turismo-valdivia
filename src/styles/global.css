@@ -1,0 +1,428 @@
+/*
+ * Estilos globales y tokens de diseño de Turismo Valdivia.
+ * Fuente de verdad: DESIGN.md. Este es el único archivo de src/ que escribe colores literales.
+ */
+/* Solo se analizan las clases de src/ (no el index.html de la línea base ni la documentación). */
+@import "tailwindcss" source("../");
+
+/* ---------- Fuentes autoalojadas (DESIGN.md, sección 3) ---------- */
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/big-shoulders-display-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/big-shoulders-display-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/big-shoulders-display-900.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-700.woff2") format("woff2");
+}
+
+/* ---------- Tokens (DESIGN.md, secciones 2 a 4 y 8) ---------- */
+@theme {
+  /* Solo existen los colores y los puntos de quiebre del diseño. */
+  --color-*: initial;
+  --breakpoint-*: initial;
+
+  /* Superficies (2.1). light-dark() resuelve según color-scheme y data-theme. */
+  --color-paper: light-dark(#ffffff, #450000);
+  --color-fog: light-dark(#f4f5f6, #560303);
+  --color-mist: light-dark(#e8eaec, #660707);
+  --color-line: light-dark(#dfe2e5, rgb(255 255 255 / 0.2));
+
+  /* Acento y texto (2.2). */
+  --color-ink: light-dark(#151515, #ffffff);
+  --color-ink2: light-dark(#4b4e53, #ebe3e2);
+  --color-red: #dc0000;
+  --color-redt: light-dark(#dc0000, #ff2a1a);
+  --color-acc: light-dark(#dc0000, #ffffff);
+  --color-cta: light-dark(#dc0000, #ffffff);
+  --color-ctat: light-dark(#ffffff, #dc0000);
+  --color-ctah: light-dark(#b80000, #f1f1f1);
+
+  /* Valores fijos en ambos modos: texto sobre la foto y la franja roja, botón del hero (5.1). */
+  --color-white: #ffffff;
+  --color-red-hover: #b80000;
+  --color-hero-sombra: rgb(12 10 8 / 0.78);
+  --color-hero-media: rgb(12 10 8 / 0.35);
+  --color-hero-velo: rgb(12 10 8 / 0.45);
+
+  /* Tipografía (3). */
+  --font-disp: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+
+  /* Escala tipográfica (3.1). */
+  --text-cuerpo: 17px;
+  --text-cuerpo--line-height: 1.6;
+  --text-hero: clamp(5.2rem, 15vw, 12.5rem);
+  --text-hero--line-height: 0.82;
+  --text-hero-sub: clamp(1.25rem, 2.2vw, 1.75rem);
+  --text-hero-sub--line-height: 1.2;
+  --text-bajada: clamp(1.05rem, 1.4vw, 1.2rem);
+  --text-bajada--line-height: 1.6;
+  --text-h2: clamp(2.4rem, 5vw, 4rem);
+  --text-h2--line-height: 1.02;
+  --text-h2-intro: clamp(2.8rem, 6.4vw, 5.6rem);
+  --text-h2-intro--line-height: 0.92;
+  --text-h2-gastro: clamp(2.6rem, 6vw, 5rem);
+  --text-h2-gastro--line-height: 0.92;
+  --text-h3-ficha: clamp(2.2rem, 3.6vw, 3.2rem);
+  --text-h3-ficha--line-height: 1.02;
+  --text-h3-cultura: clamp(1.6rem, 2.6vw, 2.2rem);
+  --text-h3-cultura--line-height: 1.02;
+  --text-h3-plato: clamp(1.7rem, 2.3vw, 2.2rem);
+  --text-h3-plato--line-height: 1.02;
+  --text-sello: clamp(1.05rem, 1.5vw, 1.35rem);
+  --text-sello--line-height: 1.05;
+  --text-valor: 0.95rem;
+  --text-valor--line-height: 1;
+  --text-marca: 1.7rem;
+  --text-marca--line-height: 1;
+  --text-wordmark: clamp(2.4rem, 6.5vw, 5.5rem);
+  --text-wordmark--line-height: 0.85;
+  --text-lema: clamp(1.05rem, 1.6vw, 1.3rem);
+  --text-lema--line-height: 1.3;
+  --text-dato: 2rem;
+  --text-dato--line-height: 1;
+  --text-estampilla: 1.1rem;
+  --text-estampilla--line-height: 1;
+  --text-destinatario: 1.6rem;
+  --text-destinatario--line-height: 1.15;
+  --text-campo: 16px;
+  --text-campo--line-height: 1.5;
+  --text-boton: 1rem;
+  --text-boton--line-height: 1;
+  --text-menu: 0.95rem;
+  --text-secundario: 0.95rem;
+  --text-etiqueta: 0.92rem;
+  --text-plato: 0.93rem;
+  --text-plato--line-height: 1.45;
+  --text-pie: 0.9rem;
+  --text-coordenadas: 0.9rem;
+  --text-coordenadas--line-height: 1.5;
+  --text-nota: 0.85rem;
+  --text-sello-cultura: 1.05rem;
+  --text-sello-cultura--line-height: 1;
+  --text-sello-cultura-movil: 0.8rem;
+
+  --tracking-titular: 0.005em;
+  --tracking-hero: -0.005em;
+  --tracking-valor: 0.06em;
+  --tracking-marca: 0.04em;
+
+  /* Espaciado, retícula y forma (4). */
+  --spacing-nav: 72px;
+  --spacing-margen: clamp(18px, 4vw, 40px);
+  --spacing-intro-arriba: clamp(80px, 12vw, 150px);
+  --spacing-intro-abajo: clamp(60px, 8vw, 110px);
+  --spacing-turismo: clamp(70px, 9vw, 120px);
+  --spacing-cultura: clamp(80px, 10vw, 140px);
+  --spacing-gastro: clamp(80px, 10vw, 130px);
+  --spacing-contacto-arriba: clamp(90px, 11vw, 150px);
+  --spacing-contacto-abajo: clamp(70px, 8vw, 110px);
+  --spacing-pie: clamp(48px, 6vw, 80px);
+  --spacing-sellos: clamp(12px, 1.6vw, 20px);
+  --spacing-columnas: clamp(24px, 4vw, 56px);
+  --spacing-columnas-amplias: clamp(32px, 6vw, 90px);
+  --spacing-hero-abajo: clamp(56px, 10vh, 110px);
+  --spacing-encabezado: clamp(32px, 5vw, 56px);
+  --spacing-ficha: clamp(24px, 3vw, 40px);
+  --spacing-postal: clamp(24px, 4vw, 48px);
+  --spacing-timbre: clamp(28px, 4vw, 44px);
+  --spacing-ficha-fija: 100px;
+  --spacing-hero-minimo: 620px;
+  --spacing-encabezado-gastro: clamp(36px, 5vw, 60px);
+  --spacing-matasellos-postal: clamp(100px, 10vw, 130px);
+  --spacing-plato: 200px;
+  --spacing-plato-ancho: 250px;
+  --spacing-mensaje: 130px;
+  --spacing-titulo-ficha: 0.4em;
+  --spacing-titulo-fila: 0.3em;
+  --spacing-titulo-plato: 0.35em;
+  --spacing-linea-error: 1.4em;
+  --spacing-linea-aviso: 1.5em;
+
+  --container-sitio: 1240px;
+  --container-ancho: 1440px;
+  --container-encabezado: 720px;
+  --container-bajada: 34ch;
+  --container-texto: 52ch;
+  --container-texto-corto: 40ch;
+  --container-texto-fila: 58ch;
+  --container-texto-seccion: 44ch;
+  --container-texto-gastro: 46ch;
+  --container-estampilla: 360px;
+  --container-timbre: clamp(210px, 22vw, 300px);
+
+  --drop-shadow-sello: 0 6px 14px rgb(0 0 0 / 0.08);
+  --drop-shadow-plato: 0 10px 18px rgb(80 0 0 / 0.25);
+  --shadow-postal: 0 24px 50px -20px rgb(0 0 0 / 0.18);
+  --shadow-menu: 0 12px 24px rgb(0 0 0 / 0.08);
+  --shadow-filete: 0 1px 0 var(--color-line);
+
+  /* Puntos de quiebre: DESIGN.md los define como «≤ N px»; aquí se escribe el primer ancho
+     que ya no cumple esa condición, para usarlos como mínimos (móvil primero). */
+  --breakpoint-coordenadas: 761px;
+  --breakpoint-intro: 821px;
+  --breakpoint-cultura: 861px;
+  --breakpoint-turismo: 901px;
+  --breakpoint-menu: 981px;
+  --breakpoint-gastro: 1001px;
+
+  /* Movimiento (8). */
+  --ease-postal: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-asentar: asentar 2.4s var(--ease-postal) both;
+  --animate-timbrar: timbrar 0.9s var(--ease-postal) both;
+  --animate-entrar: entrar 0.6s var(--ease-postal);
+
+  @keyframes asentar {
+    from {
+      transform: scale(1.06);
+    }
+  }
+  /* Usa las propiedades rotate y scale (no transform) para no sumarse a la rotación fija del timbre. */
+  @keyframes timbrar {
+    0% {
+      opacity: 0;
+      rotate: -22deg;
+      scale: 1.6;
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      rotate: -8deg;
+      scale: 1;
+    }
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+/* ---------- Reglas globales ---------- */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--spacing-nav);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-cuerpo);
+    line-height: var(--text-cuerpo--line-height);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-red);
+    color: var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acc);
+    outline-offset: 3px;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-disp);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: var(--tracking-titular);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ---------- Utilidades propias (lo que Tailwind no expresa bien) ---------- */
+
+/* Contenedor del sitio: ancho máximo y márgenes laterales (DESIGN.md, sección 4). */
+@utility contenedor {
+  width: 100%;
+  max-width: var(--container-sitio);
+  margin-inline: auto;
+  padding-inline: var(--spacing-margen);
+}
+
+/* Objetos de papel: blanco con tinta roja en ambos modos (DESIGN.md, sección 2.2). */
+@utility papel {
+  color-scheme: light;
+  --color-paper: #ffffff;
+  --color-fog: #f4f5f6;
+  --color-ink: #151515;
+  --color-ink2: #4b4e53;
+  --color-line: #dfe2e5;
+  --color-redt: #dc0000;
+  --color-acc: #dc0000;
+  --color-cta: #dc0000;
+  --color-ctat: #ffffff;
+  --color-ctah: #b80000;
+  /* El color se hereda ya resuelto: se vuelve a declarar para que el texto use la tinta del papel. */
+  color: var(--color-ink);
+}
+
+/* Perforación de estampilla (DESIGN.md, sección 5). El radio se ajusta con perforado-grande o perforado-chico. */
+@utility perforado {
+  padding: calc(var(--perforacion, 5px) * 1.6);
+  background-color: var(--color-paper);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle var(--perforacion, 5px), #0000 96%, #000)
+      calc(var(--perforacion, 5px) * -1.5) calc(var(--perforacion, 5px) * -1.5) /
+      calc(var(--perforacion, 5px) * 3) calc(var(--perforacion, 5px) * 3) round;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle var(--perforacion, 5px), #0000 96%, #000)
+      calc(var(--perforacion, 5px) * -1.5) calc(var(--perforacion, 5px) * -1.5) /
+      calc(var(--perforacion, 5px) * 3) calc(var(--perforacion, 5px) * 3) round;
+}
+@utility perforado-grande {
+  --perforacion: 7px;
+}
+@utility perforado-chico {
+  --perforacion: 4px;
+}
+
+/* Bordes dentados de sección: semicírculos de 9px cada 26px (DESIGN.md, sección 5). */
+@utility dentado-abajo {
+  -webkit-mask: radial-gradient(circle 9px at 50% 100%, #0000 96%, #000) 0 0 / 26px 100% repeat-x;
+  mask: radial-gradient(circle 9px at 50% 100%, #0000 96%, #000) 0 0 / 26px 100% repeat-x;
+}
+@utility dentado-ambos {
+  -webkit-mask:
+    radial-gradient(circle 9px at 50% 0, #0000 96%, #000) 0 0 / 26px 51% repeat-x,
+    radial-gradient(circle 9px at 50% 100%, #0000 96%, #000) 0 100% / 26px 51% repeat-x;
+  mask:
+    radial-gradient(circle 9px at 50% 0, #0000 96%, #000) 0 0 / 26px 51% repeat-x,
+    radial-gradient(circle 9px at 50% 100%, #0000 96%, #000) 0 100% / 26px 51% repeat-x;
+}
+
+/* Botones (DESIGN.md, sección 5.1). */
+@utility boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding-inline: 1.4em;
+  font-family: var(--font-sans);
+  font-size: var(--text-boton);
+  font-weight: 600;
+  line-height: var(--text-boton--line-height);
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    transform 0.25s var(--ease-postal);
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility boton-principal {
+  background-color: var(--color-cta);
+  color: var(--color-ctat);
+  &:hover {
+    background-color: var(--color-ctah);
+  }
+}
+@utility boton-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+@utility boton-hero {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  &:hover {
+    background-color: var(--color-red-hover);
+  }
+}

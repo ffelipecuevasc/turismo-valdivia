@@ -1,0 +1,11 @@
+# Protección de la cadena de suministro (RDA-004).
+# Proyecto de un solo paquete: no se declaran `packages`.
+
+# Antigüedad mínima de una versión antes de instalarla: 7 días (10080 minutos).
+# Valor sugerido en RDA-004, pendiente de la aceptación del desarrollador.
+minimumReleaseAge: 10080
+
+# Scripts de instalación: solo se permiten los que el proyecto necesita para compilar.
+# Cualquier otro paquete con scripts queda bloqueado y la instalación falla (strictDepBuilds).
+allowBuilds:
+  sharp: true

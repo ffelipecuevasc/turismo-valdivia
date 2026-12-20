@@ -1,0 +1,113 @@
+---
+/**
+ * Matasellos de la emisión postal (DESIGN.md, sección 5, «Elementos de la emisión postal»):
+ * - `timbre`: timbre principal de la intro (anillo doble, «1552», «VALDIVIA» y cuatro ondas).
+ * - `postal`: matasellos de la postal de contacto, con el día y el año del visitante.
+ * - `timbrado`: marca que aparece sobre el sello de lugar seleccionado, con la fecha completa.
+ * Las fechas se completan en el navegador con la fecha local; sin JavaScript quedan vacías.
+ * Son decorativos: aria-hidden.
+ */
+import { textos } from '../i18n';
+
+interface Props {
+  variante: 'timbre' | 'postal' | 'timbrado';
+  /** Texto del anillo (timbre y postal). */
+  anillo?: string;
+  /** Texto central (timbre: año de fundación; timbrado: nombre de la ciudad). */
+  centro?: string;
+  /** Texto bajo el centro (timbre). */
+  pie?: string;
+  /** Prefijo único para los id internos del SVG (timbre y postal). */
+  id?: string;
+  class?: string;
+}
+
+const { variante, anillo = '', centro = '', pie = '', id = variante, class: clase } = Astro.props;
+const meses = textos().fechas.mesesCortos.join(',');
+---
+
+{
+  variante === 'timbre' && (
+    <svg class:list={['matasellos', clase]} viewBox="0 0 340 200" aria-hidden="true">
+      <defs>
+        <path id={`${id}-anillo`} d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0" />
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5" />
+      <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="2" />
+      <text font-size="19" letter-spacing="2">
+        <textPath href={`#${id}-anillo`} textLength="420">
+          {anillo}
+        </textPath>
+      </text>
+      <text x="100" y="98" font-size="34" text-anchor="middle">
+        {centro}
+      </text>
+      <text x="100" y="122" font-size="15" text-anchor="middle" letter-spacing="2">
+        {pie}
+      </text>
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+        <path d="M200 62 q17 -11 34 0 t34 0 t34 0 t34 0" />
+        <path d="M204 86 q17 -11 34 0 t34 0 t34 0 t34 0" />
+        <path d="M204 110 q17 -11 34 0 t34 0 t34 0 t34 0" />
+        <path d="M200 134 q17 -11 34 0 t34 0 t34 0 t34 0" />
+      </g>
+    </svg>
+  )
+}
+{
+  variante === 'postal' && (
+    <svg class:list={['matasellos', clase]} viewBox="0 0 200 200" aria-hidden="true" data-meses={meses}>
+      <defs>
+        <path id={`${id}-anillo`} d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0" />
+      </defs>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5" />
+      <text font-size="20" letter-spacing="2">
+        <textPath href={`#${id}-anillo`} textLength="430">
+          {anillo}
+        </textPath>
+      </text>
+      <text x="100" y="96" font-size="30" text-anchor="middle" data-fecha="dia-mes" />
+      <text x="100" y="124" font-size="18" text-anchor="middle" data-fecha="anio" />
+    </svg>
+  )
+}
+{
+  variante === 'timbrado' && (
+    <svg class:list={['matasellos', clase]} viewBox="0 0 200 120" aria-hidden="true" data-meses={meses}>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="5" />
+      <text x="60" y="56" text-anchor="middle" font-size="20">
+        {centro}
+      </text>
+      <text x="60" y="78" text-anchor="middle" font-size="15" data-fecha="completa" />
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+        <path d="M116 40q10-8 20 0t20 0 20 0" />
+        <path d="M116 60q10-8 20 0t20 0 20 0" />
+        <path d="M116 80q10-8 20 0t20 0 20 0" />
+      </g>
+    </svg>
+  )
+}
+
+<style>
+  .matasellos text {
+    font-family: var(--font-disp);
+    font-weight: 800;
+    fill: currentColor;
+  }
+</style>
+
+<script>
+  // Fecha local del visitante en el formato de la línea base: «14 DIC 2026» (spec-sellos-de-lugares, CA-05).
+  const hoy = new Date();
+  document.querySelectorAll<SVGElement>('svg[data-meses]').forEach((svg) => {
+    const mes = (svg.dataset.meses ?? '').split(',')[hoy.getMonth()] ?? '';
+    const valores: Record<string, string> = {
+      'dia-mes': `${hoy.getDate()} ${mes}`,
+      anio: String(hoy.getFullYear()),
+      completa: `${hoy.getDate()} ${mes} ${hoy.getFullYear()}`,
+    };
+    svg.querySelectorAll<SVGTextElement>('[data-fecha]').forEach((texto) => {
+      texto.textContent = valores[texto.dataset.fecha ?? ''] ?? '';
+    });
+  });
+</script>

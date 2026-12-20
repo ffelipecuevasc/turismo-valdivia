@@ -1,0 +1,41 @@
+---
+/** Hero de la página de inicio (DESIGN.md, secciones 2.2, 3.1, 5 y 7). */
+import ImagenHero from './ImagenHero.astro';
+import { textos } from '../i18n';
+
+const t = textos().hero;
+---
+
+<section id="inicio" aria-labelledby="inicio-titulo" class="dentado-abajo relative h-svh min-h-hero-minimo overflow-hidden text-white">
+  <ImagenHero alt={t.imagenAlt} class="absolute inset-0 size-full animate-asentar object-cover object-[50%_42%]" />
+  <div class="velo absolute inset-0" aria-hidden="true"></div>
+  <div class="relative z-1 mx-auto flex h-full max-w-ancho flex-col justify-end px-margen pb-hero-abajo">
+    <h1 id="inicio-titulo" class="w-fit text-hero font-black tracking-hero uppercase">
+      {t.titulo}
+      <small class="mt-2.5 block font-sans text-hero-sub font-medium tracking-normal normal-case coordenadas:mt-3.5">
+        {t.subtitulo}
+      </small>
+    </h1>
+    <p class="mt-6.5 mb-7 max-w-bajada text-bajada text-white/92">{t.bajada}</p>
+    <div class="flex flex-wrap items-center gap-3.5">
+      <a class="boton boton-hero" href={t.botonPrincipal.href}>{t.botonPrincipal.texto}</a>
+      <a class="inline-flex min-h-12 items-center px-1.5 font-semibold text-white underline" href={t.botonSecundario.href}>
+        {t.botonSecundario.texto}
+      </a>
+    </div>
+  </div>
+  <p
+    class="absolute right-margen bottom-hero-abajo z-1 hidden text-right font-sans text-coordenadas font-semibold text-white/85 tabular-nums coordenadas:block"
+  >
+    {t.coordenadas}<br />{t.region}
+  </p>
+</section>
+
+<style>
+  /* Degradado sobre la foto para que el texto blanco se lea (DESIGN.md, sección 2.2, «Otros colores»). */
+  .velo {
+    background:
+      linear-gradient(to top, var(--color-hero-sombra) 0%, var(--color-hero-media) 38%, transparent 62%),
+      linear-gradient(to right, var(--color-hero-velo), transparent 55%);
+  }
+</style>

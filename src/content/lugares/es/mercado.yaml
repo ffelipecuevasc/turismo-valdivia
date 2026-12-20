@@ -1,0 +1,9 @@
+nombre: Mercado Fluvial
+valor: Mercado
+etiqueta: Patrimonio · Gastronomía
+descripcion: El corazón vivo de la orilla. Los pescadores ofrecen sus capturas junto al río mientras los lobos marinos esperan su parte. Mariscos frescos, salmón ahumado y el ritmo de cada mañana desde hace generaciones.
+consejo: Ve temprano en la mañana, cuando el mercado está en plena actividad.
+orden: 2
+imagen:
+  src: ../../../assets/lugares/mercado.webp
+  alt: El río Valdivia visto desde lo alto, con embarcaciones de paseo amarradas frente al Mercado Fluvial y la costanera

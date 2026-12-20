@@ -1,7 +1,7 @@
 # Iteración 01-01 · Andamiaje seguro con Astro, Tailwind v4 y PNPM
 
 - **Épica:** 01 · Fundación en Astro
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-01-andamiaje-seguro
 - **Depende de:** —
 - **Especificación:** —

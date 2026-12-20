@@ -2,8 +2,8 @@
 
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
-- **Última actualización:** 2026-12-14
-- **Iteración activa:** ninguna; la próxima es 01-01, tras aceptar RDA-004.
+- **Última actualización:** 2026-12-20
+- **Iteración activa:** ninguna; 01-01 a 01-07 y el cierre de la Épica 01 están En revisión, a la espera de la revisión visual y el commit.
 - **Próximo hito:** sitio publicado en `turismovaldivia.cl` con la página de inicio en Astro (cierre de la Épica 02).
 - **Entrega comprometida:** sin fecha comprometida.
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`); `main` es producción.
@@ -19,13 +19,13 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | Iteración | Nombre | Épica | Estado | Depende de | Bitácoras |
 | :-------- | :----- | :---- | :----- | :--------- | :-------- |
 | 00 | Línea base | 00 | Terminada | — | — |
-| 01-01 | Andamiaje seguro con Astro, Tailwind v4 y PNPM | 01 | Pendiente | — | — |
-| 01-02 | Tokens de diseño, fuentes autoalojadas y layout base | 01 | Pendiente | 01-01 | — |
-| 01-03 | Imágenes maestras y flujo con `astro:assets` | 01 | Pendiente | 01-01 | — |
-| 01-04 | Navegación, hero, intro y pie de página | 01 | Pendiente | 01-02, 01-03 | — |
-| 01-05 | Sección Turismo: sellos de lugares y ficha | 01 | Pendiente | 01-04 | — |
-| 01-06 | Cultura, Gastronomía y postal de contacto | 01 | Pendiente | 01-04 | — |
-| 01-07 | Paridad con `DESIGN.md` y retiro de la línea base | 01 | Pendiente | 01-05, 01-06 | — |
+| 01-01 | Andamiaje seguro con Astro, Tailwind v4 y PNPM | 01 | En revisión | — | [bitacora-01-01](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-01.md) |
+| 01-02 | Tokens de diseño, fuentes autoalojadas y layout base | 01 | En revisión | 01-01 | [bitacora-01-02](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-02.md) |
+| 01-03 | Imágenes maestras y flujo con `astro:assets` | 01 | En revisión | 01-01 | [bitacora-01-03](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-03.md) |
+| 01-04 | Navegación, hero, intro y pie de página | 01 | En revisión | 01-02, 01-03 | [bitacora-01-04](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-04.md) |
+| 01-05 | Sección Turismo: sellos de lugares y ficha | 01 | En revisión | 01-04 | [bitacora-01-05](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-05.md) |
+| 01-06 | Cultura, Gastronomía y postal de contacto | 01 | En revisión | 01-04 | [bitacora-01-06](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-06.md) |
+| 01-07 | Paridad con `DESIGN.md` y retiro de la línea base | 01 | En revisión | 01-05, 01-06 | [bitacora-01-07](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-07.md) |
 | 02-01 | Despliegue en Cloudflare Workers con vistas previas | 02 | Pendiente | 01-07 | — |
 | 02-02 | Dominio oficial y redirección de `www` | 02 | Pendiente | 02-01 | — |
 | 02-03 | Correo `contacto@` con Email Routing | 02 | Pendiente | 02-02 | — |
@@ -46,14 +46,14 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 
 | Prioridad | Elemento | Tipo | Especificación | Iteración | Estado |
 | :-------- | :------- | :--- | :------------- | :-------- | :----- |
-| 1 | Proyecto Astro con PNPM endurecido y archivo de bloqueo versionado (AUD-01-001) | Técnico | — | 01-01 | Pendiente |
-| 2 | Tokens de `DESIGN.md` con el modo oscuro rojo (AUD-01-002) | Corrección | — | 01-02 | Pendiente |
-| 3 | Fuentes autoalojadas y layout con `<main>`, enlace de salto y metadatos básicos (AUD-01-003, AUD-01-006, AUD-01-007) | Técnico | — | 01-02 | Pendiente |
-| 4 | Imágenes maestras con `astro:assets` y original fuera del repositorio (AUD-01-003, AUD-01-004, AUD-01-011) | Técnico | — | 01-03 | Pendiente |
-| 5 | Componentes de navegación, hero, intro y pie (AUD-01-010) | Funcionalidad | — | 01-04 | Pendiente |
-| 6 | Sellos de lugares con contenido en el HTML (AUD-01-005) | Funcionalidad | spec-sellos-de-lugares | 01-05 | Pendiente |
-| 7 | Cultura, Gastronomía y postal sin textos de maqueta (AUD-01-005, AUD-01-009) | Funcionalidad | spec-formulario-contacto | 01-06 | Pendiente |
-| 8 | Paridad visual y retiro del `index.html` monolítico | Técnico | — | 01-07 | Pendiente |
+| 1 | Proyecto Astro con PNPM endurecido y archivo de bloqueo versionado (AUD-01-001) | Técnico | — | 01-01 | En revisión |
+| 2 | Tokens de `DESIGN.md` con el modo oscuro rojo (AUD-01-002) | Corrección | — | 01-02 | En revisión |
+| 3 | Fuentes autoalojadas y layout con `<main>`, enlace de salto y metadatos básicos (AUD-01-003, AUD-01-006, AUD-01-007) | Técnico | — | 01-02 | En revisión |
+| 4 | Imágenes maestras con `astro:assets` y original fuera del repositorio (AUD-01-003, AUD-01-004, AUD-01-011) | Técnico | — | 01-03 | En revisión |
+| 5 | Componentes de navegación, hero, intro y pie (AUD-01-010) | Funcionalidad | — | 01-04 | En revisión |
+| 6 | Sellos de lugares con contenido en el HTML (AUD-01-005) | Funcionalidad | spec-sellos-de-lugares | 01-05 | En revisión |
+| 7 | Cultura, Gastronomía y postal sin textos de maqueta (AUD-01-005, AUD-01-009) | Funcionalidad | spec-formulario-contacto | 01-06 | En revisión |
+| 8 | Paridad visual y retiro del `index.html` monolítico | Técnico | — | 01-07 | En revisión |
 | 9 | Despliegue en Cloudflare Workers con vistas previas por rama | Técnico | — | 02-01 | Pendiente |
 | 10 | Dominio `turismovaldivia.cl` y redirección 301 desde `www` | Técnico | — | 02-02 | Pendiente |
 | 11 | Reenvío de `contacto@turismovaldivia.cl` | Técnico | — | 02-03 | Pendiente |
@@ -76,7 +76,7 @@ Mientras falten, se usa `PENDIENTE_CLIENTE` donde corresponda. Una regla de nego
 | Dirección, horario, teléfono y correo de la oficina de turismo de Valdivia que el sitio recomendará | AUD-01-009 | 01-06 | Pendiente |
 | Confirmar los datos de la línea base: tiempos de vuelo y bus, «capital cervecera de Chile», recorridos de Kunstmann, especies del Santuario Río Cruces | — | 01-05, 01-06 | Pendiente |
 | Lista definitiva de ámbitos de Turismo y lugares de cada uno | — | Épica 05 | Pendiente |
-| Selección de fotografías para la página de inicio y para cada ámbito | — | 01-03, Épica 05 | Pendiente |
+| Selección de fotografías para cada ámbito de Turismo (las de la página de inicio ya están en `src/assets/`) | — | Épica 05 | Pendiente |
 | Regla de negocio candidata: el planificador de viaje cuesta alrededor de $5.000 CLP | — | Épica 08 | Pendiente |
 | Regla de negocio candidata: el planificador se entrega en una sección privada del sitio, con acceso por token o clave | — | Épica 08 | Pendiente |
 
@@ -86,15 +86,22 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 
 | Tema | RDA o hallazgo | Responsable |
 | :--- | :------------- | :---------- |
-| Aceptar la protección de PNPM y fijar la antigüedad mínima de las versiones (sugerencia: 7 días) | RDA-004 | Desarrollador |
-| Versión de Node LTS para `.nvmrc` | RDA-004 | Desarrollador |
+| Aceptar la protección de PNPM y fijar la antigüedad mínima de las versiones (aplicada la sugerencia de 7 días en 01-01) | RDA-004 | Desarrollador |
+| Versión de Node LTS para `.nvmrc` (aplicada la 26, LTS activa, en 01-01) | RDA-004 | Desarrollador |
 | Rutas traducidas en inglés y quién redacta o revisa los textos en inglés | RDA-005 | Desarrollador |
-| Dónde se respaldan los originales de las fotografías y tamaño de las maestras | RDA-006 | Desarrollador |
+| Dónde se respaldan los originales de las fotografías y tamaño de las maestras (las maestras quedaron en WebP de 2560 px; respaldar `Valdivia.jpg` y las seis fotos antes del commit de 01-03) | RDA-006 | Desarrollador |
 | Reescribir o no el historial de Git para quitar `Valdivia.jpg` | RDA-006 | Desarrollador |
 | Direcciones remitente y de destino del formulario | RDA-007 | Desarrollador |
 | Protección contra spam del formulario sin scripts de terceros | RDA-007 | Desarrollador |
 | Token del snippet de Web Analytics | RDA-008 | Desarrollador |
 | Recordar o no la elección de modo claro u oscuro entre páginas | AUD-01-012 | Desarrollador |
+| Aprobar la meta descripción de la página de inicio (texto en `src/i18n/es.ts`) | 01-02 | Desarrollador |
+| Aprobar el aviso de la postal mientras no exista el envío real (texto en `src/i18n/es.ts`) | 01-06, spec-formulario-contacto | Desarrollador |
+| Aprobar los textos alternativos de las fotos de los cinco sellos de Turismo | 01-05, spec-sellos-de-lugares | Desarrollador |
+| ¿Otra foto para la estampilla de Cultura? Hoy usa el recorte de la bandera de la foto principal | 01-03, 01-06 | Desarrollador |
+| ¿El sello de Cultura muestra «UACh» con la «h» minúscula? Hoy se ve «UACH» por la transformación a mayúsculas | 01-07, `DESIGN.md` | Desarrollador |
+| Revisar las propuestas P-001 (nombres de los tokens) y P-002 (fotos en los sellos) sobre `DESIGN.md` | `propuestas-documentos-protegidos.md` | Desarrollador |
+| Revisión visual con Playwright MCP de la Épica 01 (lista en la bitácora 01-07) | Épica 01 | Desarrollador |
 | Licencia del código y condiciones de uso de fotos y marca | — | Desarrollador |
 | Metas numéricas de visitas y mensajes | — | Desarrollador |
 | Adoptar o no Prettier como formato obligatorio | — | Desarrollador |
@@ -112,7 +119,8 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 
 | Propuesta | Origen | Fecha |
 | :-------- | :----- | :---- |
-| — | — | — |
+| Pruebas automatizadas de los scripts de la página (sellos, menú, modo y formulario). En 01-07 se probaron con jsdom fuera del repositorio; versionarlas exige una dependencia de desarrollo (RDA-001) | 01-07 | 2026-12-20 |
+| Cerrar el menú móvil con la tecla Escape y devolver el foco al botón | 01-04 | 2026-12-20 |
 
 ## 7. Historial
 
@@ -122,3 +130,13 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | :---- | :----- |
 | 2026-12-14 | Creación de la documentación del proyecto: nivel mediano, línea base (Épica 00) y 8 épicas previstas; 12 iteraciones detalladas en las Épicas 01 y 02. |
 | 2026-12-14 | Auditoría 01 de la línea base: 12 hallazgos (3 Altos, 6 Medios, 3 Bajos), en [auditoria-01.md](auditorias/auditoria-01.md). |
+| 2026-12-20 | 01-01 en revisión: proyecto Astro 7 con Tailwind v4 y PNPM 12, lockfile versionado; ver [bitacora-01-01](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-01.md). |
+| 2026-12-20 | 01-02 en revisión: tokens de `DESIGN.md`, fuentes autoalojadas y layout base; ver [bitacora-01-02](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-02.md). |
+| 2026-12-20 | 01-03 en revisión: maestras WebP de la página de inicio en `src/assets/` y `static/` retirado; ver [bitacora-01-03](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-03.md). |
+| 2026-12-20 | 01-04 en revisión: navegación, hero, intro y pie como componentes; ver [bitacora-01-04](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-04.md). |
+| 2026-12-20 | 01-05 en revisión: colección `lugares` y sección Turismo en el HTML; ver [bitacora-01-05](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-05.md). |
+| 2026-12-20 | 01-06 en revisión: Cultura, Gastronomía y postal con validación; ver [bitacora-01-06](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-06.md). |
+| 2026-12-20 | 01-07 en revisión: paridad revisada en el código, peso medido e `index.html` retirado; ver [bitacora-01-07](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-07.md). |
+| 2026-12-20 | Cierre de la Épica 01 en revisión y revisión de la Épica 02 sin cambios de alcance; ver [bitacora-01-cierre](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-cierre.md). |
+| 2026-12-20 | Propuestas P-001 (nombres de los tokens) y P-002 (fotos en los sellos) sobre `DESIGN.md`, en [propuestas-documentos-protegidos.md](propuestas-documentos-protegidos.md). |
+| 2026-12-20 | Índice de auditoría: hallazgos de la Auditoría 01 cerrados en la Épica 01 y su iteración corregida donde no coincidía con las iteraciones. |

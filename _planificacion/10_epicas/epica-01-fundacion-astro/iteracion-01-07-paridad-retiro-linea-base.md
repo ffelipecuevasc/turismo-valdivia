@@ -1,7 +1,7 @@
 # Iteración 01-07 · Paridad con `DESIGN.md` y retiro de la línea base
 
 - **Épica:** 01 · Fundación en Astro
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-07-paridad-retiro-linea-base
 - **Depende de:** 01-05, 01-06
 - **Especificación:** —

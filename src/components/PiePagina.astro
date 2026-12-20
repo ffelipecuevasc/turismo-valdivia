@@ -1,0 +1,38 @@
+---
+/** Pie de página (DESIGN.md, secciones 3.1 y 5). */
+import { completar, textos } from '../i18n';
+
+const t = textos();
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-fog pt-pie pb-8">
+  <div class="contenedor">
+    <div class="flex flex-wrap items-end justify-between gap-7">
+      <p class="font-disp text-wordmark font-black text-redt uppercase">
+        {t.pie.marca}
+        <small class="mt-2 block font-sans text-lema font-semibold text-ink normal-case">{t.pie.lema}</small>
+      </p>
+      <nav class="flex flex-wrap gap-x-5.5 gap-y-1" aria-label={t.pie.etiqueta}>
+        {
+          t.navegacion.enlaces.map((enlace) => (
+            <a class="py-2 font-medium no-underline hover:underline" href={enlace.href}>
+              {enlace.texto}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+    <div
+      class="mt-10 flex flex-wrap justify-between gap-2.5 border-t border-line pt-5 text-pie text-ink2 tabular-nums"
+    >
+      <span>{completar(t.pie.derechos, { anio })}</span>
+      <span>
+        {t.pie.desarrollo}
+        <a class="font-semibold text-ink hover:text-acc" href={t.pie.autor.href} target="_blank" rel="noopener">
+          {t.pie.autor.texto}
+        </a>
+      </span>
+    </div>
+  </div>
+</footer>

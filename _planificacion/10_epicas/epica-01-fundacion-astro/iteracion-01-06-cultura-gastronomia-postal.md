@@ -1,7 +1,7 @@
 # Iteración 01-06 · Cultura, Gastronomía y postal de contacto
 
 - **Épica:** 01 · Fundación en Astro
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-06-cultura-gastronomia-postal
 - **Depende de:** 01-04
 - **Especificación:** spec-formulario-contacto.md (CA-01, CA-02, CA-03)
@@ -37,8 +37,8 @@ Reconstruir Cultura, Gastronomía y la postal de contacto como componentes con s
 1. Proponer la rama y esperar la aprobación, y confirmar que `spec-formulario-contacto.md` está `Aprobada`.
 2. Crear la colección `platos` y `SelloPlato.astro`.
 3. Crear `SeccionGastronomia.astro` con la franja dentada y la rotación alterna de los sellos.
-4. Crear `SeccionCultura.astro` con la estampilla fotográfica (`bandera.jpg`) y las cuatro filas.
-5. Crear `PostalContacto.astro` y `FormularioContacto.astro` con la validación de CA-01 a CA-03; la oficina de turismo se muestra con `PENDIENTE_CLIENTE` solo en el código fuente y se oculta del sitio hasta tener los datos.
+4. Crear `SeccionCultura.astro` con la estampilla fotográfica (`bandera.webp`) y las cuatro filas.
+5. Crear `PostalContacto.astro` (con `valdivia.webp` en la estampilla pequeña) y `FormularioContacto.astro` con la validación de CA-01 a CA-03; la oficina de turismo se muestra con `PENDIENTE_CLIENTE` solo en el código fuente y se oculta del sitio hasta tener los datos.
 6. Pasar los textos a `src/i18n/es.ts` y agregar las tres secciones a `src/pages/index.astro`.
 7. Revisar con Playwright en 360 px y 1440 px, claro y oscuro, incluido el envío con campos vacíos y con correo inválido (datos inventados).
 8. Escribir la bitácora y actualizar el registro y el índice de auditoría.

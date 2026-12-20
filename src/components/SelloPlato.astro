@@ -1,0 +1,32 @@
+---
+/** Sello de Gastronomía (DESIGN.md, sección 5): papel perforado con la numeración de la «Serie sabores». */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  plato: CollectionEntry<'platos'>;
+  /** Texto de la numeración, ya armado: «Serie sabores · 1/5». */
+  numeracion: string;
+}
+
+const { plato, numeracion } = Astro.props;
+---
+
+<li class="sello-plato text-ink drop-shadow-plato">
+  <div class="papel perforado h-full">
+    <div class="flex h-full min-h-plato flex-col border-[1.5px] border-red px-3.5 py-4 gastro:min-h-plato-ancho">
+      <span class="font-sans text-nota font-semibold text-redt tabular-nums">{numeracion}</span>
+      <h3 class="mt-auto mb-titulo-plato pt-7 text-h3-plato text-redt uppercase">{plato.data.nombre}</h3>
+      <p class="text-plato text-ink2">{plato.data.descripcion}</p>
+    </div>
+  </div>
+</li>
+
+<style>
+  /* Los impares giran −1.5° y los pares +1.2° con 14px de desfase vertical. */
+  .sello-plato:nth-child(odd) {
+    transform: rotate(-1.5deg);
+  }
+  .sello-plato:nth-child(even) {
+    transform: rotate(1.2deg) translateY(14px);
+  }
+</style>

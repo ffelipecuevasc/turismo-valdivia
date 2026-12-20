@@ -1,0 +1,64 @@
+---
+/**
+ * Sección Turismo, «Lugares para timbrar» (spec-sellos-de-lugares.md).
+ * Mejora progresiva: sin JavaScript se ven los cinco sellos y las cinco fichas; con JavaScript,
+ * solo la ficha del sello elegido.
+ */
+import { getCollection } from 'astro:content';
+import SelloLugar from './SelloLugar.astro';
+import FichaLugar from './FichaLugar.astro';
+import { idiomaPorDefecto, textos } from '../../i18n';
+
+const idioma = idiomaPorDefecto;
+const t = textos(idioma).turismo;
+const prefijo = `${idioma}/`;
+
+const lugares = (await getCollection('lugares', ({ id }) => id.startsWith(prefijo)))
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .map((lugar, indice) => ({ lugar, clave: lugar.id.slice(prefijo.length), activo: indice === 0 }));
+---
+
+<section id="turismo" class="bg-fog py-turismo" aria-labelledby="turismo-titulo">
+  <div class="contenedor">
+    <div class="mb-encabezado flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <h2 id="turismo-titulo">{t.titulo}</h2>
+      <p class="max-w-texto-seccion text-ink2">{t.bajada}</p>
+    </div>
+    <div class="grid items-start gap-columnas turismo:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div class="grid grid-cols-2 gap-sellos turismo:grid-cols-3" role="group" aria-label={t.grupoEtiqueta} data-hoja-sellos>
+        {lugares.map(({ lugar, clave, activo }) => <SelloLugar lugar={lugar} clave={clave} seleccionado={activo} />)}
+      </div>
+      <div class="fichas grid gap-sellos turismo:sticky turismo:top-ficha-fija" aria-live="polite">
+        {lugares.map(({ lugar, clave, activo }) => <FichaLugar lugar={lugar} clave={clave} activa={activo} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Con JavaScript disponible, solo se muestra la ficha activa (CA-02). */
+  @media (scripting: enabled) {
+    .fichas > :global(.ficha[data-activa='false']) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Selección de sellos (spec-sellos-de-lugares, CA-02 a CA-04): un solo sello con aria-pressed="true"
+  // y su ficha visible. El foco se queda en el sello; la región aria-live anuncia el cambio.
+  const hoja = document.querySelector<HTMLElement>('[data-hoja-sellos]');
+  if (hoja) {
+    const sellos = [...hoja.querySelectorAll<HTMLButtonElement>('button[data-lugar]')];
+    hoja.addEventListener('click', (evento) => {
+      const elegido = evento.target instanceof Element ? evento.target.closest('button[data-lugar]') : null;
+      if (!(elegido instanceof HTMLButtonElement)) return;
+      for (const sello of sellos) {
+        const activo = sello === elegido;
+        sello.setAttribute('aria-pressed', String(activo));
+        const ficha = document.getElementById(sello.getAttribute('aria-controls') ?? '');
+        if (ficha) ficha.dataset.activa = String(activo);
+      }
+    });
+  }
+</script>

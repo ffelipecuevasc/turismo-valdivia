@@ -1,7 +1,7 @@
 # Iteración 01-02 · Tokens de diseño, fuentes autoalojadas y layout base
 
 - **Épica:** 01 · Fundación en Astro
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-02-tokens-fuentes-layout
 - **Depende de:** 01-01
 - **Especificación:** —

@@ -38,9 +38,9 @@ Icon
 node_modules/
 jspm_packages/
 web_modules/
+# pnpm-lock.yaml se versiona (RDA-004); los archivos de bloqueo de otros gestores no.
 package-lock.json
 yarn.lock
-pnpm-lock.yaml
 
 # ==========================================
 # Archivos de entorno y variables secretas
@@ -50,6 +50,8 @@ pnpm-lock.yaml
 .env.development.local
 .env.test.local
 .env.production.local
+.dev.vars*
+.wrangler/
 
 # ==========================================
 # Logs y caché de herramientas frontend
@@ -71,3 +73,9 @@ yarn-error.log*
 dist/
 build/
 out/
+
+# ==========================================
+# Astro y herramientas del agente
+# ==========================================
+.astro/
+.playwright-mcp/

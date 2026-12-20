@@ -1,0 +1,66 @@
+---
+/** Intro de la página de inicio: timbre principal, titular y tres datos (DESIGN.md, secciones 3.1, 4 y 5). */
+import Matasellos from './Matasellos.astro';
+import { textos } from '../i18n';
+
+const t = textos().intro;
+---
+
+<section class="pt-intro-arriba pb-intro-abajo" aria-labelledby="intro-titulo">
+  <div class="contenedor grid items-end gap-columnas-amplias intro:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <div>
+      <Matasellos
+        variante="timbre"
+        id="timbre-intro"
+        anillo={t.timbre.anillo}
+        centro={t.timbre.anio}
+        pie={t.timbre.ciudad}
+        class="timbre mb-timbre -ml-1.5 block w-timbre -rotate-8 text-redt"
+      />
+      <h2 id="intro-titulo" class="text-h2-intro">
+        {t.titulo} <em class="text-redt not-italic">{t.tituloAcento}</em>
+      </h2>
+    </div>
+    <div>
+      <p class="mb-5 max-w-texto text-ink2">{t.parrafo}</p>
+      <ul class="flex flex-wrap gap-x-7 gap-y-2.5 border-t border-line pt-5.5 text-secundario text-ink2">
+        {
+          t.datos.map((dato) => (
+            <li>
+              <b class="block font-disp text-dato font-extrabold text-ink">{dato.valor}</b>
+              {dato.texto}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* El timbre entra al ser visible en un 40 % (DESIGN.md, sección 8). Sin JavaScript o con
+     movimiento reducido se muestra directamente. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    :global(.timbre:not(.visible)) {
+      opacity: 0;
+    }
+    :global(.timbre.visible) {
+      animation: var(--animate-timbrar);
+    }
+  }
+</style>
+
+<script>
+  const timbre = document.querySelector('.timbre');
+  if (timbre) {
+    new IntersectionObserver(
+      (entradas, observador) => {
+        if (entradas[0]?.isIntersecting) {
+          timbre.classList.add('visible');
+          observador.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    ).observe(timbre);
+  }
+</script>

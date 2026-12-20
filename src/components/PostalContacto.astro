@@ -1,0 +1,62 @@
+---
+/**
+ * Postal de contacto (DESIGN.md, sección 5): formulario a la izquierda y destinatario a la derecha,
+ * con matasellos, estampilla pequeña y cómo llegar.
+ */
+import { Picture } from 'astro:assets';
+import valdivia from '../assets/inicio/valdivia.webp';
+import FormularioContacto from './FormularioContacto.astro';
+import Matasellos from './Matasellos.astro';
+import { textos } from '../i18n';
+
+const t = textos().contacto;
+---
+
+<section id="contacto" class="pt-contacto-arriba pb-contacto-abajo" aria-labelledby="contacto-titulo">
+  <div class="contenedor">
+    <div class="mb-encabezado max-w-encabezado">
+      <h2 id="contacto-titulo">{t.titulo}</h2>
+      <p class="mt-3.5 text-ink2">{t.bajada}</p>
+    </div>
+    <div class="papel relative grid border border-line bg-paper shadow-postal cultura:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <FormularioContacto />
+      <div class="relative flex flex-col gap-5 p-postal">
+        <Matasellos
+          variante="postal"
+          id="matasellos-postal"
+          anillo={t.matasellos}
+          class="pointer-events-none absolute top-5.5 right-matasellos-postal w-30 -rotate-9 text-red opacity-85 cultura:w-37.5"
+        />
+        <figure class="papel perforado perforado-chico w-28 rotate-3 self-end">
+          <div class="border-[1.5px] border-red p-1.25">
+            <Picture
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              src={valdivia}
+              alt=""
+              widths={[112, 224, 336]}
+              sizes="112px"
+              class="aspect-4/5 w-full object-cover"
+              pictureAttributes={{ class: 'block' }}
+            />
+          </div>
+        </figure>
+        <p class="border-b border-ink2 pb-2.5 font-disp text-destinatario font-extrabold uppercase">
+          {t.destinatario.linea1}<br />{t.destinatario.linea2}
+        </p>
+        <dl class="grid gap-3.5">
+          {
+            t.llegada.map((via) => (
+              <div>
+                <dt class="font-semibold">{via.titulo}</dt>
+                <dd class="text-ink2">{via.texto}</dd>
+              </div>
+            ))
+          }
+          {/* PENDIENTE_CLIENTE: fila «Oficina de turismo» (dirección, horario, teléfono y correo). Se publica cuando lleguen sus datos. */}
+        </dl>
+        <small class="text-nota text-ink2">{t.nota}</small>
+      </div>
+    </div>
+  </div>
+</section>

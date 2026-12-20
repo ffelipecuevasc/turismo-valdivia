@@ -1,0 +1,48 @@
+---
+/**
+ * Layout común: idioma, metadatos básicos, fuentes precargadas, enlace de salto y <main>.
+ * El h1 lo pone cada página. Open Graph y datos estructurados llegan en la Épica 04.
+ */
+import '../styles/global.css';
+import { codigoIdioma, idiomaDe, textos } from '../i18n';
+
+interface Props {
+  /** Título de la página; por defecto, el del sitio. */
+  titulo?: string;
+  /** Meta descripción de la página; por defecto, la del sitio. */
+  descripcion?: string;
+}
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const { titulo = t.meta.titulo, descripcion = t.meta.descripcion } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+
+// Solo se precargan las dos fuentes del primer pantallazo (DESIGN.md, sección 3).
+const fuentesPrecargadas = ['/fonts/schibsted-grotesk-400.woff2', '/fonts/big-shoulders-display-900.woff2'];
+---
+
+<!doctype html>
+<html lang={codigoIdioma(idioma)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {fuentesPrecargadas.map((fuente) => <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#contenido" class="boton boton-principal sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-60">
+      {t.layout.saltarAlContenido}
+    </a>
+    <slot name="antes" />
+    <main id="contenido">
+      <slot />
+    </main>
+    <slot name="despues" />
+  </body>
+</html>

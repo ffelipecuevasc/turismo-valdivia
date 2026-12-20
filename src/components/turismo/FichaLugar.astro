@@ -1,0 +1,33 @@
+---
+/**
+ * Ficha de lugar (DESIGN.md, sección 5): papel blanco con filete superior rojo, categoría,
+ * título, descripción y consejo. Todas las fichas están en el HTML; con JavaScript solo se ve la activa.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { textos } from '../../i18n';
+
+interface Props {
+  lugar: CollectionEntry<'lugares'>;
+  clave: string;
+  activa: boolean;
+}
+
+const { lugar, clave, activa } = Astro.props;
+const { nombre, etiqueta, descripcion, consejo } = lugar.data;
+const t = textos().turismo;
+---
+
+<article
+  id={`ficha-${clave}`}
+  class="ficha papel animate-entrar border-t-4 border-red bg-paper p-ficha"
+  data-activa={activa ? 'true' : 'false'}
+  aria-labelledby={`ficha-${clave}-titulo`}
+>
+  <p class="mb-titulo-ficha text-secundario font-semibold text-redt">{etiqueta}</p>
+  <h3 id={`ficha-${clave}-titulo`} class="mb-titulo-ficha text-h3-ficha uppercase">{nombre}</h3>
+  <p class="mb-4.25 text-ink2">{descripcion}</p>
+  <p class="border-t border-line pt-4.25 font-medium text-ink">
+    <b class="text-redt">{t.consejo}</b>
+    {consejo}
+  </p>
+</article>

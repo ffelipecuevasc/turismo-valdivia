@@ -1,0 +1,9 @@
+nombre: Santuario Río Cruces
+valor: Naturaleza
+etiqueta: Naturaleza · Humedal
+descripcion: A minutos del centro, el Santuario de la Naturaleza Carlos Anwandter es uno de los humedales más importantes de Chile. Hogar del cisne de cuello negro, la nutria de río y decenas de especies de aves.
+consejo: 'Lleva binoculares: los cisnes se observan mejor desde el agua, en paseos en bote.'
+orden: 5
+imagen:
+  src: ../../../assets/lugares/cruces.webp
+  alt: Humedal del Santuario Río Cruces con islotes de totora dorada, agua calma y cerros cubiertos de bosque bajo las nubes

@@ -1,0 +1,9 @@
+nombre: Cervecería Kunstmann
+valor: Cerveza
+etiqueta: Cultura · Gastronomía
+descripcion: Emblema de la tradición cervecera valdiviana. Ofrece recorridos por su fábrica y un restaurante de cocina alemana para maridar con sus cervezas.
+consejo: 'Queda en el camino a Niebla: puedes visitar ambos el mismo día.'
+orden: 4
+imagen:
+  src: ../../../assets/lugares/kunstmann.webp
+  alt: Barril gigante con el nombre Kunstmann a la entrada de la cervecería, junto a tres banderas y bajo un cielo despejado

@@ -1,0 +1,10 @@
+nombre: Costanera y muelle
+valor: Río
+etiqueta: Río · Paseo
+descripcion: El punto de partida de Valdivia. Desde los muelles de la costanera zarpan las embarcaciones que bajan por el río hacia Niebla, Corral y la isla Mancera, el mismo camino de agua que dio origen a la ciudad.
+consejo: 'El atardecer sobre el río es la postal de Valdivia: llega con una hora de luz.'
+orden: 1
+destacado: true
+imagen:
+  src: ../../../assets/lugares/costanera.webp
+  alt: Muelle de madera de la costanera de Valdivia de noche, con la luna sobre el río y un local iluminado que se refleja en el agua

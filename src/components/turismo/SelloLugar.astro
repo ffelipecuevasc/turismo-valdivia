@@ -1,0 +1,116 @@
+---
+/**
+ * Sello de lugar (DESIGN.md, sección 5): botón perforado con marco rojo, fotografía del lugar
+ * (o ilustración si no la tiene), nombre y valor facial. Seleccionado (aria-pressed) sube 4px y muestra la marca de timbrado.
+ */
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import IlustracionLugar from './IlustracionLugar.astro';
+import Matasellos from '../Matasellos.astro';
+import { textos } from '../../i18n';
+
+interface Props {
+  lugar: CollectionEntry<'lugares'>;
+  /** Identificador corto del lugar, sin el prefijo del idioma. */
+  clave: string;
+  seleccionado: boolean;
+}
+
+const { lugar, clave, seleccionado } = Astro.props;
+const { nombre, valor, destacado, imagen, ilustracion } = lugar.data;
+const t = textos().turismo;
+
+// Ancho en que se muestra la foto (object-fit: cover). En escritorio el destacado ocupa dos filas,
+// así que su foto vertical se ve más ancha que su columna.
+const tamanos = destacado ? '(min-width: 901px) 420px, 92vw' : '(min-width: 901px) 240px, 46vw';
+---
+
+<button
+  class:list={[
+    'sello relative block w-full cursor-pointer text-left text-ink drop-shadow-sello',
+    destacado && 'col-span-2 turismo:col-span-1 turismo:row-span-2',
+  ]}
+  type="button"
+  aria-pressed={seleccionado ? 'true' : 'false'}
+  aria-controls={`ficha-${clave}`}
+  data-lugar={clave}
+>
+  <span class="papel perforado block h-full">
+    <span
+      class:list={[
+        'relative flex h-full flex-col border-[1.5px] border-red p-2.5',
+        destacado ? 'aspect-4/3 turismo:aspect-auto' : 'aspect-4/5',
+      ]}
+    >
+      <span class="grid flex-1 place-items-center overflow-hidden bg-paper">
+        {
+          imagen ? (
+            <Picture
+              formats={['avif', 'webp']}
+              fallbackFormat="webp"
+              src={imagen.src}
+              alt={imagen.alt}
+              widths={[320, 480, 640, 960]}
+              sizes={tamanos}
+              class="size-full object-cover"
+              pictureAttributes={{ class: 'block size-full' }}
+            />
+          ) : (
+            ilustracion && <IlustracionLugar nombre={ilustracion} class="h-auto w-[78%] text-redt" />
+          )
+        }
+      </span>
+      <span class="mt-2.5 font-disp text-sello font-extrabold uppercase">{nombre}</span>
+      <span
+        class:list={[
+          'absolute top-4 right-4 px-1.5 py-1 font-disp text-valor font-extrabold tracking-valor uppercase',
+          destacado ? 'bg-red text-white' : 'bg-paper text-redt',
+        ]}
+      >
+        {valor}
+      </span>
+    </span>
+  </span>
+  <Matasellos variante="timbrado" centro={t.marcaTimbrado} class="marca text-red" />
+</button>
+
+<style>
+  .sello {
+    transition:
+      transform 0.45s var(--ease-postal),
+      filter 0.3s;
+  }
+  .sello:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+  .sello[aria-pressed='true'] {
+    transform: translateY(-4px);
+  }
+
+  /* Marca de timbrado: aparece sobre el sello seleccionado (DESIGN.md, secciones 5 y 8). */
+  .sello :global(.marca) {
+    position: absolute;
+    right: 2%;
+    bottom: 16%;
+    width: 60%;
+    opacity: 0;
+    transform: scale(1.2) rotate(-20deg);
+    transition:
+      opacity 0.2s,
+      transform 0.5s var(--ease-postal);
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .sello[aria-pressed='true'] :global(.marca) {
+    opacity: 0.9;
+    transform: scale(1) rotate(-14deg);
+  }
+  :global(:root[data-theme='dark']) .sello :global(.marca) {
+    mix-blend-mode: normal;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .sello :global(.marca) {
+      mix-blend-mode: normal;
+    }
+  }
+</style>

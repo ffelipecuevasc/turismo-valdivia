@@ -63,6 +63,8 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Alternativas consideradas:** confiar solo en el archivo de bloqueo, descartado porque no protege al agregar o actualizar una dependencia comprometida recién publicada.
 **Consecuencias:** actualizar una dependencia toma unos días más; agregar una que necesita compilar algo al instalarse exige aprobarla de forma explícita.
 
+**Actualización 2026-12-20:** la iteración 01-01 aplicó los valores sugeridos mientras el desarrollador acepta esta RDA: `minimumReleaseAge: 10080` (7 días), `allowBuilds` solo para `sharp` (Astro 7 compila con Rolldown y no instala `esbuild`), PNPM 12.29.0 en `packageManager` y Node 26 (LTS activa) en `.nvmrc`. Detalle en [bitacora-01-01](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-01.md).
+
 ---
 
 ## RDA-005 · Sitio bilingüe: español de Chile e inglés de Estados Unidos
@@ -86,6 +88,8 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 **Decisión:** los originales viven fuera del repositorio (PENDIENTE_DESARROLLADOR: dónde se respaldan). Al repositorio entra una versión maestra por foto, ya recortada y reducida (sugerencia: 2560 px en el lado largo, JPEG de buena calidad, sin metadatos de ubicación), en `src/assets/`. `astro:assets` genera en la compilación las variantes AVIF y WebP en varios anchos. Cada foto lleva su texto alternativo en los dos idiomas en la colección de contenido.
 **Alternativas consideradas:** Git LFS, descartado por la complejidad que suma al despliegue; Cloudflare Images o R2, que quedan como opción si el volumen de fotos vuelve lenta la compilación (se propondrían en una RDA nueva).
 **Consecuencias:** `static/img/principal/Valdivia.jpg` sale del árbol de trabajo, pero sigue en el historial de Git; reescribir el historial para quitarla es decisión del desarrollador. Quitar los metadatos GPS protege la ubicación de quien tomó la foto.
+
+**Actualización 2026-12-20:** el desarrollador pidió las maestras en WebP. La iteración 01-03 generó en WebP calidad 85, sRGB y sin metadatos, con 2560 px en el lado largo, el hero y las seis fotos de la página de inicio (5,4 MB en `src/assets/`), y sacó `static/` del árbol de trabajo mientras el desarrollador acepta esta RDA. Detalle en [bitacora-01-03](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-03.md).
 
 ---
 

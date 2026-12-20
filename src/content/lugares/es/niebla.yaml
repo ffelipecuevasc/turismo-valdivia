@@ -1,0 +1,9 @@
+nombre: Fuerte de Niebla
+valor: Historia
+etiqueta: Historia · Monumento Nacional
+descripcion: Centinela de piedra a la entrada del río Valdivia. Sus cañones aún apuntan al Pacífico y sus miradores regalan una de las vistas más amplias de la bahía de Corral.
+consejo: Combínalo con la lancha a Corral y Mancera para cerrar el circuito de fuertes.
+orden: 3
+imagen:
+  src: ../../../assets/lugares/niebla.webp
+  alt: Explanada de pasto y murallas de piedra del Fuerte de Niebla al atardecer, con la bahía y los cerros de fondo

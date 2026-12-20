@@ -1,0 +1,28 @@
+---
+/** Sección Gastronomía: franja roja dentada con los cinco sellos de platos (DESIGN.md, secciones 2.2 y 5). */
+import { getCollection } from 'astro:content';
+import SelloPlato from './SelloPlato.astro';
+import { idiomaPorDefecto, textos } from '../i18n';
+
+const idioma = idiomaPorDefecto;
+const t = textos(idioma).gastronomia;
+const platos = (await getCollection('platos', ({ id }) => id.startsWith(`${idioma}/`))).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+---
+
+<section id="gastronomia" class="dentado-ambos bg-red py-gastro text-white" aria-labelledby="gastronomia-titulo">
+  <div class="contenedor">
+    <div class="mb-encabezado-gastro grid items-end gap-x-15 gap-y-5 gastro:grid-cols-2">
+      <h2 id="gastronomia-titulo" class="text-h2-gastro">{t.titulo}</h2>
+      <p class="max-w-texto-gastro text-white/92">{t.bajada}</p>
+    </div>
+    <ul class="grid grid-cols-2 gap-sellos gastro:grid-cols-5">
+      {
+        platos.map((plato, indice) => (
+          <SelloPlato plato={plato} numeracion={`${t.serie} · ${indice + 1}/${platos.length}`} />
+        ))
+      }
+    </ul>
+  </div>
+</section>

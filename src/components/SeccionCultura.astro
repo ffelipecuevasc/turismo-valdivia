@@ -1,0 +1,50 @@
+---
+/** Sección Cultura: texto, estampilla fotográfica y cuatro filas con sellos circulares (DESIGN.md, sección 5). */
+import { Picture } from 'astro:assets';
+import bandera from '../assets/inicio/bandera.webp';
+import { textos } from '../i18n';
+
+const t = textos().cultura;
+---
+
+<section id="cultura" class="py-cultura" aria-labelledby="cultura-titulo">
+  <div class="contenedor grid gap-columnas-amplias cultura:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
+    <div class="relative">
+      <h2 id="cultura-titulo">{t.titulo}</h2>
+      <p class="my-4.25 max-w-texto-corto text-ink2">{t.parrafo}</p>
+      <figure class="papel perforado perforado-grande mt-9 w-full max-w-estampilla -rotate-[2.5deg]">
+        <div class="border-[1.5px] border-red p-2.5">
+          <Picture
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            src={bandera}
+            alt={t.estampilla.alt}
+            widths={[360, 560]}
+            sizes="(min-width: 400px) 340px, 85vw"
+            class="aspect-4/5 w-full object-cover"
+            pictureAttributes={{ class: 'block' }}
+          />
+          <figcaption class="flex justify-between gap-2 pt-2.5 font-disp text-estampilla font-extrabold uppercase">
+            {t.estampilla.nombre}
+            <span class="text-redt">{t.estampilla.detalle}</span>
+          </figcaption>
+        </div>
+      </figure>
+    </div>
+    <ul class="border-t-2 border-ink">
+      {
+        t.filas.map((fila) => (
+          <li class="grid grid-cols-[64px_minmax(0,1fr)] items-start gap-4 border-b border-line py-7 cultura:grid-cols-[92px_minmax(0,1fr)] cultura:gap-6">
+            <span class="grid size-15 -rotate-8 place-items-center rounded-full border-2 border-acc text-center font-disp text-sello-cultura-movil leading-none font-extrabold text-acc uppercase outline-1 -outline-offset-6 outline-acc outline-solid cultura:size-21 cultura:text-sello-cultura cultura:-outline-offset-8">
+              {fila.sello}
+            </span>
+            <div>
+              <h3 class="mb-titulo-fila text-h3-cultura uppercase">{fila.titulo}</h3>
+              <p class="max-w-texto-fila text-ink2">{fila.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

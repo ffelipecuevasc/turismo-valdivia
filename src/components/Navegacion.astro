@@ -1,0 +1,157 @@
+---
+/**
+ * Barra de navegación fija (DESIGN.md, sección 5): transparente sobre el hero y sólida al desplazarse,
+ * menú desplegable bajo 981px, cambio de modo y marca de la sección visible con aria-current.
+ */
+import bandera from '../assets/marca/bandera-valdivia.svg?url';
+import { textos } from '../i18n';
+
+const t = textos().navegacion;
+---
+
+<header
+  id="navegacion"
+  class="group fixed inset-x-0 top-0 z-50 text-white transition-[background-color,color,box-shadow] duration-350 ease-postal data-[solida=true]:bg-paper data-[solida=true]:text-ink data-[solida=true]:shadow-filete"
+  data-solida="false"
+>
+  <div class="mx-auto flex h-nav max-w-ancho items-center gap-6 px-margen">
+    <a
+      class="flex items-center gap-2.5 font-disp text-marca font-black tracking-marca uppercase no-underline"
+      href="#inicio"
+      aria-label={t.marcaEtiqueta}
+    >
+      <span class="bandera bg-white group-data-[solida=true]:bg-redt" style={`--bandera: url("${bandera}")`} aria-hidden="true"
+      ></span>{t.marca}
+    </a>
+
+    <nav
+      id="menu-principal"
+      class="absolute inset-x-0 top-nav hidden flex-col bg-paper px-4.5 pt-2 pb-4.5 text-ink shadow-menu data-[abierto=true]:flex menu:static menu:ml-auto menu:flex menu:flex-row menu:gap-1 menu:bg-transparent menu:p-0 menu:text-inherit menu:shadow-none"
+      aria-label={t.etiqueta}
+      data-abierto="false"
+    >
+      {
+        t.enlaces.map((enlace) => (
+          <a
+            class="border-b-2 border-transparent px-3.5 py-2.5 text-menu font-medium no-underline transition-[border-color] duration-200 hover:border-current aria-[current=true]:border-current"
+            href={enlace.href}
+          >
+            {enlace.texto}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 menu:ml-0">
+      <button
+        id="cambiar-modo"
+        class="boton-icono"
+        type="button"
+        aria-label={t.modoOscuro}
+        data-etiqueta-oscuro={t.modoOscuro}
+        data-etiqueta-claro={t.modoClaro}
+      >
+        <svg data-icono="luna" class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path>
+        </svg>
+        <svg data-icono="sol" class="hidden size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+      <button
+        id="abrir-menu"
+        class="boton-icono menu:hidden"
+        type="button"
+        aria-label={t.abrirMenu}
+        aria-expanded="false"
+        aria-controls="menu-principal"
+      >
+        <svg class="size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+      <a class="boton boton-principal max-menu:hidden" href={t.llamado.href}>{t.llamado.texto}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Silueta de la bandera de Valdivia como máscara (26×21px): toma el color del fondo. */
+  .bandera {
+    width: 26px;
+    height: 21px;
+    -webkit-mask: var(--bandera) center / contain no-repeat;
+    mask: var(--bandera) center / contain no-repeat;
+  }
+</style>
+
+<script>
+  const navegacion = document.getElementById('navegacion');
+  const menu = document.getElementById('menu-principal');
+  const botonMenu = document.getElementById('abrir-menu');
+  const botonModo = document.getElementById('cambiar-modo');
+  const raiz = document.documentElement;
+
+  if (navegacion && menu && botonMenu && botonModo) {
+    const menuAbierto = () => menu.dataset.abierto === 'true';
+
+    // Fondo sólido al pasar el 75 % del alto de la ventana, o mientras el menú móvil está abierto.
+    const actualizarFondo = () => {
+      navegacion.dataset.solida = String(menuAbierto() || scrollY > innerHeight * 0.75);
+    };
+
+    const cerrarMenu = () => {
+      menu.dataset.abierto = 'false';
+      botonMenu.setAttribute('aria-expanded', 'false');
+      actualizarFondo();
+    };
+
+    addEventListener('scroll', actualizarFondo, { passive: true });
+    actualizarFondo();
+
+    botonMenu.addEventListener('click', () => {
+      const abierto = !menuAbierto();
+      menu.dataset.abierto = String(abierto);
+      botonMenu.setAttribute('aria-expanded', String(abierto));
+      actualizarFondo();
+    });
+
+    menu.addEventListener('click', (evento) => {
+      if (evento.target instanceof Element && evento.target.closest('a')) cerrarMenu();
+    });
+
+    // Marca con aria-current el enlace de la sección visible.
+    const enlaces = [...menu.querySelectorAll('a')];
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const entrada of entradas) {
+          if (!entrada.isIntersecting) continue;
+          for (const enlace of enlaces) {
+            if (enlace.getAttribute('href') === `#${entrada.target.id}`) enlace.setAttribute('aria-current', 'true');
+            else enlace.removeAttribute('aria-current');
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    document.querySelectorAll('section[id]').forEach((seccion) => observador.observe(seccion));
+
+    // Cambio de modo: no se recuerda entre visitas (AUD-01-012, decisión pendiente).
+    const preferenciaOscura = matchMedia('(prefers-color-scheme: dark)');
+    const esOscuro = () => (raiz.dataset.theme ? raiz.dataset.theme === 'dark' : preferenciaOscura.matches);
+    const pintarBotonModo = () => {
+      const oscuro = esOscuro();
+      botonModo.querySelector('[data-icono="luna"]')?.classList.toggle('hidden', oscuro);
+      botonModo.querySelector('[data-icono="sol"]')?.classList.toggle('hidden', !oscuro);
+      const etiqueta = oscuro ? botonModo.dataset.etiquetaClaro : botonModo.dataset.etiquetaOscuro;
+      if (etiqueta) botonModo.setAttribute('aria-label', etiqueta);
+    };
+    botonModo.addEventListener('click', () => {
+      raiz.dataset.theme = esOscuro() ? 'light' : 'dark';
+      pintarBotonModo();
+    });
+    preferenciaOscura.addEventListener('change', pintarBotonModo);
+    pintarBotonModo();
+  }
+</script>

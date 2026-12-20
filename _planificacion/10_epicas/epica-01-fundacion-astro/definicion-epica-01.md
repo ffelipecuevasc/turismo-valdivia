@@ -1,6 +1,6 @@
 # Épica 01 · Fundación en Astro
 
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Objetivo:** reconstruir la página de inicio en Astro, Tailwind CSS v4 y PNPM, con el mismo diseño de `DESIGN.md`, el contenido dentro del HTML, imágenes optimizadas y una base lista para varias páginas y dos idiomas.
 
 ## Alcance
@@ -53,4 +53,4 @@
 
 Al cerrar la épica se escribe `bitacoras/bitacora-01-cierre.md`, con la revisión al cierre. Aquí solo se enlaza.
 
-- **Bitácora de cierre:** —
+- **Bitácora de cierre:** [bitacora-01-cierre.md](bitacoras/bitacora-01-cierre.md)

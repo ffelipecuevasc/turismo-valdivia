@@ -1,7 +1,7 @@
 # Iteración 01-04 · Navegación, hero, intro y pie de página
 
 - **Épica:** 01 · Fundación en Astro
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/01-04-navegacion-hero-intro-pie
 - **Depende de:** 01-02, 01-03
 - **Especificación:** —
