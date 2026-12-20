@@ -9,3 +9,8 @@ minimumReleaseAge: 10080
 # Cualquier otro paquete con scripts queda bloqueado y la instalación falla (strictDepBuilds).
 allowBuilds:
   sharp: true
+  # Desde 02-01, @astrojs/cloudflare trae workerd (motor local de Cloudflare) y wrangler (que trae esbuild).
+  # Sus scripts solo cambian el lanzador de JavaScript por el binario de la plataforma, que ya llega
+  # en su paquete opcional: sin ellos todo funciona igual, así que quedan bloqueados de forma explícita.
+  esbuild: false
+  workerd: false

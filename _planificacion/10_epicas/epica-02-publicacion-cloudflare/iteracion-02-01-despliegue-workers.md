@@ -1,7 +1,7 @@
 # Iteración 02-01 · Despliegue en Cloudflare Workers con vistas previas
 
 - **Épica:** 02 · Publicación en Cloudflare
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/02-01-despliegue-workers
 - **Depende de:** 01-07
 - **Especificación:** —
@@ -39,10 +39,19 @@ Que cada push a GitHub compile el sitio en Cloudflare: `main` publica en la dire
 
 ## Tareas del desarrollador
 
-1. En Cloudflare, crear el Worker `turismo-valdivia` conectado al repositorio `ffelipecuevasc/turismo-valdivia` (Workers Builds), con rama de producción `main`.
-2. Poner los comandos de instalación y compilación que deja el agente en esta iteración.
-3. Activar las compilaciones de ramas que no son de producción, para que cada rama publicada genere su vista previa.
-4. Hacer merge de esta rama y entregar: la URL `workers.dev` de producción, la URL de la vista previa de una rama de prueba y la salida de `curl -I` de ambas.
+Valores exactos para el panel (completados por el agente en la tarea 6). Si un campo tiene otro nombre en el panel, anota el real en la evidencia.
+
+1. Hacer commit y push de esta iteración a `main` (sin ella, Cloudflare no encuentra `wrangler.jsonc`).
+2. En Cloudflare, en **Compute › Workers & Pages › Create application › Import a repository**, elegir `ffelipecuevasc/turismo-valdivia` y crear el Worker con estos valores:
+   - **Project name / Worker name:** `turismo-valdivia` (debe ser igual al `name` de `wrangler.jsonc`).
+   - **Production branch:** `main`.
+   - **Root directory:** vacío (la raíz del repositorio).
+   - **Build variables:** `SKIP_DEPENDENCY_INSTALL` = `true` (desactiva la instalación automática para usar la del comando de compilación).
+   - **Build command:** `pnpm install --frozen-lockfile && pnpm run build`
+   - **Deploy command:** `npx wrangler deploy` (el valor por defecto; usa el `wrangler` que fija `pnpm-lock.yaml`).
+3. En **Settings › Build**, activar **Builds for non-production branches** y dejar su comando por defecto (`npx wrangler versions upload` o `npx wrangler preview`, según lo que muestre el panel).
+4. Crear y publicar una rama de prueba desde `main` (por ejemplo, `prueba/vista-previa`) para que genere su vista previa.
+5. Entregar la evidencia de la sección «Evidencia del desarrollador».
 
 ## Criterios de aceptación
 
@@ -70,3 +79,26 @@ Que cada push a GitHub compile el sitio en Cloudflare: `main` publica en la dire
 ### Del desarrollador
 
 - Acceso a su cuenta de Cloudflare y la evidencia de las tareas del desarrollador.
+
+## Evidencia del desarrollador
+
+- **Fecha y hora de las pruebas:** 2026-12-20 21:10 UTC, compilación y vista previa local.
+- **Commit desplegado:** — (lo crea el desarrollador al hacer commit de esta iteración)
+
+### Qué intentó el agente
+
+| Dato | Qué intentó | Por qué no pudo |
+| :--- | :---------- | :-------------- |
+| Respuesta de producción en `workers.dev` y de la vista previa | Compiló y sirvió el sitio con `pnpm preview --port 4331` (200 en `/`) | El Worker aún no existe y el agente no ejecuta `wrangler` ni consulta producción (reglas de la épica) |
+| Cabecera `X-Robots-Tag` en `workers.dev` | Comprobó que `dist/client/_headers` lleva la regla `https://:version.:subdomain.workers.dev/*` | La regla por host solo se puede comprobar en Cloudflare |
+| Registro de la compilación | Comprobó `pnpm install --frozen-lockfile` en un clon limpio (código 0) | El registro vive en el panel de Cloudflare |
+
+### Qué necesita del desarrollador
+
+1. **Dato:** URL `workers.dev` de producción y la salida de `curl -sI` sobre ella · **Para qué criterio:** producción responde 200 · **Cómo obtenerlo:** copiar la URL que muestra el Worker en **Overview** y ejecutar `curl -sI <url>/`.
+   - **Respuesta:**
+2. **Dato:** URL de la vista previa de la rama de prueba y la salida de `curl -sI` sobre ella · **Para qué criterio:** la vista previa responde 200 con `X-Robots-Tag: noindex` · **Cómo obtenerlo:** copiar la URL de la compilación de la rama en **Deployments** (o **Previews**) y ejecutar `curl -sI <url>/`.
+   - **Respuesta:**
+3. **Dato:** las líneas del registro de la compilación de `main` donde se ve la versión de Node y de PNPM y el comando `pnpm install --frozen-lockfile` · **Para qué criterio:** instalación con el archivo de bloqueo congelado · **Cómo obtenerlo:** abrir la compilación en **Deployments › View build** y copiar esas líneas (o una captura).
+   - **Respuesta:**
+

@@ -1,0 +1,11 @@
+// Configuración del Worker de Cloudflare (RDA-003). La lee el adaptador de Astro al compilar:
+// el punto de entrada y el enlace de los recursos estáticos (ASSETS) los agrega él.
+// Aquí no se escriben direcciones de correo, tokens ni identificadores de cuenta.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "turismo-valdivia",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  }
+}

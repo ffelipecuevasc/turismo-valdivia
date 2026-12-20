@@ -1,0 +1,6 @@
+# Cabeceras de los archivos estáticos (Cloudflare Workers, RDA-003).
+# Producción en workers.dev y las vistas previas de rama (<prefijo>-turismo-valdivia.<subdominio>.workers.dev)
+# no se indexan. El dominio oficial, turismovaldivia.cl, no coincide con esta regla.
+# Lo que responde el Worker recibe la misma cabecera desde src/middleware.ts.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

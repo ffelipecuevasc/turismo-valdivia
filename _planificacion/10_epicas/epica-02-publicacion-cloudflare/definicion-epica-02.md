@@ -1,6 +1,6 @@
 # Épica 02 · Publicación en Cloudflare
 
-- **Estado:** Pendiente
+- **Estado:** En curso
 - **Objetivo:** publicar el sitio en `turismovaldivia.cl` desde GitHub con vistas previas por rama, con el correo del dominio, el formulario enviando de verdad, la analítica activa y el sitio registrado en Google Search Console.
 
 ## Alcance
