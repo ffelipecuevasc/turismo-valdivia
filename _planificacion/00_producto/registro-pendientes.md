@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-20
-- **Iteración activa:** 02-01, En revisión a la espera de la evidencia de Cloudflare del desarrollador.
+- **Iteración activa:** 02-02, En revisión a la espera de la regla de `www` y los `curl`; 02-01 tiene su evidencia de producción.
 - **Próximo hito:** sitio publicado en `turismovaldivia.cl` con la página de inicio en Astro (cierre de la Épica 02).
 - **Entrega comprometida:** sin fecha comprometida.
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`); `main` es producción.
@@ -26,8 +26,8 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 01-05 | Sección Turismo: sellos de lugares y ficha | 01 | En revisión | 01-04 | [bitacora-01-05](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-05.md) |
 | 01-06 | Cultura, Gastronomía y postal de contacto | 01 | En revisión | 01-04 | [bitacora-01-06](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-06.md) |
 | 01-07 | Paridad con `DESIGN.md` y retiro de la línea base | 01 | En revisión | 01-05, 01-06 | [bitacora-01-07](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-07.md) |
-| 02-01 | Despliegue en Cloudflare Workers con vistas previas | 02 | En revisión | 01-07 | [bitacora-02-01](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01.md) |
-| 02-02 | Dominio oficial y redirección de `www` | 02 | Pendiente | 02-01 | — |
+| 02-01 | Despliegue en Cloudflare Workers con vistas previas | 02 | En revisión | 01-07 | [bitacora-02-01](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01.md), [produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01-produccion.md) |
+| 02-02 | Dominio oficial y redirección de `www` | 02 | En revisión | 02-01 | [bitacora-02-02](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-02.md) |
 | 02-03 | Correo `contacto@` con Email Routing | 02 | Pendiente | 02-02 | — |
 | 02-04 | Envío real del formulario de contacto | 02 | Pendiente | 02-03 | — |
 | 02-05 | Web Analytics, sitemap y Google Search Console | 02 | Pendiente | 02-02 | — |
@@ -54,8 +54,9 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | 6 | Sellos de lugares con contenido en el HTML (AUD-01-005) | Funcionalidad | spec-sellos-de-lugares | 01-05 | En revisión |
 | 7 | Cultura, Gastronomía y postal sin textos de maqueta (AUD-01-005, AUD-01-009) | Funcionalidad | spec-formulario-contacto | 01-06 | En revisión |
 | 8 | Paridad visual y retiro del `index.html` monolítico | Técnico | — | 01-07 | En revisión |
+| 8b | Corrección: el encabezado de la postal y el timbre de la intro tomaban tokens de espaciado como ancho | Corrección | — | — | En revisión |
 | 9 | Despliegue en Cloudflare Workers con vistas previas por rama | Técnico | — | 02-01 | En revisión |
-| 10 | Dominio `turismovaldivia.cl` y redirección 301 desde `www` | Técnico | — | 02-02 | Pendiente |
+| 10 | Dominio `turismovaldivia.cl` y redirección 301 desde `www` | Técnico | — | 02-02 | En revisión |
 | 11 | Reenvío de `contacto@turismovaldivia.cl` | Técnico | — | 02-03 | Pendiente |
 | 12 | Envío real del formulario de contacto (AUD-01-008) | Funcionalidad | spec-formulario-contacto | 02-04 | Pendiente |
 | 13 | Cloudflare Web Analytics, sitemap, `robots.txt` y Search Console | Técnico | — | 02-05 | Pendiente |
@@ -142,3 +143,7 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-20 | Propuestas P-001 (nombres de los tokens) y P-002 (fotos en los sellos) sobre `DESIGN.md`, en [propuestas-documentos-protegidos.md](propuestas-documentos-protegidos.md). |
 | 2026-12-20 | Índice de auditoría: hallazgos de la Auditoría 01 cerrados en la Épica 01 y su iteración corregida donde no coincidía con las iteraciones. |
 | 2026-12-20 | 02-01 en revisión: adaptador de Cloudflare 14.4.11, `wrangler.jsonc` y `noindex` fuera del dominio oficial; falta la evidencia de Cloudflare; ver [bitacora-02-01](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01.md). |
+| 2026-12-20 | 02-01: el desarrollador desplegó `main` en `workers.dev` y la rama `prueba/vista-previa`; registro con Node 26.15.1, PNPM 12.29.0 e instalación congelada; faltan los `curl`. |
+| 2026-12-20 | 02-02 en revisión: `turismovaldivia.cl` declarado como dominio del Worker en `wrangler.jsonc` y pasos de NIC Chile y Cloudflare; ver [bitacora-02-02](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-02.md). |
+| 2026-12-20 | 02-01: evidencia de producción completa (`workers.dev` y vista previa con 200 y `noindex`); ver [bitacora-02-01-produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-01-produccion.md). |
+| 2026-12-20 | Corrección de la Épica 01: `max-w-encabezado` y `w-timbre` tomaban `--spacing-*`; ahora usan `--container-*`; ver [bitacora-01-06-correccion](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-06-correccion.md). |

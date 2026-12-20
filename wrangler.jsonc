@@ -5,6 +5,15 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "turismo-valdivia",
   "compatibility_date": "2026-12-01",
+  // Dominio oficial, sin `www` (02-02). Cada despliegue lo mantiene conectado al Worker.
+  // `www.turismovaldivia.cl` no va aquí: lo atiende una regla de redirección 301 de la zona.
+  "routes": [
+    { "pattern": "turismovaldivia.cl", "custom_domain": true }
+  ],
+  // `workers.dev` y las vistas previas siguen activos para probar cada rama; no se indexan
+  // (X-Robots-Tag en public/_headers y src/middleware.ts).
+  "workers_dev": true,
+  "preview_urls": true,
   "observability": {
     "enabled": true
   }

@@ -96,9 +96,9 @@ Valores exactos para el panel (completados por el agente en la tarea 6). Si un c
 ### Qué necesita del desarrollador
 
 1. **Dato:** URL `workers.dev` de producción y la salida de `curl -sI` sobre ella · **Para qué criterio:** producción responde 200 · **Cómo obtenerlo:** copiar la URL que muestra el Worker en **Overview** y ejecutar `curl -sI <url>/`.
-   - **Respuesta:**
+   - **Respuesta (2026-12-20):** `https://turismo-valdivia.felipe-cuevas.workers.dev`, según la captura del Worker y el registro de despliegue (commit `f2689a9`). `curl -sI` (21:53 UTC): `HTTP/1.1 200 OK` y `x-robots-tag: noindex`. Consolidado en [bitacora-02-01-produccion](bitacoras/bitacora-02-01-produccion.md).
 2. **Dato:** URL de la vista previa de la rama de prueba y la salida de `curl -sI` sobre ella · **Para qué criterio:** la vista previa responde 200 con `X-Robots-Tag: noindex` · **Cómo obtenerlo:** copiar la URL de la compilación de la rama en **Deployments** (o **Previews**) y ejecutar `curl -sI <url>/`.
-   - **Respuesta:**
+   - **Respuesta (2026-12-20):** `https://prueba-vista-previa-turismo-valdivia.felipe-cuevas.workers.dev`, de la rama `prueba/vista-previa` (captura). `curl -sI` (21:53 UTC): `HTTP/1.1 200 OK` y `x-robots-tag: noindex`.
 3. **Dato:** las líneas del registro de la compilación de `main` donde se ve la versión de Node y de PNPM y el comando `pnpm install --frozen-lockfile` · **Para qué criterio:** instalación con el archivo de bloqueo congelado · **Cómo obtenerlo:** abrir la compilación en **Deployments › View build** y copiar esas líneas (o una captura).
-   - **Respuesta:**
+   - **Respuesta (2026-12-20):** el registro de la compilación de `main` muestra «Installing nodejs 26.15.1», «SKIP_DEPENDENCY_INSTALL is present in environment», «Executing user build command: pnpm install --frozen-lockfile && pnpm run build», «Downloading the pnpm 12.29.0 binary», «Lockfile passes supply-chain policies» y el despliegue con `wrangler` 4.173.1 desde `dist/client/wrangler.json`.
 
