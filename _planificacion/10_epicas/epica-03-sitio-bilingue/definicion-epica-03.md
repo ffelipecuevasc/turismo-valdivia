@@ -21,14 +21,17 @@
 
 | Iteración | Nombre |
 | :-------- | :----- |
-| 03-01 | Enrutamiento i18n, diccionario en inglés y selector de idioma |
-| 03-02 | Página de inicio y colecciones en inglés |
-| 03-03 | Formulario de contacto en inglés |
-| 03-04 | `hreflang`, sitemap bilingüe y control de paridad entre idiomas |
+| 03-01 | [Infraestructura i18n y diccionario en inglés](iteracion-03-01-infraestructura-i18n.md) |
+| 03-02 | [Página de inicio en inglés y selector de idioma](iteracion-03-02-inicio-ingles-selector.md) |
+| 03-03 | [Formulario de contacto en inglés](iteracion-03-03-formulario-ingles.md) |
+| 03-04 | [`hreflang`, sitemap bilingüe y control de paridad](iteracion-03-04-hreflang-sitemap-paridad.md) |
+
+El selector pasó de 03-01 a 03-02 en la revisión al cierre de la Épica 02 (aprobada el 2026-12-21): antes de que exista `/en/` no tiene adónde llevar.
 
 ## Decisiones de la épica
 
-- RDA-005 debe estar `Aceptada`, con las rutas traducidas confirmadas y definido quién redacta o revisa el inglés, antes de empezar.
+- RDA-005 `Aceptada` el 2026-12-21: rutas `/en/`, `/en/contact/sent/` y `/en/contact/error/`; el agente redacta el inglés de Estados Unidos y el desarrollador lo revisa.
+- Selector de idioma: enlace de texto «EN» / «ES» en la navegación y el menú móvil (P-004 sobre `DESIGN.md`).
 
 ## Criterio de término
 

@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-21
-- **Iteración activa:** ninguna; la Épica 02 está cerrada En revisión y la propuesta de la Épica 03 espera la aprobación del desarrollador.
+- **Iteración activa:** ninguna; Épica 02 cerrada En revisión y las iteraciones de la Épica 03 generadas, a la espera de que la Épica 02 pase a Terminada.
 - **Próximo hito:** sitio bilingüe en `turismovaldivia.cl` (cierre de la Épica 03).
 - **Entrega comprometida:** sin fecha comprometida.
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`); `main` es producción.
@@ -31,6 +31,10 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 02-03 | Correo `contacto@` con Email Routing | 02 | En revisión | 02-02 | [bitacora-02-03](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-03.md) |
 | 02-04 | Envío real del formulario de contacto | 02 | En revisión | 02-03 | [bitacora-02-04](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-04.md), [produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-04-produccion.md) |
 | 02-05 | Web Analytics, sitemap y Google Search Console | 02 | En revisión | 02-02 | [bitacora-02-05](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-05.md), [produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-05-produccion.md), [cierre](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-cierre.md) |
+| 03-01 | Infraestructura i18n y diccionario en inglés | 03 | Pendiente | 02-05 | — |
+| 03-02 | Página de inicio en inglés y selector de idioma | 03 | Pendiente | 03-01 | — |
+| 03-03 | Formulario de contacto en inglés | 03 | Pendiente | 03-02 | — |
+| 03-04 | `hreflang`, sitemap bilingüe y control de paridad | 03 | Pendiente | 03-03 | — |
 
 ## 2. Épicas cerradas
 
@@ -60,8 +64,8 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | 11 | Reenvío de `contacto@turismovaldivia.cl` | Técnico | — | 02-03 | En revisión |
 | 12 | Envío real del formulario de contacto (AUD-01-008) | Funcionalidad | spec-formulario-contacto | 02-04 | En revisión |
 | 13 | Cloudflare Web Analytics, sitemap, `robots.txt` y Search Console | Técnico | — | 02-05 | En revisión |
-| 14 | Sitio bilingüe: inglés de Estados Unidos en todas las páginas publicadas | Funcionalidad | — | Épica 03 | Pendiente |
-| 15 | SEO completo: Open Graph, datos estructurados, `hreflang` en el sitemap (AUD-01-006) | Mejora | — | Épica 04 | Pendiente |
+| 14 | Sitio bilingüe: inglés de Estados Unidos en todas las páginas publicadas | Funcionalidad | — | 03-01 a 03-04 | Pendiente |
+| 15 | SEO completo: Open Graph, datos estructurados, `hreflang` en el sitemap (AUD-01-006; `hreflang` en 03-04) | Mejora | — | 03-04, Épica 04 | Pendiente |
 | 16 | PageSpeed 100 en móvil y escritorio, medido en producción (primera medición: 100 en las cuatro categorías, ver bitacora-02-cierre) | Mejora | — | Épica 04 | Pendiente |
 | 16b | Ajustar `sizes` de las fotos de los sellos y los platos: en móvil se descargan más grandes que su columna (ahorro estimado de 58 KiB) | Mejora | — | Épica 04 | Pendiente |
 | 17 | Sección Turismo con una página y una galería por ámbito | Funcionalidad | spec-galeria (por escribir) | Épica 05 | Pendiente |
@@ -90,8 +94,9 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | :--- | :------------- | :---------- |
 | Aceptar la protección de PNPM y fijar la antigüedad mínima de las versiones (aplicada la sugerencia de 7 días en 01-01) | RDA-004 | Desarrollador |
 | Versión de Node LTS para `.nvmrc` (aplicada la 26, LTS activa, en 01-01) | RDA-004 | Desarrollador |
-| Rutas traducidas en inglés y quién redacta o revisa los textos en inglés (propuesto en bitacora-02-cierre: `/en/`, `/en/contact/sent/`, `/en/contact/error/`; el agente redacta y el desarrollador revisa) | RDA-005 | Desarrollador |
-| Aprobar la propuesta de iteraciones de la Épica 03 (bitacora-02-cierre) | Épica 03 | Desarrollador |
+| Aplicar en `DESIGN.md` la propuesta P-004 (selector de idioma), aceptada el 2026-12-21, antes de 03-02 | RDA-005 | Desarrollador |
+| Revisar los textos en inglés que redacte el agente (diccionario en 03-01, colecciones en 03-02) | RDA-005 | Desarrollador |
+| Marcar como `Terminada` las iteraciones de las Épicas 01 y 02 que acepta, para que 03-01 cumpla la definición de preparada | Épicas 01 y 02 | Desarrollador |
 | Confirmar que Search Console marque el sitemap como «Correcto» y que «Responder» en la postal proponga el correo de la persona | 02-05, 02-04 | Desarrollador |
 | Dónde se respaldan los originales de las fotografías y tamaño de las maestras (las maestras quedaron en WebP de 2560 px; respaldar `Valdivia.jpg` y las seis fotos antes del commit de 01-03) | RDA-006 | Desarrollador |
 | Reescribir o no el historial de Git para quitar `Valdivia.jpg` | RDA-006 | Desarrollador |
@@ -106,7 +111,6 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | Metas numéricas de visitas y mensajes | — | Desarrollador |
 | Adoptar o no Prettier como formato obligatorio | — | Desarrollador |
 | Cómo se lanza Playwright MCP en `.mcp.json` (propuesto: `pnpm dlx @playwright/mcp@0.0.86`; en Windows puede requerir `cmd /c`) | RDA-009 | Desarrollador |
-| Diseño del selector de idioma (propuesto: enlace de texto «EN» / «ES» en la navegación y en el menú móvil) | RDA-005, `DESIGN.md` | Desarrollador |
 | Diseño de la galería de fotos | `DESIGN.md`, Épica 05 | Desarrollador |
 | Guía de estilo de los textos (largo, cifras, mención de negocios) | `DESIGN.md` | Desarrollador |
 | ¿Al elegir un sello en móvil, la página se desplaza hasta la ficha? | spec-sellos-de-lugares | Desarrollador |
@@ -154,3 +158,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-21 | 02-03 en revisión: regla de `contacto@` activa, sin catch-all, y correo de prueba recibido según el desarrollador; ver [bitacora-02-03](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-03.md). |
 | 2026-12-21 | 02-05 en producción: snippet publicado, 10 visitas en Web Analytics, Search Console verificado y PageSpeed 100 en móvil y escritorio; ver [bitacora-02-05-produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-05-produccion.md). |
 | 2026-12-21 | Cierre de la Épica 02 en revisión y propuesta de las iteraciones de la Épica 03, a la espera de aprobación; ver [bitacora-02-cierre](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-cierre.md). |
+| 2026-12-21 | El desarrollador aprobó la propuesta de la Épica 03 y RDA-005 (rutas en inglés, redacción del agente con su revisión, selector «EN» / «ES»): iteraciones 03-01 a 03-04 generadas y propuesta P-004 sobre `DESIGN.md`. |

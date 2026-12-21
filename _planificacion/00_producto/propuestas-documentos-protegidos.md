@@ -15,6 +15,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-001 | `DESIGN.md` · 9. Implementación de los tokens | Iteración 01-02 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
 | P-002 | `DESIGN.md` · 5. Componentes, 6. Iconografía y 7. Imágenes | Iteraciones 01-03 y 01-05 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
 | P-003 | `AGENTS.md` · 7. Límites de actuación y 9. Reglas técnicas (regla 4) | Iteración 02-04 | 2026-12-20 | Aplicada (c88427f) |
+| P-004 | `DESIGN.md` · 5. Componentes (fila «Navegación») | Cierre de la Épica 02 | 2026-12-21 | Aceptada por el desarrollador; pendiente de aplicar antes de 03-02 |
 
 ## P-001 · Nombres de los tokens en Tailwind CSS v4
 
@@ -92,6 +93,24 @@ Los tokens viven en `@theme` dentro de `src/styles/global.css` (Tailwind CSS v4)
 
 ```text
 4. Sin recursos de terceros en tiempo de ejecución: fuentes, íconos e imágenes se sirven desde el propio dominio. Hay dos excepciones: el script de Cloudflare Web Analytics, que se carga con `defer` al final del `body` (RDA-008), y el de Cloudflare Turnstile del formulario de contacto, que se carga solo cuando la persona empieza a usar el formulario (RDA-011).
+```
+
+## P-004 · Selector de idioma en la navegación
+
+- **Documento:** `DESIGN.md`
+- **Sección:** 5. Componentes, fila «Navegación» de la tabla
+- **Por qué:** el 2026-12-21 el desarrollador aprobó, junto con las iteraciones de la Épica 03, que el selector de idioma sea un enlace de texto «EN» / «ES» en la navegación y en el menú móvil (RDA-005). `DESIGN.md` describe la navegación sin selector; si no se aplica, la iteración 03-02 agrega un elemento que el documento de diseño no contempla y una revisión lo marcaría como desviación.
+
+**Texto actual** (copiado literalmente del documento):
+
+```text
+| Navegación | Barra fija de 72px. A la izquierda, la silueta de la bandera de Valdivia (máscara SVG de 26×21px) y el wordmark «VALDIVIA». A la derecha, los enlaces de las secciones, el botón circular de 44px para cambiar el modo (ícono luna o sol) y el botón principal «Planifica tu viaje». Sobre el hero es transparente con texto blanco; al pasar el 75 % del alto de la ventana cambia a fondo `--paper` con un filete inferior `--line`. Enlace activo o en hover: subrayado inferior de 2px en `currentColor`, y la sección visible se marca con `aria-current`. Bajo 980px los enlaces pasan a un menú desplegable que abre un botón circular de 44px. |
+```
+
+**Texto propuesto:**
+
+```text
+| Navegación | Barra fija de 72px. A la izquierda, la silueta de la bandera de Valdivia (máscara SVG de 26×21px) y el wordmark «VALDIVIA». A la derecha, los enlaces de las secciones, el selector de idioma, el botón circular de 44px para cambiar el modo (ícono luna o sol) y el botón principal «Planifica tu viaje». El selector es un enlace de texto con el código del otro idioma («EN» en español, «ES» en inglés), en la misma fuente, tamaño y color que los enlaces de sección y con un área táctil de al menos 44px; lleva a la misma página en el otro idioma. Sobre el hero es transparente con texto blanco; al pasar el 75 % del alto de la ventana cambia a fondo `--paper` con un filete inferior `--line`. Enlace activo o en hover: subrayado inferior de 2px en `currentColor`, y la sección visible se marca con `aria-current`. Bajo 980px los enlaces pasan a un menú desplegable que abre un botón circular de 44px; el selector de idioma va al final de ese menú. |
 ```
 
 ## Propuestas de reglas de negocio

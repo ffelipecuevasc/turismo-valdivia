@@ -90,7 +90,7 @@ La Épica 03 tiene sus cuatro iteraciones nombradas, pero sin archivos de detall
 - Quién redacta el inglés: el agente propone redactar en inglés de Estados Unidos, y el desarrollador (o quien él elija) lo revisa.
 - Diseño del selector: un enlace de texto «EN» / «ES» en la navegación de escritorio y en el menú móvil, con los tokens de `DESIGN.md`. Si lo aprueba, se registra como propuesta sobre `DESIGN.md`.
 
-Estado de la aprobación: pendiente del desarrollador.
+Estado de la aprobación: aprobada por el desarrollador el 2026-12-21, con los tres puntos de RDA-005. Las iteraciones 03-01 a 03-04 están generadas y el selector quedó como propuesta P-004 sobre `DESIGN.md`.
 
 ## Pendientes y riesgos
 

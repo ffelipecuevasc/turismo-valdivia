@@ -8,7 +8,7 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 | RDA-002 | Stack: Astro, Tailwind CSS v4, TypeScript y PNPM | Aceptada |
 | RDA-003 | Hosting en Cloudflare Workers con vistas previas y dominio sin `www` | Aceptada |
 | RDA-004 | Protección de la cadena de suministro con PNPM | Propuesta |
-| RDA-005 | Sitio bilingüe: español de Chile e inglés de Estados Unidos | Propuesta |
+| RDA-005 | Sitio bilingüe: español de Chile e inglés de Estados Unidos | Aceptada |
 | RDA-006 | Flujo de imágenes: originales fuera del repositorio | Propuesta |
 | RDA-007 | Formulario de contacto con un Worker y el correo de Cloudflare | Aceptada |
 | RDA-008 | Cloudflare Web Analytics con snippet manual | Aceptada |
@@ -70,11 +70,11 @@ Consolidado de las decisiones técnicas del proyecto. Reglas en `_planificacion/
 
 ## RDA-005 · Sitio bilingüe: español de Chile e inglés de Estados Unidos
 
-- **Fecha:** 2026-12-14
-- **Estado:** Propuesta
+- **Fecha:** 2026-12-14 (aceptada el 2026-12-21)
+- **Estado:** Aceptada
 
 **Contexto:** el sitio debe estar en español de Chile y en inglés de Estados Unidos, y el público incluye turistas extranjeros que llegan desde buscadores.
-**Decisión:** enrutamiento i18n de Astro con `es` como idioma por defecto sin prefijo (`/turismo/`) e inglés bajo `/en/` con rutas traducidas (`/en/tourism/`). Textos de interfaz en diccionarios de `src/i18n/` y contenido en colecciones con una entrada por idioma. Cada página declara `hreflang` (`es-CL`, `en-US`, `x-default` hacia español) y un selector de idioma lleva a la misma página en el otro idioma. Desde la Épica 01, ningún componente lleva texto fijo, aunque el inglés se publique en la Épica 03. PENDIENTE_DESARROLLADOR: confirmar las rutas traducidas y quién redacta o revisa los textos en inglés.
+**Decisión:** enrutamiento i18n de Astro con `es` como idioma por defecto sin prefijo (`/turismo/`) e inglés bajo `/en/` con rutas traducidas (`/en/tourism/`). Textos de interfaz en diccionarios de `src/i18n/` y contenido en colecciones con una entrada por idioma. Cada página declara `hreflang` (`es-CL`, `en-US`, `x-default` hacia español) y un selector de idioma lleva a la misma página en el otro idioma. Desde la Épica 01, ningún componente lleva texto fijo, aunque el inglés se publique en la Épica 03. Confirmado por el desarrollador el 2026-12-21: rutas `/en/`, `/en/contact/sent/` y `/en/contact/error/` (las secciones son anclas de la misma página); el agente redacta el inglés de Estados Unidos y el desarrollador lo revisa.
 **Alternativas consideradas:** dominios o subdominios por idioma, descartado porque duplica la configuración de Cloudflare y Search Console; detectar el idioma del navegador y redirigir, descartado porque confunde a los buscadores y a quien comparte un enlace.
 **Consecuencias:** cada página nueva nace con su par en inglés o con una fila en el backlog para crearlo; el sitemap y la medición de PageSpeed cubren los dos idiomas.
 
