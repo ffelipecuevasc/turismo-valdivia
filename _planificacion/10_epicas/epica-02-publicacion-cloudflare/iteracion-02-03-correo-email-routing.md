@@ -1,7 +1,7 @@
 # Iteración 02-03 · Correo `contacto@` con Email Routing
 
 - **Épica:** 02 · Publicación en Cloudflare
-- **Estado:** En curso
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/02-03-correo-email-routing (solo lleva la bitácora y el registro: la configuración vive en Cloudflare)
 - **Depende de:** 02-02
 - **Especificación:** —
@@ -57,10 +57,10 @@ Registro `TXT`, nombre `_dmarc`, contenido:
 
 ## Criterios de aceptación
 
-- [ ] La zona tiene los tres registros MX de Email Routing y el TXT de SPF que incluye a Cloudflare (evidencia del desarrollador).
-- [ ] Existe un registro `_dmarc` (evidencia del desarrollador).
-- [ ] Un correo enviado desde una cuenta externa a `contacto@turismovaldivia.cl` llega a la bandeja de destino (evidencia del desarrollador).
-- [ ] La bitácora documenta la regla de reenvío (dirección, acción y destino descrito sin escribir la dirección personal).
+- [x] La zona tiene los tres registros MX de Email Routing y el TXT de SPF que incluye a Cloudflare (evidencia del desarrollador).
+- [x] Existe un registro `_dmarc` (evidencia del desarrollador).
+- [x] Un correo enviado desde una cuenta externa a `contacto@turismovaldivia.cl` llega a la bandeja de destino (evidencia del desarrollador).
+- [x] La bitácora documenta la regla de reenvío (dirección, acción y destino descrito sin escribir la dirección personal).
 
 ## Riesgos
 
@@ -97,6 +97,7 @@ Registro `TXT`, nombre `_dmarc`, contenido:
    - **Respuesta (2026-12-20):** `route1`, `route2` y `route3.mx.cloudflare.net` (prioridades 5, 67 y 77), `v=spf1 include:_spf.mx.cloudflare.net ~all`, DKIM en `cf2024-1._domainkey` y `_dmarc` con `v=DMARC1; p=none; adkim=r; aspf=r` (capturas y PDF de **Settings**). Dirección de destino verificada (captura, dirección tachada). Estado de Email Routing «Syncing» al momento de la captura.
 2. **Dato:** la regla de `contacto@` · **Para qué criterio:** la bitácora documenta la regla de reenvío · **Cómo obtenerlo:** captura de **Routing rules** con la regla creada.
    - **Respuesta (2026-12-20):** solo existe el catch-all («Drop», desactivado); falta crear la regla de `contacto@` con el botón **Create routing rule** de esa misma pestaña.
+   - **Respuesta (2026-12-21):** captura de **Routing rules** con la regla `contacto@turismovaldivia.cl` → la dirección de destino verificada (tachada), estado **Active**, y el catch-all «Drop» **Disabled**.
 3. **Dato:** prueba de recepción · **Para qué criterio:** un correo externo llega a la bandeja de destino · **Cómo obtenerlo:** captura del correo recibido.
-   - **Respuesta:**
+   - **Respuesta (2026-12-21):** el desarrollador confirma que el correo de prueba a `contacto@` llegó a su bandeja y que la captura se entregó en un mensaje anterior.
 

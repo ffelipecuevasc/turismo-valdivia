@@ -1,6 +1,6 @@
 # Épica 02 · Publicación en Cloudflare
 
-- **Estado:** En curso
+- **Estado:** En revisión
 - **Objetivo:** publicar el sitio en `turismovaldivia.cl` desde GitHub con vistas previas por rama, con el correo del dominio, el formulario enviando de verdad, la analítica activa y el sitio registrado en Google Search Console.
 
 ## Alcance
@@ -49,4 +49,4 @@
 
 Al cerrar la épica se escribe `bitacoras/bitacora-02-cierre.md`, con la revisión al cierre. Aquí solo se enlaza.
 
-- **Bitácora de cierre:** —
+- **Bitácora de cierre:** [bitacora-02-cierre](bitacoras/bitacora-02-cierre.md)

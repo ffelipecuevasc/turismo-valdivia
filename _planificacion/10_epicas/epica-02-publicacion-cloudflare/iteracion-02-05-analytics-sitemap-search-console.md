@@ -60,11 +60,11 @@ Valores exactos (completados por el agente). El token de Web Analytics es públi
 ## Criterios de aceptación
 
 - [x] En la vista previa local no se pide nada a `static.cloudflareinsights.com` (jsdom con el HTML compilado; sin navegador no hubo `browser_network_requests`).
-- [ ] El HTML de producción incluye el snippet con `defer` (evidencia del desarrollador: código fuente de la página publicada).
+- [x] El HTML de producción incluye el snippet: `data-token` en la página publicada (`curl` del desarrollador); el script que inserta lleva `defer`.
 - [x] `dist/client/sitemap-index.xml` (con `sitemap-0.xml`) lista la página de inicio con URL absoluta en `https://turismovaldivia.cl` y no lista `/api/` ni las páginas del formulario.
 - [x] `dist/client/robots.txt` declara el sitemap.
-- [ ] Web Analytics registra visitas y Search Console muestra la propiedad verificada con el sitemap procesado (evidencia del desarrollador).
-- [ ] La bitácora registra las puntuaciones de PageSpeed Insights de producción en móvil y escritorio, sin calificarlas como cumplidas o no (eso es de la Épica 04).
+- [ ] Web Analytics registra visitas y Search Console muestra la propiedad verificada con el sitemap procesado (visitas y propiedad verificada, sí; el sitemap decía «No se ha podido obtener» a minutos del envío).
+- [x] La bitácora registra las puntuaciones de PageSpeed Insights de producción en móvil y escritorio, sin calificarlas como cumplidas o no (eso es de la Épica 04).
 
 ## Riesgos
 
@@ -86,4 +86,8 @@ Valores exactos (completados por el agente). El token de Web Analytics es públi
 
 ## Evidencia del desarrollador
 
-Pendiente: pasos 1 a 7 de «Tareas del desarrollador».
+- **Fecha:** 2026-12-21 00:19 UTC. **Commit desplegado:** `b418acb`.
+- **Pasos 1 a 3:** el `curl` de la página publicada muestra `data-token` con el token; Web Analytics registra 10 visitas en `turismovaldivia.cl`.
+- **Pasos 4 y 5:** propiedad de dominio verificada; sitemap enviado, con estado «No se ha podido obtener» a minutos del envío.
+- **Paso 6:** `robots.txt` y `sitemap-0.xml` responden con el contenido compilado.
+- **Paso 7:** PageSpeed Insights 100/100/100/100 en móvil y escritorio. Detalle en [bitacora-02-05-produccion](bitacoras/bitacora-02-05-produccion.md).
