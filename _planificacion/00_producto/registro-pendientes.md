@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-21
-- **Iteración activa:** 04-01 y 04-05 esperan el despliegue de las Épicas 03 y 04 y las mediciones del desarrollador.
+- **Iteración activa:** 04-05, a la espera de que Google indexe `/` y `/en/` y de más datos de Web Analytics.
 - **Próximo hito:** PageSpeed 100 y metadatos completos en los dos idiomas (cierre de la Épica 04).
 - **Entrega comprometida:** sin fecha comprometida.
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`); `main` es producción.
@@ -35,7 +35,7 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 03-02 | Página de inicio en inglés y selector de idioma | 03 | En revisión | 03-01 | [bitacora-03-02](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-02.md) |
 | 03-03 | Formulario de contacto en inglés | 03 | En revisión | 03-02 | [bitacora-03-03](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-03.md) |
 | 03-04 | `hreflang`, sitemap bilingüe y control de paridad | 03 | En revisión | 03-03 | [bitacora-03-04](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-04.md), [cierre](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-cierre.md) |
-| 04-01 | Medición de la línea base de producción | 04 | Pendiente | 03-04 | — |
+| 04-01 | Medición de la línea base de producción | 04 | En revisión | 03-04 | [bitacora-04-01](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-01.md) |
 | 04-02 | Open Graph y metadatos completos por idioma | 04 | En revisión | 03-04 | [bitacora-04-02](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-02.md) |
 | 04-03 | Datos estructurados | 04 | En revisión | 03-04 | [bitacora-04-03](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-03.md) |
 | 04-04 | Ajustes de rendimiento | 04 | En revisión | 03-04 | [bitacora-04-04](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-04.md) |
@@ -72,7 +72,7 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | 13 | Cloudflare Web Analytics, sitemap, `robots.txt` y Search Console | Técnico | — | 02-05 | En revisión |
 | 14 | Sitio bilingüe: inglés de Estados Unidos en todas las páginas publicadas | Funcionalidad | — | 03-01 a 03-04 | En revisión |
 | 15 | SEO completo: Open Graph, datos estructurados, `hreflang` en el sitemap (AUD-01-006; `hreflang` en 03-04, Open Graph en 04-02, datos estructurados en 04-03) | Mejora | — | 03-04, 04-02, 04-03 | En revisión |
-| 16 | PageSpeed 100 en móvil y escritorio, medido en producción (primera medición: 100 en las cuatro categorías, ver bitacora-02-cierre) | Mejora | — | 04-01, 04-05 | Pendiente |
+| 16 | PageSpeed 100 en móvil y escritorio, medido en producción (100 en las cuatro categorías en `/` y `/en/`, ver bitacora-04-01) | Mejora | — | 04-01, 04-05 | En revisión |
 | 16b | Ajustar `sizes` de las fotos de los sellos: en móvil se descargan más grandes que su columna (ahorro estimado de 58 KiB) | Mejora | — | 04-04 | En revisión |
 | 17 | Sección Turismo con una página y una galería por ámbito | Funcionalidad | spec-galeria (por escribir) | Épica 05 | Pendiente |
 | 18 | Páginas de Cultura, Gastronomía y Contacto | Funcionalidad | — | Épica 06 | Pendiente |
@@ -130,6 +130,7 @@ Ideas detectadas durante el trabajo que no forman parte de lo comprometido, incl
 | Pruebas automatizadas de los scripts de la página (sellos, menú, modo y formulario). En 01-07 se probaron con jsdom fuera del repositorio; versionarlas exige una dependencia de desarrollo (RDA-001) | 01-07 | 2026-12-20 |
 | Cerrar el menú móvil con la tecla Escape y devolver el foco al botón | 01-04 | 2026-12-20 |
 | Migrar a `@astrojs/cloudflare` 15, que reemplaza `wrangler.jsonc` por `cloudflare.config.ts` y la CLI `cf`. Exige una RDA y cambiar `AGENTS.md` (documento protegido) | 02-01 | 2026-12-20 |
+| Cabeceras de seguridad en `public/_headers` (HSTS, protección contra clickjacking, COOP y una CSP que permita Web Analytics y Turnstile), que PageSpeed sugiere en «Confianza y seguridad» sin restar puntos | 04-01 | 2026-12-21 |
 
 ## 7. Historial
 
@@ -175,3 +176,4 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-21 | 04-03 en revisión: JSON-LD `WebSite` y `TouristDestination` por idioma; ver [bitacora-04-03](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-03.md). |
 | 2026-12-21 | 04-04 en revisión: `sizes` de los sellos según su columna en móvil; el CSS sigue en archivo; ver [bitacora-04-04](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-04.md). |
 | 2026-12-21 | 04-02 en revisión: Open Graph y `twitter:card` por idioma con la foto del hero (elegida por el desarrollador) a 1200×630; ver [bitacora-04-02](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-02.md). |
+| 2026-12-21 | 04-01 en revisión: PageSpeed 100 en las cuatro categorías en `/` y `/en/`, Core Web Vitals «Good» salvo una visita con CLS 0,156 en `#cultura`, sitemap «Correcto»; ver [bitacora-04-01](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-01.md). |

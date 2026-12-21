@@ -1,7 +1,7 @@
 # Iteración 04-01 · Medición de la línea base de producción
 
 - **Épica:** 04 · SEO y rendimiento 100
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** sin rama (solo documentación)
 - **Depende de:** 03-04 desplegada en producción
 - **Especificación:** —
@@ -31,8 +31,8 @@ Registrar la línea base de producción de `/` y `/en/` (PageSpeed Insights en m
 
 ## Criterios de aceptación
 
-- [ ] La bitácora tiene una tabla con las cuatro puntuaciones y las cinco métricas para `/` y `/en/`, en móvil y escritorio, con la fecha y la versión de Lighthouse.
-- [ ] La bitácora anota el estado del sitemap y de la cobertura en Search Console.
+- [x] La bitácora tiene una tabla con las cuatro puntuaciones y las cinco métricas para `/` y `/en/`, en móvil y escritorio, con la fecha y la versión de Lighthouse.
+- [x] La bitácora anota el estado del sitemap y de la cobertura en Search Console.
 
 ## Fuera de alcance
 

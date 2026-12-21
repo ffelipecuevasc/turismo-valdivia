@@ -17,7 +17,8 @@ Confirmar que Google indexa `/` y `/en/` sin errores de cobertura ni de `hreflan
 
 1. Completar la lista de «Tareas del desarrollador».
 2. Corregir lo que Search Console marque, si es código, en esta misma iteración.
-3. Registrar las mediciones finales y cerrar la Épica 04 con la propuesta de la 05.
+3. Revisar el CLS de `#cultura` en Web Analytics (una visita con 0,156 en la línea base). Si se repite, ajustar las métricas de la fuente de respaldo (`size-adjust`) para que el cambio de fuente no mueva el contenido.
+4. Registrar las mediciones finales y cerrar la Épica 04 con la propuesta de la 05.
 
 ## Tareas del desarrollador
 
@@ -28,6 +29,7 @@ Confirmar que Google indexa `/` y `/en/` sin errores de cobertura ni de `hreflan
 
 - [ ] Search Console muestra el sitemap «Correcto» con 2 páginas descubiertas.
 - [ ] Las dos páginas están indexadas, o en cola sin errores.
+- [ ] Web Analytics sin visitas con CLS «Poor» y con el 90 % o más en «Good».
 - [ ] PageSpeed 100 en las cuatro categorías, en móvil y escritorio, en las dos páginas.
 
 ## Fuera de alcance

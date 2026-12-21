@@ -34,7 +34,8 @@ Describir a los buscadores, en cada idioma, el sitio (`WebSite`) y la ciudad com
 
 ## Tareas del desarrollador
 
-1. Tras el despliegue, pasar `/` y `/en/` por la prueba de resultados enriquecidos de Google o por el validador de schema.org y entregar las capturas.
+1. Tras el despliegue, pasar `/` y `/en/` por el validador de schema.org (`https://validator.schema.org/`, pestaña «Obtener URL») y entregar las capturas. La prueba de resultados enriquecidos de Google no sirve aquí: no lista `WebSite` ni `TouristDestination` porque no generan resultados enriquecidos.
+   - **Respuesta (2026-12-21):** la prueba de resultados enriquecidos rastreó las dos páginas y dijo «No se ha detectado ningún elemento», como se esperaba. Falta el validador de schema.org.
 
 ## Criterios de aceptación
 
