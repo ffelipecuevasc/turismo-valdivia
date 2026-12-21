@@ -1,0 +1,49 @@
+---
+/**
+ * Datos estructurados de la página de inicio (04-03): el sitio (`WebSite`) y la ciudad como destino
+ * (`TouristDestination`) con sus cinco lugares, en el idioma de la página. Sin presentarse como organismo
+ * oficial: no hay `Organization` ni `GovernmentOrganization`.
+ */
+import { codigoIdioma, idiomaDe, ruta, textos } from '../i18n';
+import { entradasDe } from '../lib/colecciones';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
+const inicio = new URL(ruta('inicio', idioma), Astro.site).href;
+const lugares = await entradasDe('lugares', idioma);
+
+const datos = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${inicio}#sitio`,
+      url: inicio,
+      name: t.meta.sitio,
+      description: t.meta.descripcion,
+      inLanguage: codigoIdioma(idioma),
+    },
+    {
+      '@type': 'TouristDestination',
+      '@id': `${inicio}#destino`,
+      name: t.hero.titulo,
+      alternateName: t.hero.subtitulo,
+      description: t.intro.parrafo,
+      url: inicio,
+      // 39°49′ S, 73°14′ O: las coordenadas que muestra el hero.
+      geo: { '@type': 'GeoCoordinates', latitude: -39.8167, longitude: -73.2333 },
+      containedInPlace: { '@type': 'AdministrativeArea', name: t.hero.region },
+      includesAttraction: lugares.map((lugar) => ({
+        '@type': 'TouristAttraction',
+        name: lugar.data.nombre,
+        description: lugar.data.descripcion,
+      })),
+    },
+  ],
+};
+
+// `<` escapado para que ningún texto pueda cerrar la etiqueta <script>.
+const json = JSON.stringify(datos).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />
