@@ -1,0 +1,12 @@
+---
+/**
+ * Snippet de Cloudflare Web Analytics (iteración 02-05). Va al final del body.
+ * Sin token válido en la compilación no emite nada; con token, el beacon solo se carga
+ * en turismovaldivia.cl (nunca en desarrollo, en la vista previa local ni en las de rama).
+ */
+import { CODIGO_CARGADOR, tokenValido } from '../lib/analitica';
+
+const token = tokenValido(import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN);
+---
+
+{token && <script is:inline data-token={token} set:html={CODIGO_CARGADOR} />}

@@ -1,11 +1,19 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: 'https://turismovaldivia.cl',
+  integrations: [
+    // Sitemap (iteración 02-05). Solo lista páginas públicas: fuera la API y las páginas
+    // de resultado del formulario, que además llevan `noindex`.
+    sitemap({
+      filter: (pagina) => !/\/(api|contacto\/(enviado|error))(\/|$)/.test(new URL(pagina).pathname),
+    }),
+  ],
   // Salida estática: todas las páginas se prerenderizan. El adaptador de Cloudflare
   // agrega el Worker para las rutas que se marquen con `prerender = false` (RDA-003).
   output: 'static',

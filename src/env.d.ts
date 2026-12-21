@@ -23,3 +23,9 @@ declare module 'cloudflare:workers' {
     TURNSTILE_SECRETO?: string;
   };
 }
+
+/** Variables públicas de compilación (Workers Builds › Variables). */
+interface ImportMetaEnv {
+  /** Token público de Cloudflare Web Analytics (iteración 02-05). Sin él, no se emite el snippet. */
+  readonly PUBLIC_CF_WEB_ANALYTICS_TOKEN?: string;
+}

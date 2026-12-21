@@ -1,7 +1,7 @@
 # Iteración 02-05 · Web Analytics, sitemap y Google Search Console
 
 - **Épica:** 02 · Publicación en Cloudflare
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/02-05-analytics-sitemap-search-console
 - **Depende de:** 02-02
 - **Especificación:** —
@@ -37,18 +37,32 @@ Medir las visitas con Cloudflare Web Analytics sin afectar el rendimiento, y dej
 6. Completar la lista de «Tareas del desarrollador» con los valores exactos.
 7. Escribir la bitácora con la evidencia y la primera medición de PageSpeed, y actualizar el registro y el índice de auditoría.
 
+## Decisiones de implementación
+
+- **Token por variable de compilación.** El token llega como `PUBLIC_CF_WEB_ANALYTICS_TOKEN`, una variable de Workers Builds (RDA-008 lo permite). Así el código se publica antes de tener el token, y sin token válido (32 caracteres hexadecimales) no se emite nada.
+- **Condición de host en el navegador.** Como producción y las vistas previas de rama se compilan con el mismo comando y las mismas variables, el layout emite un script en línea de una línea (unos 300 bytes) que inserta el beacon solo si `location.hostname` es `turismovaldivia.cl`. Es la opción con menos JavaScript: no hay script externo fuera del dominio oficial.
+- **Sitemap.** `@astrojs/sitemap` 3.7.8 (publicada el 2026-12-11, sin dependencias de pares) con un filtro que deja fuera `/api/`, `/contacto/enviado/` y `/contacto/error/`.
+
 ## Tareas del desarrollador
 
-1. En Cloudflare, activar Web Analytics para `turismovaldivia.cl` con «Enable with JS Snippet installation» y entregar el token del snippet.
-2. En Google Search Console, crear una propiedad de dominio `turismovaldivia.cl`, verificarla con el registro TXT en Cloudflare y enviar `https://turismovaldivia.cl/sitemap-index.xml`.
-3. Tras el despliegue, entregar: captura del panel de Web Analytics con al menos una visita, captura de Search Console con la propiedad verificada y el sitemap «Correcto», y el informe de PageSpeed Insights de la página de inicio en móvil y escritorio.
+Valores exactos (completados por el agente). El token de Web Analytics es público, pero no hace falta pegarlo en el chat.
+
+1. En Cloudflare, **Analytics & Logs › Web Analytics › Add a site**, escribir `turismovaldivia.cl` y elegir **Enable with JS Snippet installation** (no la activación automática, descartada en RDA-008). Del snippet que muestra, copiar solo el valor de `"token"` (32 caracteres).
+2. En **Workers & Pages › turismo-valdivia › Settings › Build › Variables and secrets** (la sección de compilación, esta vez sí), presionar **Add** y crear la variable de tipo **Text** `PUBLIC_CF_WEB_ANALYTICS_TOKEN` con ese valor.
+3. Hacer commit y push de esta iteración a `main` (la variable se lee al compilar, así que debe existir antes de este despliegue).
+4. En Google Search Console, **Agregar propiedad › Dominio**, escribir `turismovaldivia.cl` y copiar el registro TXT (`google-site-verification=…`). En Cloudflare, **turismovaldivia.cl › DNS › Records › Add record**: tipo `TXT`, nombre `@`, contenido el valor copiado, TTL Auto. Volver a Search Console y presionar **Verificar**.
+5. En Search Console, **Sitemaps**, escribir `sitemap-index.xml` y presionar **Enviar**.
+6. Comprobar lo publicado y pegar la salida:
+   - `curl -s https://turismovaldivia.cl/ | grep -o '<script data-token[^>]*>'` debe mostrar una etiqueta con el token.
+   - `curl -s https://turismovaldivia.cl/robots.txt` y `curl -s https://turismovaldivia.cl/sitemap-0.xml` deben mostrar el archivo y la URL de inicio.
+7. Entregar capturas del panel de Web Analytics con al menos una visita y de Search Console con la propiedad verificada y el sitemap «Correcto», y el informe de PageSpeed Insights (`https://pagespeed.web.dev/`) de `https://turismovaldivia.cl/` en móvil y escritorio.
 
 ## Criterios de aceptación
 
-- [ ] En la vista previa local, `browser_network_requests` no muestra solicitudes a `static.cloudflareinsights.com`.
+- [x] En la vista previa local no se pide nada a `static.cloudflareinsights.com` (jsdom con el HTML compilado; sin navegador no hubo `browser_network_requests`).
 - [ ] El HTML de producción incluye el snippet con `defer` (evidencia del desarrollador: código fuente de la página publicada).
-- [ ] `dist/sitemap-index.xml` lista la página de inicio con URL absoluta en `https://turismovaldivia.cl` y no lista `/api/` ni las páginas del formulario.
-- [ ] `dist/robots.txt` declara el sitemap.
+- [x] `dist/client/sitemap-index.xml` (con `sitemap-0.xml`) lista la página de inicio con URL absoluta en `https://turismovaldivia.cl` y no lista `/api/` ni las páginas del formulario.
+- [x] `dist/client/robots.txt` declara el sitemap.
 - [ ] Web Analytics registra visitas y Search Console muestra la propiedad verificada con el sitemap procesado (evidencia del desarrollador).
 - [ ] La bitácora registra las puntuaciones de PageSpeed Insights de producción en móvil y escritorio, sin calificarlas como cumplidas o no (eso es de la Épica 04).
 
@@ -69,3 +83,7 @@ Medir las visitas con Cloudflare Web Analytics sin afectar el rendimiento, y dej
 ### Del desarrollador
 
 - Token del snippet de Web Analytics y la evidencia de los paneles.
+
+## Evidencia del desarrollador
+
+Pendiente: pasos 1 a 7 de «Tareas del desarrollador».

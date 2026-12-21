@@ -1,0 +1,6 @@
+# turismovaldivia.cl (iteración 02-05). Todo el sitio se puede rastrear.
+# Las direcciones de workers.dev no se indexan: llevan X-Robots-Tag: noindex.
+User-agent: *
+Allow: /
+
+Sitemap: https://turismovaldivia.cl/sitemap-index.xml

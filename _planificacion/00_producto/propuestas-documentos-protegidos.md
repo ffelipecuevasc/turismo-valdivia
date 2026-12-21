@@ -14,7 +14,7 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | :- | :------------------ | :----- | :---- | :----- |
 | P-001 | `DESIGN.md` · 9. Implementación de los tokens | Iteración 01-02 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
 | P-002 | `DESIGN.md` · 5. Componentes, 6. Iconografía y 7. Imágenes | Iteraciones 01-03 y 01-05 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
-| P-003 | `AGENTS.md` · 7. Límites de actuación y 9. Reglas técnicas (regla 4) | Iteración 02-04 | 2026-12-20 | Aceptada por el desarrollador; pendiente de aplicar |
+| P-003 | `AGENTS.md` · 7. Límites de actuación y 9. Reglas técnicas (regla 4) | Iteración 02-04 | 2026-12-20 | Aplicada (c88427f) |
 
 ## P-001 · Nombres de los tokens en Tailwind CSS v4
 

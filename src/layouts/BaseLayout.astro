@@ -2,9 +2,11 @@
 /**
  * Layout común: idioma, metadatos básicos, fuentes precargadas, enlace de salto y <main>.
  * El h1 lo pone cada página. Open Graph y datos estructurados llegan en la Épica 04.
+ * Al final del body va el snippet de Web Analytics (iteración 02-05).
  */
 import '../styles/global.css';
 import { codigoIdioma, idiomaDe, textos } from '../i18n';
+import AnaliticaWeb from '../components/AnaliticaWeb.astro';
 
 interface Props {
   /** Título de la página; por defecto, el del sitio. */
@@ -44,5 +46,6 @@ const fuentesPrecargadas = ['/fonts/schibsted-grotesk-400.woff2', '/fonts/big-sh
       <slot />
     </main>
     <slot name="despues" />
+    <AnaliticaWeb />
   </body>
 </html>
