@@ -1,14 +1,12 @@
 ---
 /** Sección Gastronomía: franja roja dentada con los cinco sellos de platos (DESIGN.md, secciones 2.2 y 5). */
-import { getCollection } from 'astro:content';
 import SelloPlato from './SelloPlato.astro';
-import { idiomaPorDefecto, textos } from '../i18n';
+import { idiomaDe, textos } from '../i18n';
+import { entradasDe } from '../lib/colecciones';
 
-const idioma = idiomaPorDefecto;
+const idioma = idiomaDe(Astro.currentLocale);
 const t = textos(idioma).gastronomia;
-const platos = (await getCollection('platos', ({ id }) => id.startsWith(`${idioma}/`))).sort(
-  (a, b) => a.data.orden - b.data.orden,
-);
+const platos = await entradasDe('platos', idioma);
 ---
 
 <section id="gastronomia" class="dentado-ambos bg-red py-gastro text-white" aria-labelledby="gastronomia-titulo">

@@ -7,7 +7,7 @@ import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import IlustracionLugar from './IlustracionLugar.astro';
 import Matasellos from '../Matasellos.astro';
-import { textos } from '../../i18n';
+import { idiomaDe, textos } from '../../i18n';
 
 interface Props {
   lugar: CollectionEntry<'lugares'>;
@@ -16,9 +16,10 @@ interface Props {
   seleccionado: boolean;
 }
 
+const idioma = idiomaDe(Astro.currentLocale);
 const { lugar, clave, seleccionado } = Astro.props;
 const { nombre, valor, destacado, imagen, ilustracion } = lugar.data;
-const t = textos().turismo;
+const t = textos(idioma).turismo;
 
 // Ancho en que se muestra la foto (object-fit: cover). En escritorio el destacado ocupa dos filas,
 // así que su foto vertical se ve más ancha que su columna.

@@ -3,8 +3,8 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-21
-- **Iteración activa:** ninguna; Épica 02 cerrada En revisión y las iteraciones de la Épica 03 generadas, a la espera de que la Épica 02 pase a Terminada.
-- **Próximo hito:** sitio bilingüe en `turismovaldivia.cl` (cierre de la Épica 03).
+- **Iteración activa:** ninguna; Épica 03 cerrada En revisión y la propuesta de la Épica 04 espera la aprobación del desarrollador.
+- **Próximo hito:** PageSpeed 100 y metadatos completos en los dos idiomas (cierre de la Épica 04).
 - **Entrega comprometida:** sin fecha comprometida.
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`); `main` es producción.
 
@@ -31,10 +31,10 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 02-03 | Correo `contacto@` con Email Routing | 02 | En revisión | 02-02 | [bitacora-02-03](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-03.md) |
 | 02-04 | Envío real del formulario de contacto | 02 | En revisión | 02-03 | [bitacora-02-04](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-04.md), [produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-04-produccion.md) |
 | 02-05 | Web Analytics, sitemap y Google Search Console | 02 | En revisión | 02-02 | [bitacora-02-05](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-05.md), [produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-05-produccion.md), [cierre](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-cierre.md) |
-| 03-01 | Infraestructura i18n y diccionario en inglés | 03 | Pendiente | 02-05 | — |
-| 03-02 | Página de inicio en inglés y selector de idioma | 03 | Pendiente | 03-01 | — |
-| 03-03 | Formulario de contacto en inglés | 03 | Pendiente | 03-02 | — |
-| 03-04 | `hreflang`, sitemap bilingüe y control de paridad | 03 | Pendiente | 03-03 | — |
+| 03-01 | Infraestructura i18n y diccionario en inglés | 03 | En revisión | 02-05 | [bitacora-03-01](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-01.md) |
+| 03-02 | Página de inicio en inglés y selector de idioma | 03 | En revisión | 03-01 | [bitacora-03-02](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-02.md) |
+| 03-03 | Formulario de contacto en inglés | 03 | En revisión | 03-02 | [bitacora-03-03](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-03.md) |
+| 03-04 | `hreflang`, sitemap bilingüe y control de paridad | 03 | En revisión | 03-03 | [bitacora-03-04](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-04.md), [cierre](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-cierre.md) |
 
 ## 2. Épicas cerradas
 
@@ -59,12 +59,13 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | 7 | Cultura, Gastronomía y postal sin textos de maqueta (AUD-01-005, AUD-01-009) | Funcionalidad | spec-formulario-contacto | 01-06 | En revisión |
 | 8 | Paridad visual y retiro del `index.html` monolítico | Técnico | — | 01-07 | En revisión |
 | 8b | Corrección: el encabezado de la postal y el timbre de la intro tomaban tokens de espaciado como ancho | Corrección | — | — | En revisión |
+| 8c | Corrección: firma del autor del pie en una píldora roja y con espacio antes del enlace | Corrección | — | — | En revisión |
 | 9 | Despliegue en Cloudflare Workers con vistas previas por rama | Técnico | — | 02-01 | En revisión |
 | 10 | Dominio `turismovaldivia.cl` y redirección 301 desde `www` | Técnico | — | 02-02 | En revisión |
 | 11 | Reenvío de `contacto@turismovaldivia.cl` | Técnico | — | 02-03 | En revisión |
 | 12 | Envío real del formulario de contacto (AUD-01-008) | Funcionalidad | spec-formulario-contacto | 02-04 | En revisión |
 | 13 | Cloudflare Web Analytics, sitemap, `robots.txt` y Search Console | Técnico | — | 02-05 | En revisión |
-| 14 | Sitio bilingüe: inglés de Estados Unidos en todas las páginas publicadas | Funcionalidad | — | 03-01 a 03-04 | Pendiente |
+| 14 | Sitio bilingüe: inglés de Estados Unidos en todas las páginas publicadas | Funcionalidad | — | 03-01 a 03-04 | En revisión |
 | 15 | SEO completo: Open Graph, datos estructurados, `hreflang` en el sitemap (AUD-01-006; `hreflang` en 03-04) | Mejora | — | 03-04, Épica 04 | Pendiente |
 | 16 | PageSpeed 100 en móvil y escritorio, medido en producción (primera medición: 100 en las cuatro categorías, ver bitacora-02-cierre) | Mejora | — | Épica 04 | Pendiente |
 | 16b | Ajustar `sizes` de las fotos de los sellos y los platos: en móvil se descargan más grandes que su columna (ahorro estimado de 58 KiB) | Mejora | — | Épica 04 | Pendiente |
@@ -94,9 +95,10 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | :--- | :------------- | :---------- |
 | Aceptar la protección de PNPM y fijar la antigüedad mínima de las versiones (aplicada la sugerencia de 7 días en 01-01) | RDA-004 | Desarrollador |
 | Versión de Node LTS para `.nvmrc` (aplicada la 26, LTS activa, en 01-01) | RDA-004 | Desarrollador |
-| Aplicar en `DESIGN.md` la propuesta P-004 (selector de idioma), aceptada el 2026-12-21, antes de 03-02 | RDA-005 | Desarrollador |
-| Revisar los textos en inglés que redacte el agente (diccionario en 03-01, colecciones en 03-02) | RDA-005 | Desarrollador |
-| Marcar como `Terminada` las iteraciones de las Épicas 01 y 02 que acepta, para que 03-01 cumpla la definición de preparada | Épicas 01 y 02 | Desarrollador |
+| Aplicar en `DESIGN.md` la propuesta P-005 (píldora de la firma del pie), pedida el 2026-12-21 | Corrección de 01-04 | Desarrollador |
+| Revisar los textos en inglés (`src/i18n/en.ts` y las diez entradas de `src/content/*/en/`) | RDA-005 | Desarrollador |
+| Aprobar la propuesta de iteraciones de la Épica 04 (bitacora-03-cierre) y decidir si la línea base va en la bitácora o en un documento nuevo | Épica 04 | Desarrollador |
+| Marcar como `Terminada` las iteraciones de las Épicas 01, 02 y 03 que acepta (pidió avanzar con la Épica 03 sin hacerlo) | Épicas 01 a 03 | Desarrollador |
 | Confirmar que Search Console marque el sitemap como «Correcto» y que «Responder» en la postal proponga el correo de la persona | 02-05, 02-04 | Desarrollador |
 | Dónde se respaldan los originales de las fotografías y tamaño de las maestras (las maestras quedaron en WebP de 2560 px; respaldar `Valdivia.jpg` y las seis fotos antes del commit de 01-03) | RDA-006 | Desarrollador |
 | Reescribir o no el historial de Git para quitar `Valdivia.jpg` | RDA-006 | Desarrollador |
@@ -159,3 +161,9 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-21 | 02-05 en producción: snippet publicado, 10 visitas en Web Analytics, Search Console verificado y PageSpeed 100 en móvil y escritorio; ver [bitacora-02-05-produccion](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-05-produccion.md). |
 | 2026-12-21 | Cierre de la Épica 02 en revisión y propuesta de las iteraciones de la Épica 03, a la espera de aprobación; ver [bitacora-02-cierre](../10_epicas/epica-02-publicacion-cloudflare/bitacoras/bitacora-02-cierre.md). |
 | 2026-12-21 | El desarrollador aprobó la propuesta de la Épica 03 y RDA-005 (rutas en inglés, redacción del agente con su revisión, selector «EN» / «ES»): iteraciones 03-01 a 03-04 generadas y propuesta P-004 sobre `DESIGN.md`. |
+| 2026-12-21 | Corrección de 01-04: la firma «Felipe Cuevas Dev» del pie va en una píldora roja (`--red`) y con espacio antes del enlace; P-005 sobre `DESIGN.md`; ver [bitacora-01-04-correccion](../10_epicas/epica-01-fundacion-astro/bitacoras/bitacora-01-04-correccion.md). |
+| 2026-12-21 | 03-01 en revisión: idioma `en` en Astro, diccionario en inglés con el tipo de `es.ts` y tabla de rutas traducidas; ver [bitacora-03-01](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-01.md). |
+| 2026-12-21 | 03-02 en revisión: `/en/` con colecciones en inglés, selector «EN» / «ES» y paridad de colecciones; ver [bitacora-03-02](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-02.md). |
+| 2026-12-21 | 03-03 en revisión: postal en inglés, páginas `/en/contact/` y campo `idioma` validado en `/api/contacto`; ver [bitacora-03-03](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-03.md). |
+| 2026-12-21 | 03-04 en revisión: `hreflang`, sitemap bilingüe y control de paridad de páginas; ver [bitacora-03-04](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-04.md). |
+| 2026-12-21 | Cierre de la Épica 03 en revisión y propuesta de las iteraciones de la Épica 04, a la espera de aprobación; ver [bitacora-03-cierre](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-cierre.md). |

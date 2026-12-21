@@ -199,6 +199,8 @@
   --shadow-postal: 0 24px 50px -20px rgb(0 0 0 / 0.18);
   --shadow-menu: 0 12px 24px rgb(0 0 0 / 0.08);
   --shadow-filete: 0 1px 0 var(--color-line);
+  /* Píldora roja de la firma del autor en el pie (5). */
+  --shadow-pildora: 0 2px 8px rgb(120 0 0 / 0.28);
 
   /* Puntos de quiebre: DESIGN.md los define como «≤ N px»; aquí se escribe el primer ancho
      que ya no cumple esa condición, para usarlos como mínimos (móvil primero). */

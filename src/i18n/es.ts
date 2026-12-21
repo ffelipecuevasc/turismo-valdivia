@@ -1,7 +1,7 @@
 /**
  * Textos de interfaz en español de Chile (es-CL).
  * Ningún componente escribe texto visible: todo sale de aquí o de src/content/.
- * El diccionario en inglés de Estados Unidos se agrega en la Épica 03 con la misma forma (RDA-005).
+ * El diccionario en inglés de Estados Unidos (en.ts) tiene la misma forma: `satisfies Diccionario` (RDA-005).
  */
 export const es = {
   meta: {
@@ -28,6 +28,8 @@ export const es = {
     modoClaro: 'Cambiar a modo claro',
     abrirMenu: 'Abrir menú',
     llamado: { href: '#contacto', texto: 'Planifica tu viaje' },
+    // Selector de idioma (03-02, P-004): va en el idioma de destino.
+    cambiarIdioma: { texto: 'EN', etiqueta: 'View this page in English' },
   },
   hero: {
     titulo: 'Valdivia',

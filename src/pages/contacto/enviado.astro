@@ -1,12 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PaginaResultadoPostal from '../../components/PaginaResultadoPostal.astro';
-import { textos } from '../../i18n';
-
-const t = textos().contacto.enviado;
+/** Postal enviada, en español (02-04). */
+import ResultadoEnviado from '../../components/ResultadoEnviado.astro';
 ---
 
-<BaseLayout titulo={t.tituloPagina} descripcion={t.texto}>
-  <meta slot="head" name="robots" content="noindex" />
-  <PaginaResultadoPostal titulo={t.titulo} texto={t.texto} volver={{ href: '/', texto: t.volver }} />
-</BaseLayout>
+<ResultadoEnviado />

@@ -1,0 +1,10 @@
+nombre: Waterfront and pier
+valor: River
+etiqueta: River · Stroll
+descripcion: Where Valdivia begins. Boats leave from the waterfront piers and head down the river to Niebla, Corral, and Mancera Island, along the same waterway that gave birth to the city.
+consejo: 'Sunset over the river is the classic Valdivia postcard: arrive with an hour of daylight left.'
+orden: 1
+destacado: true
+imagen:
+  src: ../../../assets/lugares/costanera.webp
+  alt: Wooden pier on the Valdivia waterfront at night, with the moon over the river and a lit-up building reflected in the water

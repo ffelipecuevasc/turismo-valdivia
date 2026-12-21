@@ -1,8 +1,9 @@
 ---
-/** Pie de página (DESIGN.md, secciones 3.1 y 5). */
-import { completar, textos } from '../i18n';
+/** Pie de página (DESIGN.md, secciones 3.1 y 5). La firma del autor va en una píldora roja (corrección de 01-04). */
+import { idiomaDe, completar, textos } from '../i18n';
 
-const t = textos();
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma);
 const anio = new Date().getFullYear();
 ---
 
@@ -27,9 +28,14 @@ const anio = new Date().getFullYear();
       class="mt-10 flex flex-wrap justify-between gap-2.5 border-t border-line pt-5 text-pie text-ink2 tabular-nums"
     >
       <span>{completar(t.pie.derechos, { anio })}</span>
-      <span>
+      <span class="inline-flex flex-wrap items-center gap-2">
         {t.pie.desarrollo}
-        <a class="font-semibold text-ink hover:text-acc" href={t.pie.autor.href} target="_blank" rel="noopener">
+        <a
+          class="inline-flex min-h-7 items-center rounded-full bg-red px-3.5 py-1 font-semibold text-white no-underline shadow-pildora transition-colors duration-250 ease-postal hover:bg-red-hover"
+          href={t.pie.autor.href}
+          target="_blank"
+          rel="noopener"
+        >
           {t.pie.autor.texto}
         </a>
       </span>

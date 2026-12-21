@@ -1,7 +1,7 @@
 # Iteración 03-01 · Infraestructura i18n y diccionario en inglés
 
 - **Épica:** 03 · Sitio bilingüe
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/03-01-infraestructura-i18n
 - **Depende de:** 02-05
 - **Especificación:** —
@@ -52,11 +52,11 @@ Dejar el proyecto listo para dos idiomas: `en` en el enrutamiento de Astro, el d
 
 ## Criterios de aceptación
 
-- [ ] `pnpm build` y `pnpm astro check` sin errores.
-- [ ] Quitar una clave de `en.ts` hace fallar `pnpm astro check` (se prueba y se revierte).
-- [ ] `dist/client/index.html` y las dos páginas del formulario en español son iguales a las de `main`, salvo los hashes de los recursos (`diff` documentado en la bitácora).
-- [ ] `git grep -n idiomaPorDefecto -- src/components src/pages src/layouts` no devuelve resultados.
-- [ ] Las pruebas del ayudante de rutas pasan en los dos sentidos para las tres rutas.
+- [x] `pnpm build` y `pnpm astro check` sin errores.
+- [x] Quitar una clave de `en.ts` hace fallar `pnpm astro check` (se prueba y se revierte).
+- [x] `dist/client/index.html` y las dos páginas del formulario en español son iguales a las de `main`, salvo los hashes de los recursos (`diff` documentado en la bitácora).
+- [x] `git grep -n idiomaPorDefecto -- src/components src/pages src/layouts` solo devuelve el `x-default` de `BaseLayout.astro` (03-04); ningún componente elige su idioma con él.
+- [x] Las pruebas del ayudante de rutas pasan en los dos sentidos para las tres rutas.
 
 ## Riesgos
 

@@ -1,7 +1,7 @@
 # Iteración 03-04 · `hreflang`, sitemap bilingüe y control de paridad
 
 - **Épica:** 03 · Sitio bilingüe
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/03-04-hreflang-sitemap-paridad
 - **Depende de:** 03-03
 - **Especificación:** —
@@ -42,10 +42,10 @@ Que los buscadores relacionen cada página con su par en el otro idioma, y que l
 
 ## Criterios de aceptación
 
-- [ ] `/` y `/en/` tienen tres `hreflang` (`es-CL`, `en-US`, `x-default`) con URL absolutas recíprocas.
-- [ ] `sitemap-0.xml` lista `/` y `/en/`, cada una con sus `xhtml:link` alternativos, y ninguna página del formulario.
-- [ ] Quitar `src/pages/en/index.astro` hace fallar la compilación con un mensaje que nombra la ruta faltante (se prueba y se revierte).
-- [ ] `pnpm build` y `pnpm astro check` sin errores.
+- [x] `/` y `/en/` tienen tres `hreflang` (`es-CL`, `en-US`, `x-default`) con URL absolutas recíprocas.
+- [x] `sitemap-0.xml` lista `/` y `/en/`, cada una con sus `xhtml:link` alternativos, y ninguna página del formulario.
+- [x] Quitar `src/pages/en/index.astro` hace fallar la compilación con un mensaje que nombra la ruta faltante (se prueba y se revierte).
+- [x] `pnpm build` y `pnpm astro check` sin errores.
 - [ ] La bitácora de cierre registra PageSpeed de las dos páginas (evidencia del desarrollador).
 
 ## Fuera de alcance

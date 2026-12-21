@@ -2,9 +2,10 @@
 /** Sección Cultura: texto, estampilla fotográfica y cuatro filas con sellos circulares (DESIGN.md, sección 5). */
 import { Picture } from 'astro:assets';
 import bandera from '../assets/inicio/bandera.webp';
-import { textos } from '../i18n';
+import { idiomaDe, textos } from '../i18n';
 
-const t = textos().cultura;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma).cultura;
 ---
 
 <section id="cultura" class="py-cultura" aria-labelledby="cultura-titulo">

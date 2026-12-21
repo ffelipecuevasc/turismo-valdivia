@@ -1,0 +1,9 @@
+nombre: Niebla Fort
+valor: History
+etiqueta: History · National Monument
+descripcion: A stone sentinel at the mouth of the Valdivia River. Its cannons still point at the Pacific, and its lookouts offer one of the widest views of Corral Bay.
+consejo: Pair it with the boat to Corral and Mancera to complete the forts circuit.
+orden: 3
+imagen:
+  src: ../../../assets/lugares/niebla.webp
+  alt: Grass esplanade and stone walls of Niebla Fort at sunset, with the bay and hills in the background

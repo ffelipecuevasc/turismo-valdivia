@@ -4,18 +4,16 @@
  * Mejora progresiva: sin JavaScript se ven los cinco sellos y las cinco fichas; con JavaScript,
  * solo la ficha del sello elegido.
  */
-import { getCollection } from 'astro:content';
 import SelloLugar from './SelloLugar.astro';
 import FichaLugar from './FichaLugar.astro';
-import { idiomaPorDefecto, textos } from '../../i18n';
+import { idiomaDe, textos } from '../../i18n';
+import { entradasDe } from '../../lib/colecciones';
 
-const idioma = idiomaPorDefecto;
+const idioma = idiomaDe(Astro.currentLocale);
 const t = textos(idioma).turismo;
 const prefijo = `${idioma}/`;
 
-const lugares = (await getCollection('lugares', ({ id }) => id.startsWith(prefijo)))
-  .sort((a, b) => a.data.orden - b.data.orden)
-  .map((lugar, indice) => ({ lugar, clave: lugar.id.slice(prefijo.length), activo: indice === 0 }));
+const lugares = (await entradasDe('lugares', idioma)).map((lugar, indice) => ({ lugar, clave: lugar.id.slice(prefijo.length), activo: indice === 0 }));
 ---
 
 <section id="turismo" class="bg-fog py-turismo" aria-labelledby="turismo-titulo">

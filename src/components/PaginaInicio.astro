@@ -1,0 +1,25 @@
+---
+/**
+ * Página de inicio, común a los dos idiomas (Épica 03). El idioma sale de la ruta: `/` o `/en/`.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navegacion from './Navegacion.astro';
+import Hero from './Hero.astro';
+import Intro from './Intro.astro';
+import SeccionTurismo from './turismo/SeccionTurismo.astro';
+import SeccionCultura from './SeccionCultura.astro';
+import SeccionGastronomia from './SeccionGastronomia.astro';
+import PostalContacto from './PostalContacto.astro';
+import PiePagina from './PiePagina.astro';
+---
+
+<BaseLayout>
+  <Navegacion slot="antes" />
+  <Hero />
+  <Intro />
+  <SeccionTurismo />
+  <SeccionCultura />
+  <SeccionGastronomia />
+  <PostalContacto />
+  <PiePagina slot="despues" />
+</BaseLayout>

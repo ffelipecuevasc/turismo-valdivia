@@ -1,9 +1,10 @@
 ---
 /** Hero de la página de inicio (DESIGN.md, secciones 2.2, 3.1, 5 y 7). */
 import ImagenHero from './ImagenHero.astro';
-import { textos } from '../i18n';
+import { idiomaDe, textos } from '../i18n';
 
-const t = textos().hero;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma).hero;
 ---
 
 <section id="inicio" aria-labelledby="inicio-titulo" class="dentado-abajo relative h-svh min-h-hero-minimo overflow-hidden text-white">

@@ -1,7 +1,7 @@
 # Iteración 03-02 · Página de inicio en inglés y selector de idioma
 
 - **Épica:** 03 · Sitio bilingüe
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/03-02-inicio-ingles-selector
 - **Depende de:** 03-01
 - **Especificación:** —
@@ -49,12 +49,12 @@ Publicar `/en/` con las mismas secciones que la página de inicio en español, c
 
 ## Criterios de aceptación
 
-- [ ] `dist/client/en/index.html` existe, con `lang="en-US"` y canonical `https://turismovaldivia.cl/en/`.
-- [ ] Borrar un YAML de `en/` hace fallar la compilación (se prueba y se revierte).
-- [ ] En `/` el selector apunta a `/en/` y en `/en/` apunta a `/`, en la navegación y en el menú móvil.
-- [ ] jsdom: ninguna palabra testigo del otro idioma en cada página.
-- [ ] El HTML de `/en/` pesa como el de `/` (± 10 %).
-- [ ] `pnpm build` y `pnpm astro check` sin errores.
+- [x] `dist/client/en/index.html` existe, con `lang="en-US"` y canonical `https://turismovaldivia.cl/en/`.
+- [x] Borrar un YAML de `en/` hace fallar la compilación (se prueba y se revierte).
+- [x] En `/` el selector apunta a `/en/` y en `/en/` apunta a `/`, en la navegación y en el menú móvil.
+- [x] jsdom: ninguna palabra testigo del otro idioma en cada página.
+- [x] El HTML de `/en/` pesa como el de `/` (± 10 %).
+- [x] `pnpm build` y `pnpm astro check` sin errores.
 
 ## Riesgos
 

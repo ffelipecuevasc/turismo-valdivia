@@ -5,7 +5,7 @@
  * Al final del body va el snippet de Web Analytics (iteración 02-05).
  */
 import '../styles/global.css';
-import { codigoIdioma, idiomaDe, textos } from '../i18n';
+import { codigoIdioma, IDIOMAS, idiomaDe, idiomaPorDefecto, rutaEquivalente, textos } from '../i18n';
 import AnaliticaWeb from '../components/AnaliticaWeb.astro';
 
 interface Props {
@@ -13,12 +13,22 @@ interface Props {
   titulo?: string;
   /** Meta descripción de la página; por defecto, la del sitio. */
   descripcion?: string;
+  /** `false` en las páginas que no se indexan (resultado del formulario): `noindex` y sin `hreflang`. */
+  indexar?: boolean;
 }
 
 const idioma = idiomaDe(Astro.currentLocale);
 const t = textos(idioma);
-const { titulo = t.meta.titulo, descripcion = t.meta.descripcion } = Astro.props;
+const { titulo = t.meta.titulo, descripcion = t.meta.descripcion, indexar = true } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
+
+// hreflang (03-04): la misma página en cada idioma y `x-default` hacia el español.
+const alternativas = indexar
+  ? [...IDIOMAS.map((otro) => ({ hreflang: codigoIdioma(otro), ruta: rutaEquivalente(Astro.url.pathname, otro) })),
+     { hreflang: 'x-default', ruta: rutaEquivalente(Astro.url.pathname, idiomaPorDefecto) }]
+      .filter((alternativa) => alternativa.ruta)
+      .map((alternativa) => ({ hreflang: alternativa.hreflang, href: new URL(alternativa.ruta!, Astro.site).href }))
+  : [];
 
 // Solo se precargan las dos fuentes del primer pantallazo (DESIGN.md, sección 3).
 const fuentesPrecargadas = ['/fonts/schibsted-grotesk-400.woff2', '/fonts/big-shoulders-display-900.woff2'];
@@ -33,6 +43,8 @@ const fuentesPrecargadas = ['/fonts/schibsted-grotesk-400.woff2', '/fonts/big-sh
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonica} />
+    {alternativas.map((alternativa) => <link rel="alternate" hreflang={alternativa.hreflang} href={alternativa.href} />)}
+    {!indexar && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {fuentesPrecargadas.map((fuente) => <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />)}
     <slot name="head" />

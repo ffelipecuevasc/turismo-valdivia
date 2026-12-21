@@ -7,7 +7,7 @@
  * Las fechas se completan en el navegador con la fecha local; sin JavaScript quedan vacías.
  * Son decorativos: aria-hidden.
  */
-import { textos } from '../i18n';
+import { idiomaDe, textos } from '../i18n';
 
 interface Props {
   variante: 'timbre' | 'postal' | 'timbrado';
@@ -22,8 +22,9 @@ interface Props {
   class?: string;
 }
 
+const idioma = idiomaDe(Astro.currentLocale);
 const { variante, anillo = '', centro = '', pie = '', id = variante, class: clase } = Astro.props;
-const meses = textos().fechas.mesesCortos.join(',');
+const meses = textos(idioma).fechas.mesesCortos.join(',');
 ---
 
 {

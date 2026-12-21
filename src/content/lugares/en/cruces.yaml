@@ -1,0 +1,9 @@
+nombre: Río Cruces Sanctuary
+valor: Nature
+etiqueta: Nature · Wetland
+descripcion: Minutes from downtown, the Carlos Anwandter Nature Sanctuary is one of the most important wetlands in Chile. It is home to the black-necked swan, the river otter, and dozens of bird species.
+consejo: 'Bring binoculars: the swans are best seen from the water, on a boat tour.'
+orden: 5
+imagen:
+  src: ../../../assets/lugares/cruces.webp
+  alt: Wetland of the Río Cruces Sanctuary with islets of golden reeds, calm water, and forested hills under the clouds

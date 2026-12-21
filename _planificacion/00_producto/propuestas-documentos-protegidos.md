@@ -15,7 +15,8 @@ Cambios que los agentes proponen para `AGENTS.md`, `DESIGN.md`, `README.md`, `_p
 | P-001 | `DESIGN.md` · 9. Implementación de los tokens | Iteración 01-02 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
 | P-002 | `DESIGN.md` · 5. Componentes, 6. Iconografía y 7. Imágenes | Iteraciones 01-03 y 01-05 | 2026-12-20 | Aplicada (2026-12-20, commit `433f451`) |
 | P-003 | `AGENTS.md` · 7. Límites de actuación y 9. Reglas técnicas (regla 4) | Iteración 02-04 | 2026-12-20 | Aplicada (c88427f) |
-| P-004 | `DESIGN.md` · 5. Componentes (fila «Navegación») | Cierre de la Épica 02 | 2026-12-21 | Aceptada por el desarrollador; pendiente de aplicar antes de 03-02 |
+| P-004 | `DESIGN.md` · 5. Componentes (fila «Navegación») | Cierre de la Épica 02 | 2026-12-21 | Aplicada (a5c4a46) |
+| P-005 | `DESIGN.md` · 2.2 Acento y texto, mapa de color (pie) y 5. Componentes (fila «Pie de página») | Corrección de 01-04 | 2026-12-21 | Pedida por el desarrollador; pendiente de aplicar |
 
 ## P-001 · Nombres de los tokens en Tailwind CSS v4
 
@@ -111,6 +112,48 @@ Los tokens viven en `@theme` dentro de `src/styles/global.css` (Tailwind CSS v4)
 
 ```text
 | Navegación | Barra fija de 72px. A la izquierda, la silueta de la bandera de Valdivia (máscara SVG de 26×21px) y el wordmark «VALDIVIA». A la derecha, los enlaces de las secciones, el selector de idioma, el botón circular de 44px para cambiar el modo (ícono luna o sol) y el botón principal «Planifica tu viaje». El selector es un enlace de texto con el código del otro idioma («EN» en español, «ES» en inglés), en la misma fuente, tamaño y color que los enlaces de sección y con un área táctil de al menos 44px; lleva a la misma página en el otro idioma. Sobre el hero es transparente con texto blanco; al pasar el 75 % del alto de la ventana cambia a fondo `--paper` con un filete inferior `--line`. Enlace activo o en hover: subrayado inferior de 2px en `currentColor`, y la sección visible se marca con `aria-current`. Bajo 980px los enlaces pasan a un menú desplegable que abre un botón circular de 44px; el selector de idioma va al final de ese menú. |
+```
+
+## P-005 · Píldora roja para la firma del autor en el pie
+
+- **Documento:** `DESIGN.md`
+- **Sección:** 2.2 Acento y texto (fila `--red`), mapa de color por sección (fila «Pie de página») y 5. Componentes (fila «Pie de página»)
+- **Por qué:** el 2026-12-21 el desarrollador pidió que «Felipe Cuevas Dev» vaya dentro de una píldora roja de la paleta del sitio, porque «Desarrollado porFelipe Cuevas Dev» se veía pegado y sin presencia. Si no se aplica, el pie del código no coincide con `DESIGN.md` y una revisión de paridad lo marcaría como desviación.
+
+**Texto actual** (copiado literalmente del documento):
+
+```text
+| `--red` | `#dc0000` | `#dc0000` | Rojo de bandera: botones, bordes de sellos, matasellos, franja de Gastronomía, selección de texto |
+```
+
+**Texto propuesto:**
+
+```text
+| `--red` | `#dc0000` | `#dc0000` | Rojo de bandera: botones, bordes de sellos, matasellos, franja de Gastronomía, píldora de la firma del pie, selección de texto |
+```
+
+**Texto actual** (copiado literalmente del documento):
+
+```text
+| Pie de página | Fondo `#f4f5f6`; wordmark `#dc0000` | Fondo `#560303`; wordmark `#ff2a1a`; texto blanco |
+```
+
+**Texto propuesto:**
+
+```text
+| Pie de página | Fondo `#f4f5f6`; wordmark `#dc0000`; píldora de la firma `#dc0000` con texto `#ffffff` | Fondo `#560303`; wordmark `#ff2a1a`; texto blanco; píldora de la firma `#dc0000` con texto `#ffffff` |
+```
+
+**Texto actual** (copiado literalmente del documento):
+
+```text
+y «Desarrollado por Felipe Cuevas Dev» con enlace a https://felipecuevas.dev en una pestaña nueva. |
+```
+
+**Texto propuesto:**
+
+```text
+y «Desarrollado por» seguido de «Felipe Cuevas Dev» dentro de una píldora: fondo `--red` (`#dc0000` en ambos modos), texto blanco 600 del tamaño del pie, esquinas completamente redondeadas, alto mínimo de 28px, padding horizontal de 14px, sombra suave rojiza y fondo `#b80000` en hover con transición de 0.25s. Enlaza a https://felipecuevas.dev en una pestaña nueva. |
 ```
 
 ## Propuestas de reglas de negocio

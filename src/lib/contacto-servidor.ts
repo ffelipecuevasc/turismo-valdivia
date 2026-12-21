@@ -4,9 +4,15 @@
  * para poder probarla sin Worker.
  */
 import { CAMPOS, limpiarParaCabecera, normalizar, validar, type CampoConError, type DatosContacto } from './contacto';
+import { IDIOMAS, ruta, type Idioma } from '../i18n/rutas';
 
-export const RUTA_ENVIADO = '/contacto/enviado/';
-export const RUTA_ERROR = '/contacto/error/';
+/** Nombre del idioma en el correo al desarrollador, que siempre va en español. */
+const NOMBRE_IDIOMA: Record<Idioma, string> = { es: 'español', en: 'inglés' };
+
+/** Idioma enviado por la postal; cualquier valor desconocido o ausente se trata como español. */
+export function idiomaDelEnvio(valor: string): Idioma {
+  return (IDIOMAS as readonly string[]).includes(valor) ? (valor as Idioma) : 'es';
+}
 
 /** Formato único de las respuestas JSON del formulario. */
 export type ResultadoContacto =
@@ -40,17 +46,17 @@ function quiereJson(request: Request): boolean {
   return (request.headers.get('Accept') ?? '').includes('application/json');
 }
 
-function responder(request: Request, resultado: ResultadoContacto, estado: number): Response {
+function responder(request: Request, resultado: ResultadoContacto, estado: number, idioma: Idioma = 'es'): Response {
   if (quiereJson(request)) {
     return Response.json(resultado, { status: estado, headers: { 'Cache-Control': 'no-store' } });
   }
   // Sin JavaScript: el navegador termina en una página prerenderizada (CA-07).
-  const destino = new URL(resultado.ok ? RUTA_ENVIADO : RUTA_ERROR, request.url);
+  const destino = new URL(ruta(resultado.ok ? 'enviado' : 'errorPostal', idioma), request.url);
   return new Response(null, { status: 303, headers: { Location: destino.pathname, 'Cache-Control': 'no-store' } });
 }
 
 /** Arma el correo en texto plano, con «Responder a» igual al correo de la persona (CA-04). */
-export function armarCorreo(datos: DatosContacto, remitente: string, destino: string): CorreoSaliente {
+export function armarCorreo(datos: DatosContacto, remitente: string, destino: string, idioma: Idioma = 'es'): CorreoSaliente {
   const nombre = limpiarParaCabecera(datos.nombre);
   const correo = limpiarParaCabecera(datos.correo);
   return {
@@ -61,6 +67,7 @@ export function armarCorreo(datos: DatosContacto, remitente: string, destino: st
     text: [
       `Nombre: ${nombre}`,
       `Correo: ${correo}`,
+      `Idioma: ${NOMBRE_IDIOMA[idioma]}`,
       '',
       'Mensaje:',
       datos.mensaje || '(sin mensaje)',
@@ -90,36 +97,37 @@ export async function procesarContacto(request: Request, dependencias: Dependenc
     const valor = formulario.get(nombre);
     return typeof valor === 'string' ? valor : '';
   };
+  const idioma = idiomaDelEnvio(campo(CAMPOS.idioma));
 
   // Campo trampa lleno: se responde como si hubiera funcionado y no se envía nada (CA-06).
   if (campo(CAMPOS.trampa).trim() !== '') {
-    return responder(request, { ok: true }, 200);
+    return responder(request, { ok: true }, 200, idioma);
   }
 
   const datos = normalizar({ nombre: campo(CAMPOS.nombre), correo: campo(CAMPOS.correo), mensaje: campo(CAMPOS.mensaje) });
   const campos = validar(datos);
   if (campos.length > 0) {
-    return responder(request, { ok: false, error: 'validacion', campos }, 400);
+    return responder(request, { ok: false, error: 'validacion', campos }, 400, idioma);
   }
 
   const verificado = await dependencias.verificar(campo(CAMPOS.turnstile), request.headers.get('CF-Connecting-IP'));
   if (!verificado) {
-    return responder(request, { ok: false, error: 'verificacion' }, 403);
+    return responder(request, { ok: false, error: 'verificacion' }, 403, idioma);
   }
 
   const { remitente, destino, registrar = console.error } = dependencias;
   if (!remitente || !destino) {
     registrar('contacto: faltan los secretos de remitente o destino');
-    return responder(request, { ok: false, error: 'envio' }, 500);
+    return responder(request, { ok: false, error: 'envio' }, 500, idioma);
   }
 
   try {
-    await dependencias.enviar(armarCorreo(datos, remitente, destino));
+    await dependencias.enviar(armarCorreo(datos, remitente, destino, idioma));
   } catch (error) {
     // Solo el código del error: nunca nombre, correo ni mensaje (requisito 6).
     const codigo = error instanceof Error && 'code' in error ? String((error as { code: unknown }).code) : 'desconocido';
     registrar(`contacto: el envío falló (${codigo})`);
-    return responder(request, { ok: false, error: 'envio' }, 502);
+    return responder(request, { ok: false, error: 'envio' }, 502, idioma);
   }
-  return responder(request, { ok: true }, 200);
+  return responder(request, { ok: true }, 200, idioma);
 }

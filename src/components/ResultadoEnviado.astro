@@ -1,0 +1,13 @@
+---
+/** Página «postal enviada» del envío sin JavaScript (02-04, CA-07), común a los dos idiomas (03-03). No se indexa. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaResultadoPostal from './PaginaResultadoPostal.astro';
+import { idiomaDe, ruta, textos } from '../i18n';
+
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma).contacto.enviado;
+---
+
+<BaseLayout titulo={t.tituloPagina} descripcion={t.texto} indexar={false}>
+  <PaginaResultadoPostal titulo={t.titulo} texto={t.texto} volver={{ href: ruta('inicio', idioma), texto: t.volver }} />
+</BaseLayout>

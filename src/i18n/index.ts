@@ -1,16 +1,20 @@
 import { es, type Diccionario } from './es';
+import { en } from './en';
+import { IDIOMAS, type Idioma } from './rutas';
 
-/** Idiomas publicados. El inglés (`en`, código `en-US`) se agrega en la Épica 03 (RDA-005). */
+export type { Idioma } from './rutas';
+export { ruta, rutaEquivalente, claveDe, IDIOMAS } from './rutas';
+
+/** Idiomas publicados (RDA-005): español de Chile sin prefijo e inglés de Estados Unidos bajo /en/. */
 const idiomas = {
   es: { codigo: 'es-CL', textos: es },
-} as const satisfies Record<string, { codigo: string; textos: Diccionario }>;
-
-export type Idioma = keyof typeof idiomas;
+  en: { codigo: 'en-US', textos: en },
+} as const satisfies Record<Idioma, { codigo: string; textos: Diccionario }>;
 
 export const idiomaPorDefecto: Idioma = 'es';
 
-function esIdioma(valor: string | undefined): valor is Idioma {
-  return valor !== undefined && valor in idiomas;
+export function esIdioma(valor: string | undefined | null): valor is Idioma {
+  return typeof valor === 'string' && (IDIOMAS as readonly string[]).includes(valor);
 }
 
 /** Normaliza el idioma de la ruta (`Astro.currentLocale`) y vuelve al idioma por defecto si no existe. */
@@ -18,12 +22,17 @@ export function idiomaDe(valor: string | undefined): Idioma {
   return esIdioma(valor) ? valor : idiomaPorDefecto;
 }
 
+/** El otro idioma publicado (el sitio tiene dos). */
+export function otroIdioma(idioma: Idioma): Idioma {
+  return idioma === 'es' ? 'en' : 'es';
+}
+
 /** Textos de interfaz del idioma. */
 export function textos(idioma: Idioma = idiomaPorDefecto): Diccionario {
   return idiomas[idioma].textos;
 }
 
-/** Código BCP 47 para `lang` y `hreflang` (`es-CL`). */
+/** Código BCP 47 para `lang` y `hreflang` (`es-CL`, `en-US`). */
 export function codigoIdioma(idioma: Idioma = idiomaPorDefecto): string {
   return idiomas[idioma].codigo;
 }

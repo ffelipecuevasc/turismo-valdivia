@@ -1,12 +1,16 @@
 ---
 /**
  * Barra de navegación fija (DESIGN.md, sección 5): transparente sobre el hero y sólida al desplazarse,
- * menú desplegable bajo 981px, cambio de modo y marca de la sección visible con aria-current.
+ * menú desplegable bajo 981px, selector de idioma, cambio de modo y marca de la sección visible con aria-current.
  */
 import bandera from '../assets/marca/bandera-valdivia.svg?url';
-import { textos } from '../i18n';
+import { codigoIdioma, idiomaDe, otroIdioma, ruta, rutaEquivalente, textos } from '../i18n';
 
-const t = textos().navegacion;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma).navegacion;
+// Selector de idioma (03-02, DESIGN.md sección 5): la misma página en el otro idioma.
+const destino = otroIdioma(idioma);
+const hrefIdioma = rutaEquivalente(Astro.url.pathname, destino) ?? ruta('inicio', destino);
 ---
 
 <header
@@ -40,6 +44,16 @@ const t = textos().navegacion;
           </a>
         ))
       }
+      <a
+        class="border-b-2 border-transparent px-3.5 py-2.5 text-menu font-semibold no-underline transition-[border-color] duration-200 hover:border-current"
+        href={hrefIdioma}
+        hreflang={codigoIdioma(destino)}
+        lang={codigoIdioma(destino)}
+        aria-label={t.cambiarIdioma.etiqueta}
+        data-selector-idioma
+      >
+        {t.cambiarIdioma.texto}
+      </a>
     </nav>
 
     <div class="ml-auto flex items-center gap-2 menu:ml-0">

@@ -1,7 +1,7 @@
 # Iteración 03-03 · Formulario de contacto en inglés
 
 - **Épica:** 03 · Sitio bilingüe
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Rama sugerida:** iteracion/03-03-formulario-ingles
 - **Depende de:** 03-02
 - **Especificación:** spec-formulario-contacto.md (CA-05, CA-07, CA-08, CA-11 en inglés)
@@ -39,15 +39,15 @@ Que una persona en `/en/` escriba y envíe la postal en inglés, vea los errores
 
 ## Tareas del desarrollador
 
-1. Tras el despliegue, enviar una postal desde `https://turismovaldivia.cl/en/#contact` (o el ancla que corresponda) y entregar el correo recibido.
+1. Tras el despliegue, enviar una postal desde `https://turismovaldivia.cl/en/#contacto` (las anclas conservan su `id` en los dos idiomas) y entregar el correo recibido.
 
 ## Criterios de aceptación
 
-- [ ] Vista previa local: sin JavaScript, un envío desde `/en/` sin token termina en 303 a `/en/contact/error/`; desde `/`, en `/contacto/error/`.
-- [ ] Un `idioma` desconocido no rompe la ruta: responde como español (prueba).
-- [ ] Las dos páginas en inglés tienen `noindex` y no aparecen en el sitemap.
-- [ ] jsdom: en `/en/` los mensajes de validación, espera, éxito y error están en inglés.
-- [ ] `pnpm build` y `pnpm astro check` sin errores; todas las pruebas anteriores siguen pasando.
+- [x] Vista previa local: sin JavaScript, un envío desde `/en/` sin token termina en 303 a `/en/contact/error/`; desde `/`, en `/contacto/error/`.
+- [x] Un `idioma` desconocido no rompe la ruta: responde como español (prueba).
+- [x] Las dos páginas en inglés tienen `noindex` y no aparecen en el sitemap.
+- [x] jsdom: en `/en/` los mensajes de validación, espera, éxito y error están en inglés.
+- [x] `pnpm build` y `pnpm astro check` sin errores; todas las pruebas anteriores siguen pasando.
 
 ## Fuera de alcance
 

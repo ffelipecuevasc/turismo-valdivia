@@ -1,6 +1,6 @@
 # Épica 03 · Sitio bilingüe
 
-- **Estado:** Pendiente
+- **Estado:** En revisión
 - **Objetivo:** publicar todo el sitio existente también en inglés de Estados Unidos bajo `/en/`, con un selector de idioma y la misma calidad que la versión en español de Chile.
 
 ## Alcance
@@ -43,4 +43,4 @@ El selector pasó de 03-01 a 03-02 en la revisión al cierre de la Épica 02 (ap
 
 Al cerrar la épica se escribe `bitacoras/bitacora-03-cierre.md`, con la revisión al cierre. Aquí solo se enlaza.
 
-- **Bitácora de cierre:** —
+- **Bitácora de cierre:** [bitacora-03-cierre](bitacoras/bitacora-03-cierre.md)

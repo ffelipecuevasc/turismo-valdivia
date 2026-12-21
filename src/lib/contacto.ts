@@ -15,6 +15,8 @@ export const CAMPOS = {
   trampa: 'sitio_web',
   /** Token que agrega el widget de Cloudflare Turnstile (RDA-011). */
   turnstile: 'cf-turnstile-response',
+  /** Idioma de la página que envía (Épica 03): elige la página de resultado sin JavaScript. */
+  idioma: 'idioma',
 } as const;
 
 export interface DatosContacto {

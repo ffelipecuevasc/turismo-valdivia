@@ -7,9 +7,10 @@ import { Picture } from 'astro:assets';
 import valdivia from '../assets/inicio/valdivia.webp';
 import FormularioContacto from './FormularioContacto.astro';
 import Matasellos from './Matasellos.astro';
-import { textos } from '../i18n';
+import { idiomaDe, textos } from '../i18n';
 
-const t = textos().contacto;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma).contacto;
 ---
 
 <section id="contacto" class="pt-contacto-arriba pb-contacto-abajo" aria-labelledby="contacto-titulo">

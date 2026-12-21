@@ -1,0 +1,9 @@
+nombre: Kunstmann Brewery
+valor: Beer
+etiqueta: Culture · Food
+descripcion: An icon of Valdivia’s brewing tradition. It offers tours of its brewery and a German restaurant to pair with its beers.
+consejo: 'It’s on the way to Niebla: you can visit both on the same day.'
+orden: 4
+imagen:
+  src: ../../../assets/lugares/kunstmann.webp
+  alt: Giant barrel with the Kunstmann name at the brewery entrance, next to three flags under a clear sky

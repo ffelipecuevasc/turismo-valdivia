@@ -1,0 +1,9 @@
+nombre: Mercado Fluvial
+valor: Market
+etiqueta: Heritage · Food
+descripcion: The lively heart of the riverbank. Fishermen sell their catch by the river while sea lions wait for their share. Fresh seafood, smoked salmon, and the same morning rhythm for generations.
+consejo: Go early in the morning, when the market is in full swing.
+orden: 2
+imagen:
+  src: ../../../assets/lugares/mercado.webp
+  alt: The Valdivia River seen from above, with tour boats moored in front of the Mercado Fluvial and the waterfront

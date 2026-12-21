@@ -1,18 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PaginaResultadoPostal from '../../components/PaginaResultadoPostal.astro';
-import { textos } from '../../i18n';
-
-const contacto = textos().contacto;
-const t = contacto.error;
+/** Error de envío de la postal, en español (02-04). */
+import ResultadoError from '../../components/ResultadoError.astro';
 ---
 
-<BaseLayout titulo={t.tituloPagina} descripcion={t.texto}>
-  <meta slot="head" name="robots" content="noindex" />
-  <PaginaResultadoPostal
-    titulo={t.titulo}
-    texto={t.texto}
-    alternativa={{ inicio: t.alternativa, correo: contacto.correo, fin: t.alternativaFin }}
-    volver={{ href: '/#contacto', texto: t.volver }}
-  />
-</BaseLayout>
+<ResultadoError />

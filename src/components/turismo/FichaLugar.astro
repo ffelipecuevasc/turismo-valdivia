@@ -4,7 +4,7 @@
  * título, descripción y consejo. Todas las fichas están en el HTML; con JavaScript solo se ve la activa.
  */
 import type { CollectionEntry } from 'astro:content';
-import { textos } from '../../i18n';
+import { idiomaDe, textos } from '../../i18n';
 
 interface Props {
   lugar: CollectionEntry<'lugares'>;
@@ -12,9 +12,10 @@ interface Props {
   activa: boolean;
 }
 
+const idioma = idiomaDe(Astro.currentLocale);
 const { lugar, clave, activa } = Astro.props;
 const { nombre, etiqueta, descripcion, consejo } = lugar.data;
-const t = textos().turismo;
+const t = textos(idioma).turismo;
 ---
 
 <article

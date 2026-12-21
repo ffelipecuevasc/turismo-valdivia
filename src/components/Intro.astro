@@ -1,9 +1,10 @@
 ---
 /** Intro de la página de inicio: timbre principal, titular y tres datos (DESIGN.md, secciones 3.1, 4 y 5). */
 import Matasellos from './Matasellos.astro';
-import { textos } from '../i18n';
+import { idiomaDe, textos } from '../i18n';
 
-const t = textos().intro;
+const idioma = idiomaDe(Astro.currentLocale);
+const t = textos(idioma).intro;
 ---
 
 <section class="pt-intro-arriba pb-intro-abajo" aria-labelledby="intro-titulo">
