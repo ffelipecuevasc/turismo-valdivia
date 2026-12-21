@@ -1,10 +1,12 @@
 ---
 /**
  * Layout común: idioma, metadatos básicos, fuentes precargadas, enlace de salto y <main>.
- * El h1 lo pone cada página. Open Graph y datos estructurados llegan en la Épica 04.
+ * El h1 lo pone cada página. Las páginas indexables llevan `hreflang` (03-04) y Open Graph (04-02).
  * Al final del body va el snippet de Web Analytics (iteración 02-05).
  */
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import fotoCompartir from '../assets/inicio/hero.webp';
 import { codigoIdioma, IDIOMAS, idiomaDe, idiomaPorDefecto, rutaEquivalente, textos } from '../i18n';
 import AnaliticaWeb from '../components/AnaliticaWeb.astro';
 
@@ -30,6 +32,13 @@ const alternativas = indexar
       .map((alternativa) => ({ hreflang: alternativa.hreflang, href: new URL(alternativa.ruta!, Astro.site).href }))
   : [];
 
+// Open Graph (04-02): la foto del hero recortada a 1200×630 en JPEG, solo en las páginas indexables.
+const imagenCompartir = indexar
+  ? await getImage({ src: fotoCompartir, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 })
+  : undefined;
+const localeOg = (otro: typeof idioma) => codigoIdioma(otro).replace('-', '_');
+const otrosLocales = IDIOMAS.filter((otro) => otro !== idioma).map(localeOg);
+
 // Solo se precargan las dos fuentes del primer pantallazo (DESIGN.md, sección 3).
 const fuentesPrecargadas = ['/fonts/schibsted-grotesk-400.woff2', '/fonts/big-shoulders-display-900.woff2'];
 ---
@@ -45,6 +54,25 @@ const fuentesPrecargadas = ['/fonts/schibsted-grotesk-400.woff2', '/fonts/big-sh
     <link rel="canonical" href={canonica} />
     {alternativas.map((alternativa) => <link rel="alternate" hreflang={alternativa.hreflang} href={alternativa.href} />)}
     {!indexar && <meta name="robots" content="noindex" />}
+    {
+      imagenCompartir && (
+        <>
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={t.meta.sitio} />
+          <meta property="og:title" content={titulo} />
+          <meta property="og:description" content={descripcion} />
+          <meta property="og:url" content={canonica.href} />
+          <meta property="og:locale" content={localeOg(idioma)} />
+          {otrosLocales.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
+          <meta property="og:image" content={new URL(imagenCompartir.src, Astro.site).href} />
+          <meta property="og:image:type" content="image/jpeg" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={t.hero.imagenAlt} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {fuentesPrecargadas.map((fuente) => <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />)}
     <slot name="head" />

@@ -70,7 +70,7 @@ La Épica 04 tiene cinco iteraciones nombradas y sin archivos de detalle. Propue
 - **Datos estructurados sobrios.** `TouristDestination` describe la ciudad, y `WebSite` el sitio. Nada de `GovernmentOrganization` ni de valoraciones.
 - **Mediciones.** Siguen siendo evidencia del desarrollador; un script que consulte la API de PageSpeed exigiría una RDA y no hace falta con dos páginas.
 
-Estado de la aprobación: pendiente del desarrollador.
+Estado de la aprobación: aprobada por el desarrollador el 2026-12-21, con la línea base en la bitácora de 04-01. Las iteraciones 04-01 a 04-05 están generadas.
 
 ## Pendientes y riesgos
 

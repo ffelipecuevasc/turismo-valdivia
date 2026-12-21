@@ -22,8 +22,9 @@ const { nombre, valor, destacado, imagen, ilustracion } = lugar.data;
 const t = textos(idioma).turismo;
 
 // Ancho en que se muestra la foto (object-fit: cover). En escritorio el destacado ocupa dos filas,
-// así que su foto vertical se ve más ancha que su columna.
-const tamanos = destacado ? '(min-width: 901px) 420px, 92vw' : '(min-width: 901px) 240px, 46vw';
+// así que su foto vertical se ve más ancha que su columna. En móvil, la columna es la mitad del
+// contenedor menos el margen, el espacio entre sellos, el borde y el relleno (04-04).
+const tamanos = destacado ? '(min-width: 901px) 420px, calc(100vw - 60px)' : '(min-width: 901px) 240px, calc(50vw - 40px)';
 ---
 
 <button

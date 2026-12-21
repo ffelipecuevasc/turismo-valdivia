@@ -3,7 +3,7 @@
 **Backlog y fuente única de verdad del trabajo pendiente.** Si discrepa con cualquier otro documento de planificación sobre el estado del trabajo, prevalece este archivo.
 
 - **Última actualización:** 2026-12-21
-- **Iteración activa:** ninguna; Épica 03 cerrada En revisión y la propuesta de la Épica 04 espera la aprobación del desarrollador.
+- **Iteración activa:** 04-01 y 04-05 esperan el despliegue de las Épicas 03 y 04 y las mediciones del desarrollador.
 - **Próximo hito:** PageSpeed 100 y metadatos completos en los dos idiomas (cierre de la Épica 04).
 - **Entrega comprometida:** sin fecha comprometida.
 - **Flujo de ramas vigente:** una rama por iteración (`iteracion/XX-YY-descripcion-corta`); `main` es producción.
@@ -35,6 +35,11 @@ Solo las épicas abiertas. Al cerrar una épica, sus filas pasan a `registro-arc
 | 03-02 | Página de inicio en inglés y selector de idioma | 03 | En revisión | 03-01 | [bitacora-03-02](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-02.md) |
 | 03-03 | Formulario de contacto en inglés | 03 | En revisión | 03-02 | [bitacora-03-03](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-03.md) |
 | 03-04 | `hreflang`, sitemap bilingüe y control de paridad | 03 | En revisión | 03-03 | [bitacora-03-04](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-04.md), [cierre](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-cierre.md) |
+| 04-01 | Medición de la línea base de producción | 04 | Pendiente | 03-04 | — |
+| 04-02 | Open Graph y metadatos completos por idioma | 04 | En revisión | 03-04 | [bitacora-04-02](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-02.md) |
+| 04-03 | Datos estructurados | 04 | En revisión | 03-04 | [bitacora-04-03](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-03.md) |
+| 04-04 | Ajustes de rendimiento | 04 | En revisión | 03-04 | [bitacora-04-04](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-04.md) |
+| 04-05 | Cobertura de Search Console y verificación final | 04 | Pendiente | 04-02, 04-03, 04-04 | — |
 
 ## 2. Épicas cerradas
 
@@ -66,9 +71,9 @@ Lo comprometido que falta construir, ordenado por prioridad. Un elemento asignad
 | 12 | Envío real del formulario de contacto (AUD-01-008) | Funcionalidad | spec-formulario-contacto | 02-04 | En revisión |
 | 13 | Cloudflare Web Analytics, sitemap, `robots.txt` y Search Console | Técnico | — | 02-05 | En revisión |
 | 14 | Sitio bilingüe: inglés de Estados Unidos en todas las páginas publicadas | Funcionalidad | — | 03-01 a 03-04 | En revisión |
-| 15 | SEO completo: Open Graph, datos estructurados, `hreflang` en el sitemap (AUD-01-006; `hreflang` en 03-04) | Mejora | — | 03-04, Épica 04 | Pendiente |
-| 16 | PageSpeed 100 en móvil y escritorio, medido en producción (primera medición: 100 en las cuatro categorías, ver bitacora-02-cierre) | Mejora | — | Épica 04 | Pendiente |
-| 16b | Ajustar `sizes` de las fotos de los sellos y los platos: en móvil se descargan más grandes que su columna (ahorro estimado de 58 KiB) | Mejora | — | Épica 04 | Pendiente |
+| 15 | SEO completo: Open Graph, datos estructurados, `hreflang` en el sitemap (AUD-01-006; `hreflang` en 03-04, Open Graph en 04-02, datos estructurados en 04-03) | Mejora | — | 03-04, 04-02, 04-03 | En revisión |
+| 16 | PageSpeed 100 en móvil y escritorio, medido en producción (primera medición: 100 en las cuatro categorías, ver bitacora-02-cierre) | Mejora | — | 04-01, 04-05 | Pendiente |
+| 16b | Ajustar `sizes` de las fotos de los sellos: en móvil se descargan más grandes que su columna (ahorro estimado de 58 KiB) | Mejora | — | 04-04 | En revisión |
 | 17 | Sección Turismo con una página y una galería por ámbito | Funcionalidad | spec-galeria (por escribir) | Épica 05 | Pendiente |
 | 18 | Páginas de Cultura, Gastronomía y Contacto | Funcionalidad | — | Épica 06 | Pendiente |
 | 19 | Islas interactivas con React, con presupuesto de rendimiento | Funcionalidad | — | Épica 07 | Pendiente |
@@ -97,7 +102,6 @@ Decisiones del desarrollador que bloquean o condicionan trabajo. Mientras falten
 | Versión de Node LTS para `.nvmrc` (aplicada la 26, LTS activa, en 01-01) | RDA-004 | Desarrollador |
 | Aplicar en `DESIGN.md` la propuesta P-005 (píldora de la firma del pie), pedida el 2026-12-21 | Corrección de 01-04 | Desarrollador |
 | Revisar los textos en inglés (`src/i18n/en.ts` y las diez entradas de `src/content/*/en/`) | RDA-005 | Desarrollador |
-| Aprobar la propuesta de iteraciones de la Épica 04 (bitacora-03-cierre) y decidir si la línea base va en la bitácora o en un documento nuevo | Épica 04 | Desarrollador |
 | Marcar como `Terminada` las iteraciones de las Épicas 01, 02 y 03 que acepta (pidió avanzar con la Épica 03 sin hacerlo) | Épicas 01 a 03 | Desarrollador |
 | Confirmar que Search Console marque el sitemap como «Correcto» y que «Responder» en la postal proponga el correo de la persona | 02-05, 02-04 | Desarrollador |
 | Dónde se respaldan los originales de las fotografías y tamaño de las maestras (las maestras quedaron en WebP de 2560 px; respaldar `Valdivia.jpg` y las seis fotos antes del commit de 01-03) | RDA-006 | Desarrollador |
@@ -167,3 +171,7 @@ Una fila por cambio, en una sola línea, con enlace a la bitácora que tiene el 
 | 2026-12-21 | 03-03 en revisión: postal en inglés, páginas `/en/contact/` y campo `idioma` validado en `/api/contacto`; ver [bitacora-03-03](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-03.md). |
 | 2026-12-21 | 03-04 en revisión: `hreflang`, sitemap bilingüe y control de paridad de páginas; ver [bitacora-03-04](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-04.md). |
 | 2026-12-21 | Cierre de la Épica 03 en revisión y propuesta de las iteraciones de la Épica 04, a la espera de aprobación; ver [bitacora-03-cierre](../10_epicas/epica-03-sitio-bilingue/bitacoras/bitacora-03-cierre.md). |
+| 2026-12-21 | El desarrollador aprobó la propuesta de la Épica 04 con la línea base en la bitácora (sin `linea-base-produccion.md`): iteraciones 04-01 a 04-05 generadas. |
+| 2026-12-21 | 04-03 en revisión: JSON-LD `WebSite` y `TouristDestination` por idioma; ver [bitacora-04-03](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-03.md). |
+| 2026-12-21 | 04-04 en revisión: `sizes` de los sellos según su columna en móvil; el CSS sigue en archivo; ver [bitacora-04-04](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-04.md). |
+| 2026-12-21 | 04-02 en revisión: Open Graph y `twitter:card` por idioma con la foto del hero (elegida por el desarrollador) a 1200×630; ver [bitacora-04-02](../10_epicas/epica-04-seo-rendimiento/bitacoras/bitacora-04-02.md). |

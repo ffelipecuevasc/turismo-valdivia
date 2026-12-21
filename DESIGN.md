@@ -31,7 +31,7 @@ Los colores se definen como variables CSS con `light-dark()`. El tema se elige c
 | :---- | :--------- | :---------- | :-- |
 | `--ink` | `#151515` | `#ffffff` | Texto principal y titulares |
 | `--ink2` | `#4b4e53` | `#ebe3e2` | Párrafos y texto secundario |
-| `--red` | `#dc0000` | `#dc0000` | Rojo de bandera: botones, bordes de sellos, matasellos, franja de Gastronomía, píldora de la firma del pie, selección de texto |
+| `--red` | `#dc0000` | `#dc0000` | Rojo de bandera: botones, bordes de sellos, matasellos, franja de Gastronomía, selección de texto |
 | `--redt` | `#dc0000` | `#ff2a1a` | Rojo para titulares grandes sobre el fondo de página («en bote», timbre de la intro, wordmark del pie) |
 | `--acc` | `#dc0000` | `#ffffff` | Acento de elementos pequeños sobre el fondo de página (sellos circulares de Cultura, anillo de foco, hover de enlaces del pie) |
 | `--cta` | `#dc0000` | `#ffffff` | Fondo del botón principal |
@@ -52,7 +52,7 @@ Los colores se definen como variables CSS con `light-dark()`. El tema se elige c
 | Cultura | Fondo `#ffffff`; sellos circulares `#dc0000` | Fondo `#450000`; sellos circulares blancos |
 | Gastronomía | Franja `#dc0000`, texto blanco, sellos de papel blanco | Igual |
 | Contacto | Fondo `#ffffff`, postal blanca con sombra | Fondo `#450000`, postal blanca con sombra |
-| Pie de página | Fondo `#f4f5f6`; wordmark `#dc0000`; píldora de la firma `#dc0000` con texto `#ffffff` | Fondo `#560303`; wordmark `#ff2a1a`; texto blanco; píldora de la firma `#dc0000` con texto `#ffffff` |
+| Pie de página | Fondo `#f4f5f6`; wordmark `#dc0000` | Fondo `#560303`; wordmark `#ff2a1a`; texto blanco |
 
 **Otros colores:** selección de texto con fondo `#dc0000` y texto `#ffffff`; degradado del hero de `rgb(12 10 8 / .78)` a `rgb(12 10 8 / .35)` y luego transparente, de abajo hacia arriba, más un velo lateral `rgb(12 10 8 / .45)` desde la izquierda.
 
@@ -166,7 +166,7 @@ Fallbacks: `"Arial Narrow", sans-serif` para Display y `system-ui, sans-serif` p
 | Sello de Gastronomía | Papel perforado con marco rojo y alto mínimo de 250px (200px bajo 1000px). Contiene la numeración «Serie sabores · n/5», el nombre del plato en rojo y la descripción. Los impares giran −1.5° y los pares +1.2° con 14px de desfase vertical. |
 | Postal de contacto | Panel blanco con borde de 1px y sombra amplia, dividido por una línea punteada vertical (horizontal en móvil). Lado del mensaje: campos Nombre, Correo y Mensaje con fondo `#f4f5f6`, línea inferior de 1.5px y esquinas rectas; en foco, fondo blanco con línea roja; el área de mensaje tiene renglones de postal cada 32px. Lado del destinatario: estampilla pequeña con foto y matasellos, «Para: Turismo Valdivia / Región de Los Ríos, Chile» en display y la lista de cómo llegar. Los campos con error muestran línea roja y un mensaje rojo con la causa; el envío correcto muestra una confirmación en rojo 600. |
 | Galería de fotos | PENDIENTE_DESARROLLADOR: se diseña junto con la especificación de la galería. |
-| Pie de página | Wordmark «VALDIVIA» con el lema «La Perla del Sur de Chile» debajo y enlaces de navegación a la derecha. Línea inferior con el año y «Turismo Valdivia · La Perla del Sur», y «Desarrollado por» seguido de «Felipe Cuevas Dev» dentro de una píldora: fondo `--red` (`#dc0000` en ambos modos), texto blanco 600 del tamaño del pie, esquinas completamente redondeadas, alto mínimo de 28px, padding horizontal de 14px, sombra suave rojiza y fondo `#b80000` en hover con transición de 0.25s. Enlaza a https://felipecuevas.dev en una pestaña nueva. |
+| Pie de página | Wordmark «VALDIVIA» con el lema «La Perla del Sur de Chile» debajo y enlaces de navegación a la derecha. Línea inferior con el año y «Turismo Valdivia · La Perla del Sur», y «Desarrollado por Felipe Cuevas Dev» con enlace a https://felipecuevas.dev en una pestaña nueva. |
 
 ### 5.1 Botones
 

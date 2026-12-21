@@ -5,6 +5,8 @@
  */
 export const es = {
   meta: {
+    /** Nombre del sitio en los datos estructurados (04-03). */
+    sitio: 'Turismo Valdivia',
     titulo: 'Valdivia, La Perla del Sur',
     // Propuesta a partir de la bajada del hero; PENDIENTE_DESARROLLADOR: aprobar el texto (iteración 01-02).
     descripcion:

@@ -7,6 +7,7 @@ import type { Diccionario } from './es';
 
 export const en = {
   meta: {
+    sitio: 'Turismo Valdivia',
     titulo: 'Valdivia, the Pearl of the South',
     descripcion:
       'Valdivia, the Pearl of the South: rivers you cross by boat, colonial forts facing the Pacific, beer with German roots, and the Valdivian rainforest.',

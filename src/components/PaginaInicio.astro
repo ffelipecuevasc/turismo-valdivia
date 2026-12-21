@@ -11,9 +11,11 @@ import SeccionCultura from './SeccionCultura.astro';
 import SeccionGastronomia from './SeccionGastronomia.astro';
 import PostalContacto from './PostalContacto.astro';
 import PiePagina from './PiePagina.astro';
+import DatosEstructurados from './DatosEstructurados.astro';
 ---
 
 <BaseLayout>
+  <DatosEstructurados slot="head" />
   <Navegacion slot="antes" />
   <Hero />
   <Intro />
